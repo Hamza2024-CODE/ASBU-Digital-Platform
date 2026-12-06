@@ -245,18 +245,20 @@ function submitHeroSearch(): void {
                 </button>
             </div>
 
-            <!-- 5 Structured Institutional Metrics / Service Links -->
+            <!-- 5 Structured Institutional Metrics / Service Links with Smooth Color & Motion -->
             <div class="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
                 <Link
                     :href="pathFor('news-exchange')"
-                    class="group flex flex-col items-center text-center"
+                    class="group flex flex-col items-center rounded-2xl p-2 text-center transition duration-300 hover:-translate-y-1 hover:bg-[#F5F8FD] dark:hover:bg-white/[0.04]"
                 >
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
-                        <Newspaper class="h-6 w-6" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1B365D] to-[#395789] text-white shadow-sm ring-2 ring-[#1B365D]/15 transition duration-300 group-hover:scale-105 group-hover:ring-asbu-gold">
+                        <Newspaper class="h-6 w-6 text-amber-200" />
                     </div>
-                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                        {{ quickRibbonMode === 'stats' ? '14,113' : pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange Info' }) }}
-                    </span>
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <span :key="quickRibbonMode" class="mt-2.5 text-xs font-extrabold text-[#11243E] dark:text-white">
+                            {{ quickRibbonMode === 'stats' ? '14,113' : pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange Info' }) }}
+                        </span>
+                    </Transition>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {{ quickRibbonMode === 'stats' ? pick({ ar: 'خبر متبادل سنوياً', en: 'Annual News Items', fr: 'Sujets annuels' }) : pick({ ar: 'حقائب وأخبار 24/7', en: '3 Daily Bags', fr: '3 paquets/jour' }) }}
                     </span>
@@ -264,14 +266,16 @@ function submitHeroSearch(): void {
 
                 <Link
                     :href="pathFor('program-exchange')"
-                    class="group flex flex-col items-center text-center"
+                    class="group flex flex-col items-center rounded-2xl p-2 text-center transition duration-300 hover:-translate-y-1 hover:bg-[#F2FAFC] dark:hover:bg-white/[0.04]"
                 >
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
-                        <Tv class="h-6 w-6" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0E7490] to-[#0D9488] text-white shadow-sm ring-2 ring-[#0E7490]/15 transition duration-300 group-hover:scale-105 group-hover:ring-asbu-gold">
+                        <Tv class="h-6 w-6 text-amber-100" />
                     </div>
-                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                        {{ quickRibbonMode === 'stats' ? '600+' : pick({ ar: 'التبادل البرامجي', en: 'Programs', fr: 'Programmes' }) }}
-                    </span>
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <span :key="quickRibbonMode" class="mt-2.5 text-xs font-extrabold text-[#11243E] dark:text-white">
+                            {{ quickRibbonMode === 'stats' ? '600+' : pick({ ar: 'التبادل البرامجي', en: 'Programs', fr: 'Programmes' }) }}
+                        </span>
+                    </Transition>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {{ quickRibbonMode === 'stats' ? pick({ ar: 'برنامج (+200%)', en: 'Programs (+200%)', fr: 'Émissions (+200%)' }) : pick({ ar: 'إنتاج وتبادل مشترك', en: 'Co-Production', fr: 'Coproduction' }) }}
                     </span>
@@ -279,14 +283,16 @@ function submitHeroSearch(): void {
 
                 <Link
                     :href="pathFor('news-exchange')"
-                    class="group flex flex-col items-center text-center"
+                    class="group flex flex-col items-center rounded-2xl p-2 text-center transition duration-300 hover:-translate-y-1 hover:bg-[#FDF9F0] dark:hover:bg-white/[0.04]"
                 >
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#B48A3E] to-[#C4A462] text-[#0B1626] shadow-sm ring-2 ring-[#C4A462]/25 transition duration-300 group-hover:scale-105 group-hover:ring-[#1B365D]">
                         <Trophy class="h-6 w-6" />
                     </div>
-                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                        {{ quickRibbonMode === 'stats' ? '897' : pick({ ar: 'الرياضة المباشرة', en: 'Sports Feeds', fr: 'Échanges Sport' }) }}
-                    </span>
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <span :key="quickRibbonMode" class="mt-2.5 text-xs font-extrabold text-[#11243E] dark:text-white">
+                            {{ quickRibbonMode === 'stats' ? '897' : pick({ ar: 'الرياضة المباشرة', en: 'Sports Feeds', fr: 'Échanges Sport' }) }}
+                        </span>
+                    </Transition>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {{ quickRibbonMode === 'stats' ? pick({ ar: 'خبراً رياضياً', en: 'Sports Reports', fr: 'Sujets sportifs' }) : pick({ ar: 'أحداث ومنافسات', en: 'Regional & Global', fr: 'Compétitions' }) }}
                     </span>
@@ -294,14 +300,16 @@ function submitHeroSearch(): void {
 
                 <Link
                     :href="pathFor('technical-services')"
-                    class="group flex flex-col items-center text-center"
+                    class="group flex flex-col items-center rounded-2xl p-2 text-center transition duration-300 hover:-translate-y-1 hover:bg-[#F5F8FD] dark:hover:bg-white/[0.04]"
                 >
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
-                        <Cloud class="h-6 w-6" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#284B82] to-[#3B82F6] text-white shadow-sm ring-2 ring-[#284B82]/15 transition duration-300 group-hover:scale-105 group-hover:ring-asbu-gold">
+                        <Cloud class="h-6 w-6 text-sky-100" />
                     </div>
-                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                        {{ quickRibbonMode === 'stats' ? '8h · 24/7' : 'MENOS & Cloud' }}
-                    </span>
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <span :key="quickRibbonMode" class="mt-2.5 text-xs font-extrabold text-[#11243E] dark:text-white">
+                            {{ quickRibbonMode === 'stats' ? '8h · 24/7' : 'MENOS & Cloud' }}
+                        </span>
+                    </Transition>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {{ quickRibbonMode === 'stats' ? pick({ ar: 'ثنائيات يومية وNOC', en: 'Daily Bilateral & NOC', fr: 'Bilatéral & NOC' }) : pick({ ar: 'ساتل وسحابة DTV', en: 'Satellite & DTV', fr: 'Satellite & DTV' }) }}
                     </span>
@@ -309,14 +317,16 @@ function submitHeroSearch(): void {
 
                 <Link
                     :href="pathFor('cooperation')"
-                    class="group col-span-2 flex flex-col items-center text-center sm:col-span-1"
+                    class="group col-span-2 flex flex-col items-center rounded-2xl p-2 text-center transition duration-300 hover:-translate-y-1 hover:bg-[#F5F8FD] sm:col-span-1 dark:hover:bg-white/[0.04]"
                 >
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
-                        <Globe class="h-6 w-6" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F4C5C] to-[#1B365D] text-white shadow-sm ring-2 ring-[#0F4C5C]/20 transition duration-300 group-hover:scale-105 group-hover:ring-asbu-gold">
+                        <Globe class="h-6 w-6 text-amber-200" />
                     </div>
-                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                        {{ quickRibbonMode === 'stats' ? '5+' : pick({ ar: 'التعاون الدولي', en: 'Global Unions', fr: 'Coopération' }) }}
-                    </span>
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <span :key="quickRibbonMode" class="mt-2.5 text-xs font-extrabold text-[#11243E] dark:text-white">
+                            {{ quickRibbonMode === 'stats' ? '5+' : pick({ ar: 'التعاون الدولي', en: 'Global Unions', fr: 'Coopération' }) }}
+                        </span>
+                    </Transition>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         Arabsat · EBU · ABU · AUB · COPEAM
                     </span>
@@ -452,7 +462,7 @@ function submitHeroSearch(): void {
                     :description="pick({ ar: 'تُحدّث هذه المؤشرات دورياً عبر لوحة إدارة المحتوى بعد الاعتماد الرسمي.', en: 'Periodically updated via the CMS dashboard upon official Center verification.', fr: 'Mis à jour périodiquement via le CMS après validation officielle.' })"
                 >
                     <template #actions>
-                        <Link :href="pathFor('achievements')" class="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-4 py-2 text-xs font-extrabold text-[#11243E] transition hover:border-asbu-gold dark:border-slate-700 dark:bg-[#0E1A2E] dark:text-white">
+                        <Link :href="pathFor('achievements')" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1B365D] to-[#2B4C7E] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:brightness-110">
                             <span>{{ dict.viewAll }}</span>
                             <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
                             <ArrowRight v-else class="h-3.5 w-3.5" />
@@ -538,11 +548,15 @@ function submitHeroSearch(): void {
                     v-for="(pub, pIdx) in publications"
                     :key="pub.id"
                     v-reveal="{ delay: pIdx * 100 }"
-                    class="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
+                    class="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-asbu-gold hover:shadow-lg dark:border-slate-800 dark:bg-[#0B1525]"
                 >
                     <div
-                        class="rounded-lg p-3"
-                        :class="pub.downloadUrl ? 'bg-slate-100 text-[#1B365D] dark:bg-slate-800 dark:text-asbu-gold' : 'bg-slate-100 text-[#1B365D] dark:bg-slate-800 dark:text-asbu-gold'"
+                        aria-hidden="true"
+                        class="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-50 bg-gradient-to-r from-[#1B365D] via-[#0E7490] to-[#C4A462] transition-transform duration-300 group-hover:scale-x-100"
+                    ></div>
+                    <div
+                        class="rounded-xl p-3 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+                        :class="pub.downloadUrl ? 'bg-[#0E7490]/10 text-[#0E7490] dark:bg-teal-950/60 dark:text-teal-300' : 'bg-[#1B365D]/10 text-[#1B365D] dark:bg-slate-800 dark:text-asbu-gold'"
                     >
                         <FileText class="h-5 w-5" />
                     </div>
