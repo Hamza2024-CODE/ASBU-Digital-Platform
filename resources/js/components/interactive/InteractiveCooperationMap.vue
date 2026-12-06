@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Globe2, MapPin, Building2 } from '@lucide/vue';
+import { Globe2, MapPin, Building2, Radio, Sparkles } from '@lucide/vue';
 import { useLocale } from '@/composables/useLocale';
 import type { CooperationNode } from '@/types/portal';
 
@@ -8,7 +8,7 @@ const props = defineProps<{
     nodes: CooperationNode[];
 }>();
 
-const { dict } = useLocale();
+const { dict, pick } = useLocale();
 const regionFilter = ref<'all' | 'arab' | 'international'>('all');
 const selectedId = ref<string>(props.nodes[0]?.id ?? '');
 
@@ -22,25 +22,89 @@ const filteredNodes = computed(() => {
 const activeNode = computed(
     () => filteredNodes.value.find((n) => n.id === selectedId.value) ?? filteredNodes.value[0] ?? null,
 );
+
+function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; badgeClass: string; borderClass: string } {
+    const id = node.id.toLowerCase();
+    if (id.includes('algiers') || node.isHeadquarters) {
+        return {
+            logo: '/images/brand/asbu-emblem.png',
+            photo: '/images/official/asbu-center-hq.webp',
+            badgeClass: 'bg-asbu-gold text-[#0B1626]',
+            borderClass: 'from-asbu-gold via-amber-400 to-sky-400',
+        };
+    }
+    if (id.includes('tunis')) {
+        return {
+            logo: '/images/brand/asbu-emblem.png',
+            photo: '/images/official/asbu-union-hq.webp',
+            badgeClass: 'bg-sky-500 text-white',
+            borderClass: 'from-sky-400 via-[#395789] to-[#1B365D]',
+        };
+    }
+    if (id.includes('ebu')) {
+        return {
+            logo: '/images/partners/ebu.png',
+            photo: '/images/editorial/cooperation-summit.webp',
+            badgeClass: 'bg-indigo-600 text-white',
+            borderClass: 'from-indigo-500 via-sky-500 to-cyan-400',
+        };
+    }
+    if (id.includes('abu')) {
+        return {
+            logo: '/images/partners/abu.png',
+            photo: '/images/editorial/cooperation-summit.webp',
+            badgeClass: 'bg-teal-600 text-white',
+            borderClass: 'from-teal-500 via-emerald-400 to-sky-500',
+        };
+    }
+    if (id.includes('aub')) {
+        return {
+            logo: '/images/partners/aub.png',
+            photo: '/images/editorial/cooperation-summit.webp',
+            badgeClass: 'bg-emerald-600 text-white',
+            borderClass: 'from-emerald-500 via-teal-400 to-asbu-gold',
+        };
+    }
+
+    return {
+        logo: '/images/brand/asbu-emblem.png',
+        photo: '/images/editorial/tech-menos-cloud.webp',
+        badgeClass: node.region === 'arab' ? 'bg-asbu-primary text-white' : 'bg-teal-600 text-white',
+        borderClass: node.region === 'arab' ? 'from-[#1B365D] via-sky-500 to-asbu-gold' : 'from-teal-500 via-indigo-500 to-sky-400',
+    };
+}
 </script>
 
 <template>
-    <div class="asbu-glass rounded-2xl p-5 sm:p-6">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="asbu-glass relative overflow-hidden rounded-3xl p-5 sm:p-7">
+        <!-- Subtle Animated Background Glows -->
+        <div class="asbu-orb-float pointer-events-none -top-16 end-10 h-44 w-44 rounded-full bg-sky-400/15 blur-3xl absolute" aria-hidden="true"></div>
+        <div class="asbu-orb-float pointer-events-none -bottom-16 start-10 h-44 w-44 rounded-full bg-asbu-gold/15 blur-3xl absolute" style="animation-delay: -3.5s" aria-hidden="true"></div>
+
+        <!-- Header & Region Filters -->
+        <div class="relative z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 dark:border-white/10">
             <div class="flex items-center gap-2.5">
-                <Globe2 class="h-5 w-5 text-asbu-primary dark:text-sky-400" />
-                <span class="text-sm font-semibold text-slate-900 dark:text-white">
-                    {{ dict.allRegions }}
-                </span>
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B365D] to-[#0F4C5C] text-asbu-gold shadow-xs">
+                    <Globe2 class="h-5 w-5" />
+                </div>
+                <div>
+                    <span class="block text-sm font-extrabold text-slate-900 dark:text-white">
+                        {{ dict.allRegions }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        {{ filteredNodes.length }} {{ pick({ ar: 'محطة وشريك نشط', en: 'Active Nodes & Unions', fr: 'Nœuds & Unions actives' }) }}
+                    </span>
+                </div>
             </div>
+
             <div class="flex flex-wrap gap-2">
                 <button
                     type="button"
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition"
+                    class="rounded-full px-4 py-1.5 text-xs font-bold transition"
                     :class="
                         regionFilter === 'all'
-                            ? 'bg-asbu-primary text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                            ? 'bg-gradient-to-r from-[#1B365D] to-[#0F4C5C] text-white shadow-md'
+                            : 'border border-slate-200 bg-white/75 text-slate-700 hover:border-asbu-gold/60 dark:border-white/15 dark:bg-white/10 dark:text-slate-200'
                     "
                     @click="regionFilter = 'all'"
                 >
@@ -48,11 +112,11 @@ const activeNode = computed(
                 </button>
                 <button
                     type="button"
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition"
+                    class="rounded-full px-4 py-1.5 text-xs font-bold transition"
                     :class="
                         regionFilter === 'arab'
-                            ? 'bg-asbu-primary text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                            ? 'bg-gradient-to-r from-[#1B365D] to-[#395789] text-white shadow-md'
+                            : 'border border-slate-200 bg-white/75 text-slate-700 hover:border-asbu-gold/60 dark:border-white/15 dark:bg-white/10 dark:text-slate-200'
                     "
                     @click="regionFilter = 'arab'"
                 >
@@ -60,11 +124,11 @@ const activeNode = computed(
                 </button>
                 <button
                     type="button"
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition"
+                    class="rounded-full px-4 py-1.5 text-xs font-bold transition"
                     :class="
                         regionFilter === 'international'
-                            ? 'bg-asbu-primary text-white'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                            ? 'bg-gradient-to-r from-[#0F4C5C] to-[#0D9488] text-white shadow-md'
+                            : 'border border-slate-200 bg-white/75 text-slate-700 hover:border-asbu-gold/60 dark:border-white/15 dark:bg-white/10 dark:text-slate-200'
                     "
                     @click="regionFilter = 'international'"
                 >
@@ -73,119 +137,136 @@ const activeNode = computed(
             </div>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-12">
-            <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-950 p-4 lg:col-span-7">
-                <svg viewBox="0 0 100 72" class="h-64 w-full sm:h-80" role="img" aria-label="ASBU Cooperation Network Map">
-                    <defs>
-                        <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
-                            <stop offset="100%" stop-color="#0B1220" stop-opacity="0" />
-                        </radialGradient>
-                    </defs>
+        <div class="relative z-10 grid gap-6 lg:grid-cols-12">
+            <!-- Left/Start Interactive Node Cards Grid (Replaces SVG Polygons) -->
+            <div class="grid gap-3.5 sm:grid-cols-2 lg:col-span-7">
+                <button
+                    v-for="node in filteredNodes"
+                    :key="node.id"
+                    type="button"
+                    class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 text-start transition-all duration-300"
+                    :class="
+                        activeNode?.id === node.id
+                            ? '-translate-y-0.5 border-asbu-gold bg-gradient-to-br from-white via-[#F0F7FF] to-[#FEF9EC] shadow-lg ring-2 ring-asbu-gold/30 dark:from-[#132440] dark:via-[#162B4D] dark:to-[#0F2F3B]'
+                            : 'border-slate-200/80 bg-white/75 hover:-translate-y-1 hover:border-asbu-gold/60 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-slate-900/60 dark:hover:bg-slate-900'
+                    "
+                    @click="selectedId = node.id"
+                >
+                    <div
+                        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r transition-opacity"
+                        :class="[getNodeVisual(node).borderClass, activeNode?.id === node.id ? 'opacity-100' : 'opacity-40 group-hover:opacity-90']"
+                        aria-hidden="true"
+                    ></div>
 
-                    <rect width="100" height="72" fill="#0B1220" rx="4" />
+                    <div>
+                        <div class="mb-3 flex items-center justify-between gap-2">
+                            <div class="flex h-10 items-center rounded-xl bg-white px-2.5 py-1 shadow-xs ring-1 ring-slate-200/70">
+                                <img
+                                    v-if="getNodeVisual(node).logo"
+                                    :src="getNodeVisual(node).logo"
+                                    :alt="node.name"
+                                    class="max-h-7 w-auto max-w-[92px] object-contain"
+                                />
+                                <Building2 v-else class="h-5 w-5 text-asbu-primary" />
+                            </div>
 
-                    <!-- Subtle world grid lines -->
-                    <g stroke="#1E293B" stroke-width="0.25">
-                        <line x1="0" y1="18" x2="100" y2="18" />
-                        <line x1="0" y1="36" x2="100" y2="36" />
-                        <line x1="0" y1="54" x2="100" y2="54" />
-                        <line x1="25" y1="0" x2="25" y2="72" />
-                        <line x1="50" y1="0" x2="50" y2="72" />
-                        <line x1="75" y1="0" x2="75" y2="72" />
-                    </g>
+                            <span
+                                class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold"
+                                :class="getNodeVisual(node).badgeClass"
+                            >
+                                <span v-if="activeNode?.id === node.id" class="h-1.5 w-1.5 animate-ping rounded-full bg-current opacity-75"></span>
+                                {{
+                                    node.isHeadquarters
+                                        ? pick({ ar: 'المقر الرئيسي', en: 'HQ', fr: 'Siège' })
+                                        : node.region === 'arab'
+                                          ? pick({ ar: 'عربي', en: 'Arab', fr: 'Arabe' })
+                                          : pick({ ar: 'دولي', en: 'Global', fr: 'Mondial' })
+                                }}
+                            </span>
+                        </div>
 
-                    <!-- Stylized continental landmasses for regional context -->
-                    <g fill="#162238" stroke="#284066" stroke-width="0.3">
-                        <path d="M40,18 L58,14 L64,26 L56,34 L43,34 L38,26 Z" />
-                        <path d="M36,37 L58,37 L63,46 L56,64 L44,64 L39,50 Z" />
-                        <path d="M58,36 L74,34 L86,44 L80,58 L64,53 Z" />
-                        <path d="M12,20 L30,18 L32,36 L16,38 Z" />
-                    </g>
+                        <div class="text-sm font-extrabold leading-snug text-slate-900 dark:text-white">
+                            {{ node.name }}
+                        </div>
+                        <div class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                            {{ node.role }}
+                        </div>
+                    </div>
 
-                    <circle cx="48" cy="44" r="14" fill="url(#hubGlow)" />
-
-                    <!-- Connection arcs from Algiers Hub -->
-                    <g stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.45" fill="none" stroke-dasharray="1.2 1.2">
-                        <path
-                            v-for="node in filteredNodes.filter((n) => !n.isHeadquarters)"
-                            :key="`arc-${node.id}`"
-                            :d="`M 48 44 Q ${(48 + node.x) / 2} ${Math.min(44, node.y) - 8} ${node.x} ${node.y}`"
-                        />
-                    </g>
-
-                    <!-- Interactive Network Nodes -->
-                    <g v-for="node in filteredNodes" :key="node.id" class="cursor-pointer" @click="selectedId = node.id">
-                        <circle
-                            v-if="activeNode?.id === node.id"
-                            :cx="node.x"
-                            :cy="node.y"
-                            r="3.8"
-                            fill="none"
-                            stroke="#B89B62"
-                            stroke-width="0.6"
-                        />
-                        <circle
-                            :cx="node.x"
-                            :cy="node.y"
-                            :r="node.isHeadquarters ? 2.4 : 1.9"
-                            :fill="node.isHeadquarters ? '#B89B62' : node.region === 'arab' ? '#38BDF8' : '#2877A8'"
-                            stroke="#FFFFFF"
-                            stroke-width="0.4"
-                        />
-                    </g>
-                </svg>
-
-                <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-300">
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2.5 w-2.5 rounded-full bg-asbu-gold"></span>
-                        ASBU Center HQ (Algiers)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
-                        {{ dict.arabRegion }}
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2.5 w-2.5 rounded-full bg-asbu-secondary"></span>
-                        {{ dict.internationalRegion }}
-                    </span>
-                </div>
+                    <div class="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-asbu-secondary dark:text-asbu-gold">
+                        <Radio class="h-3.5 w-3.5" />
+                        <span>{{ pick({ ar: 'ربط نشط · MENOS / Cloud', en: 'Active Link · MENOS / Cloud', fr: 'Liaison active · MENOS / Cloud' }) }}</span>
+                    </div>
+                </button>
             </div>
 
-            <div class="flex flex-col gap-3 lg:col-span-5">
-                <div v-if="activeNode" class="rounded-xl border border-asbu-primary/20 bg-asbu-bg p-4 dark:border-sky-400/20 dark:bg-slate-900">
-                    <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-asbu-secondary dark:text-sky-400">
-                        <MapPin class="h-4 w-4" />
-                        <span>{{ activeNode.role }}</span>
-                    </div>
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white">
-                        {{ activeNode.name }}
-                    </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                        {{ activeNode.details }}
-                    </p>
-                </div>
-
-                <div class="grid max-h-56 gap-2 overflow-y-auto pe-1">
-                    <button
-                        v-for="node in filteredNodes"
-                        :key="node.id"
-                        type="button"
-                        class="flex items-start gap-2.5 rounded-lg border p-3 text-start transition"
-                        :class="
-                            activeNode?.id === node.id
-                                ? 'border-asbu-primary bg-asbu-primary/5 dark:border-sky-400 dark:bg-sky-950/40'
-                                : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50'
-                        "
-                        @click="selectedId = node.id"
+            <!-- Right/End Photographic Spotlight Details Card -->
+            <div class="lg:col-span-5">
+                <Transition name="asbu-phrase" mode="out-in">
+                    <div
+                        v-if="activeNode"
+                        :key="activeNode.id"
+                        class="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-[#0B1626] text-white shadow-xl"
                     >
-                        <Building2 class="mt-0.5 h-4 w-4 shrink-0 text-asbu-primary dark:text-sky-400" />
-                        <div>
-                            <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ node.name }}</div>
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ node.role }}</div>
+                        <img
+                            :src="getNodeVisual(activeNode).photo"
+                            :alt="activeNode.name"
+                            class="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700"
+                        />
+                        <div
+                            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07111E] via-[#0B1626]/80 to-[#0F4C5C]/55"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10 p-6 sm:p-7">
+                            <div class="mb-4 flex items-center justify-between gap-3">
+                                <div class="flex h-12 items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-md">
+                                    <img
+                                        v-if="getNodeVisual(activeNode).logo"
+                                        :src="getNodeVisual(activeNode).logo"
+                                        :alt="activeNode.name"
+                                        class="max-h-9 w-auto max-w-[120px] object-contain"
+                                    />
+                                    <Building2 v-else class="h-6 w-6 text-asbu-primary" />
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-asbu-gold/50 bg-asbu-gold/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
+                                    <Sparkles class="h-3.5 w-3.5 text-asbu-gold" />
+                                    <span>{{ activeNode.region === 'arab' ? dict.arabRegion : dict.internationalRegion }}</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-sky-300">
+                                <MapPin class="h-4 w-4 text-asbu-gold" />
+                                <span>{{ activeNode.role }}</span>
+                            </div>
+
+                            <h3 class="mt-2 text-xl font-extrabold leading-snug text-white">
+                                {{ activeNode.name }}
+                            </h3>
+
+                            <div class="asbu-hero-bar-sheen my-3.5 h-1 w-20 rounded-full" aria-hidden="true"></div>
+
+                            <p class="text-sm leading-relaxed text-slate-100/95">
+                                {{ activeNode.details }}
+                            </p>
                         </div>
-                    </button>
-                </div>
+
+                        <div class="relative z-10 border-t border-white/15 bg-black/30 px-6 py-3.5 backdrop-blur-md">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+                                <span class="inline-flex items-center gap-2 font-bold text-emerald-300">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                                    </span>
+                                    MENOS · ASBU Cloud · DTV 24/7
+                                </span>
+                                <span class="text-[11px] text-slate-300">
+                                    {{ pick({ ar: 'اضغط على أي بطاقة للاستعراض', en: 'Select any card to inspect', fr: 'Sélectionnez une carte' }) }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </Transition>
             </div>
         </div>
     </div>
