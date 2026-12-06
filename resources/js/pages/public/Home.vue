@@ -192,7 +192,7 @@ function submitHeroSearch(): void {
         </div>
 
         <!-- Signature Asymmetric Multi-Curve Organic Wave & Secondary Fine SVG Line -->
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 w-full overflow-hidden leading-none">
+        <div class="pointer-events-none absolute inset-x-0 -bottom-px z-10 w-full overflow-hidden leading-none">
             <svg
                 viewBox="0 0 1440 160"
                 preserveAspectRatio="none"
@@ -207,15 +207,15 @@ function submitHeroSearch(): void {
                 />
                 <path
                     d="M0,130 C215,154 375,44 590,86 C815,130 980,28 1220,74 C1335,96 1398,112 1440,104 L1440,160 L0,160 Z"
-                    class="fill-[#eef2f7] dark:fill-[#0a1320]"
+                    class="fill-white dark:fill-[#0D1829]"
                 />
             </svg>
         </div>
     </section>
 
-    <!-- Organic Circular Access Icons & Quick Stats Strip Nestled Right Below the Wave -->
-    <section class="relative z-20 -mt-3 mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col items-center justify-between gap-6 lg:flex-row">
+    <!-- Organic Circular Access Icons & Quick Stats Strip (Seamless White/Dark Surface with Wave) -->
+    <section class="relative z-20 w-full bg-white pb-8 pt-2 dark:bg-[#0D1829]">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
             <!-- Stacked Organic Filter Pills (Like JE SUIS... / JE VEUX...) -->
             <div class="flex flex-wrap justify-center gap-2.5 lg:flex-col">
                 <button
@@ -324,10 +324,8 @@ function submitHeroSearch(): void {
         </div>
     </section>
 
-    <!-- Authentic Dual-Band Breaking & Exchange News Ticker (Reference Image 2) -->
-    <div class="mt-3">
-        <AsbuNewsTicker :ticker="ticker" />
-    </div>
+    <!-- Full-Width Edge-to-Edge Dual Breaking & Exchange News Ticker -->
+    <AsbuNewsTicker :ticker="ticker" />
 
     <!-- Core Institutional Pillars with Editorial Photography -->
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
