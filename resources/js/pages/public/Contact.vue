@@ -108,7 +108,11 @@ function submit(): void {
                     </div>
 
                     <div class="mt-4 overflow-hidden rounded-xl border border-white/40 bg-slate-900">
-                        <img src="/images/editorial/hero-broadcast-hub.webp" alt="ASBU Center Algiers" class="h-48 w-full object-cover" />
+                        <img
+                            :src="profile.hqImage || '/images/official/asbu-center-hq.webp'"
+                            :alt="profile.heroTitle"
+                            class="h-48 w-full object-cover"
+                        />
                     </div>
 
                     <dl class="mt-5 space-y-3 text-sm">

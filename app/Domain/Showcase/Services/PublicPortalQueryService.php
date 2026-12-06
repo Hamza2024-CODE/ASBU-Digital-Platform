@@ -8,6 +8,7 @@ use App\Domain\Events\Models\Event;
 use App\Domain\Indicators\Models\Indicator;
 use App\Domain\Innovation\Models\InnovationProject;
 use App\Domain\Media\Models\Media;
+use App\Domain\Media\Models\MediaCollection;
 use App\Domain\News\Models\Article;
 use App\Domain\Publications\Models\Publication;
 use App\Domain\Settings\Models\VisitMetricDaily;
@@ -183,14 +184,29 @@ final class PublicPortalQueryService
     public function gallery(string $locale): array
     {
         $l = LocaleRegistry::normalize($locale);
-        $rows = Media::query()
+        $collection = MediaCollection::query()
+            ->where('slug', 'institutional-identity-gallery')
+            ->where('is_public', true)
+            ->first();
+
+        $collectionItems = $collection?->items()
+            ->publiclyCleared()
+            ->where('media_type', 'image')
+            ->with('translations')
+            ->get() ?? collect();
+
+        $extraUploaded = Media::query()
             ->publiclyCleared()
             ->where('media_type', 'image')
             ->where('storage_path', 'not like', 'images/brand/%')
+            ->where('storage_path', '!=', 'images/official/center-director.webp')
+            ->when($collectionItems->isNotEmpty(), fn (Builder $q) => $q->whereNotIn('id', $collectionItems->pluck('id')))
             ->with('translations')
-            ->orderBy('id')
+            ->orderByDesc('id')
             ->limit(18)
             ->get();
+
+        $rows = $collectionItems->concat($extraUploaded)->take(18);
 
         if ($rows->isEmpty()) {
             return $this->fallback->gallery($l);

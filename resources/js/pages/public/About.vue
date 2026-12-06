@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { History, Target, Compass, Landmark, UserCheck } from '@lucide/vue';
+import { History, Target, Compass, Landmark } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -27,8 +27,15 @@ const { pick } = useLocale();
             />
         </div>
 
-        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-white/50 bg-slate-900 shadow-lg dark:border-white/10">
-            <img src="/images/editorial/hero-broadcast-hub.webp" alt="ASBU Center" class="h-64 w-full object-cover sm:h-80" />
+        <div v-reveal class="relative mb-8 overflow-hidden rounded-2xl border border-white/50 bg-slate-900 shadow-lg dark:border-white/10">
+            <img
+                :src="profile.hqImage || '/images/official/asbu-center-hq.webp'"
+                :alt="profile.heroTitle"
+                class="h-64 w-full object-cover object-center sm:h-96"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent px-5 py-4 text-xs font-semibold text-white/90 sm:text-sm">
+                {{ profile.contact.city }}
+            </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
@@ -76,14 +83,16 @@ const { pick } = useLocale();
 
         <!-- Management / Director Card -->
         <div v-reveal="{ delay: 120 }" class="asbu-glass mt-8 rounded-2xl p-6 sm:p-8">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-                <div class="rounded-2xl bg-asbu-primary/10 p-3.5 text-asbu-primary dark:bg-white/10 dark:text-asbu-gold">
-                    <UserCheck class="h-7 w-7" />
-                </div>
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <img
+                    :src="profile.director.image || '/images/official/center-director.webp'"
+                    :alt="profile.director.name"
+                    class="h-44 w-36 shrink-0 self-center rounded-2xl border-2 border-asbu-gold/50 object-cover object-top shadow-md sm:self-start"
+                />
                 <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-asbu-secondary dark:text-asbu-gold">{{ profile.director.title }}</div>
                     <h3 class="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{{ profile.director.name }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ profile.director.bio }}</p>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ profile.director.bio }}</p>
                 </div>
             </div>
         </div>

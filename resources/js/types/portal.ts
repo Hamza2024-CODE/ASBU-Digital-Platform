@@ -51,6 +51,7 @@ export interface ContactDepartment {
 export interface InstitutionalProfile {
     foundedYear: number;
     algiersHqYear: string;
+    hqImage?: string;
     heroEyebrow: string;
     heroTitle: string;
     heroSubtitle: string;
@@ -62,6 +63,7 @@ export interface InstitutionalProfile {
     director: {
         name: string;
         title: string;
+        image?: string;
         bio: string;
     };
     contact: {

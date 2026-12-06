@@ -18,6 +18,7 @@ final class InstitutionalShowcaseService
         return [
             'foundedYear' => 1980,
             'algiersHqYear' => '1987-03',
+            'hqImage' => '/images/official/asbu-center-hq.webp',
             'heroEyebrow' => $this->tr($l, [
                 'ar' => 'مركز متخصص تابع لاتحاد إذاعات الدول العربية (ASBU)',
                 'en' => 'Specialized Center Affiliated with ASBU',
@@ -49,6 +50,7 @@ final class InstitutionalShowcaseService
                     'en' => 'Director of the Arab News and Programs Exchange Center',
                     'fr' => 'Directeur du Centre Arabe d’Échange d’Informations et de Programmes',
                 ]),
+                'image' => '/images/official/center-director.webp',
                 'bio' => $this->tr($l, [
                     'ar' => 'انتُخب من قبل الجمعية العامة لاتحاد إذاعات الدول العربية في تونس، وله مسيرة مهنية في الإذاعة الجزائرية شملت إدارة القناة الإذاعية الأولى وإذاعة الجزائر الدولية ورئاسة التحرير المركزي والنيابة الأولى لرئيس اللجنة الدائمة للإذاعة في الاتحاد (ملاحظة: تخضع بيانات الإدارة للتحديث الدوري من لوحة التحكم).',
                     'en' => 'Elected by the ASBU General Assembly in Tunis, following senior editorial and broadcasting leadership across Algerian Radio including Director of Channel 1 and Radio Algeria International (note: management details are CMS-updatable).',
@@ -670,6 +672,22 @@ final class InstitutionalShowcaseService
         return [
             [
                 'id' => 1,
+                'category' => 'headquarters',
+                'rightsStatus' => 'cleared_public',
+                'src' => '/images/official/asbu-center-hq.webp',
+                'title' => $this->tr($l, [
+                    'ar' => 'مقر المركز العربي لتبادل الأخبار والبرامج — مركز بوشاوي، الجزائر',
+                    'en' => 'ASBU Arab News and Programs Exchange Center HQ — Bouchaoui, Algiers',
+                    'fr' => 'Siège du Centre Arabe d’Échange d’Informations et de Programmes — Bouchaoui, Alger',
+                ]),
+                'caption' => $this->tr($l, [
+                    'ar' => 'المقر الرسمي للمركز العربي لتبادل الأخبار والبرامج التابع لاتحاد إذاعات الدول العربية في مركز بوشاوي بالجزائر.',
+                    'en' => 'Official headquarters of the ASBU Arab News and Programs Exchange Center at Bouchaoui Center, Algiers.',
+                    'fr' => 'Siège officiel du Centre Arabe d’Échange d’Informations et de Programmes (ASBU) au Centre de Bouchaoui, Alger.',
+                ]),
+            ],
+            [
+                'id' => 2,
                 'category' => 'broadcast',
                 'rightsStatus' => 'cleared_public',
                 'src' => '/images/editorial/hero-broadcast-hub.webp',
@@ -685,7 +703,7 @@ final class InstitutionalShowcaseService
                 ]),
             ],
             [
-                'id' => 2,
+                'id' => 3,
                 'category' => 'engineering',
                 'rightsStatus' => 'cleared_public',
                 'src' => '/images/editorial/tech-menos-cloud.webp',
@@ -701,7 +719,7 @@ final class InstitutionalShowcaseService
                 ]),
             ],
             [
-                'id' => 3,
+                'id' => 4,
                 'category' => 'cooperation',
                 'rightsStatus' => 'cleared_public',
                 'src' => '/images/editorial/cooperation-summit.webp',
@@ -717,7 +735,7 @@ final class InstitutionalShowcaseService
                 ]),
             ],
             [
-                'id' => 4,
+                'id' => 5,
                 'category' => 'production',
                 'rightsStatus' => 'cleared_public',
                 'src' => '/images/editorial/program-studio.webp',
