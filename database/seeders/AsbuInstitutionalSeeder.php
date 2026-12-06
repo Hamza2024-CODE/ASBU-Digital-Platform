@@ -34,7 +34,7 @@ class AsbuInstitutionalSeeder extends Seeder
         $mediaMap = $this->seedClearedBrandMedia($admin);
         $this->seedCategoriesAndTags();
         $this->seedArticles($admin, $mediaMap, $showcase);
-        $this->seedPartners($showcase);
+        $this->seedPartners($showcase, $mediaMap);
         $this->seedIndicators($admin, $showcase);
         $this->seedInnovation($showcase);
         $this->seedEvents($showcase, $mediaMap);
@@ -181,6 +181,61 @@ class AsbuInstitutionalSeeder extends Seeder
                 'ar' => ['title' => 'نظام التبادل متعدد الوسائط والخدمات عبر الساتل MENOS-ASBU', 'caption' => 'الوثيقة التقنية المرجعية لنظام المينوس.'],
                 'en' => ['title' => 'MENOS-ASBU Satellite Multimedia Exchange System (2016)', 'caption' => 'Official technical specification for MENOS-ASBU operations.'],
                 'fr' => ['title' => 'Système d’échange multimédia satellitaire MENOS-ASBU (2016)', 'caption' => 'Référentiel technique officiel du système MENOS-ASBU.'],
+            ],
+            'partner-arabsat' => [
+                'uuid' => '00000000-0000-4000-8000-000000000031',
+                'path' => 'images/partners/arabsat.png',
+                'filename' => 'arabsat.png',
+                'w' => 300,
+                'h' => 120,
+                'size' => 11262,
+                'ar' => ['title' => 'شعار المؤسسة العربية للاتصالات الفضائية (عرب سات)', 'caption' => 'الشعار الرسمي لشريك البث الفضائي — عرب سات.'],
+                'en' => ['title' => 'Arabsat Official Partner Logo', 'caption' => 'Official partner logo for Arab Satellite Communications Organization (Arabsat).'],
+                'fr' => ['title' => 'Logo officiel du partenaire Arabsat', 'caption' => 'Logo partenaire officiel d’Arabsat.'],
+            ],
+            'partner-ebu' => [
+                'uuid' => '00000000-0000-4000-8000-000000000032',
+                'path' => 'images/partners/ebu.png',
+                'filename' => 'ebu.png',
+                'w' => 300,
+                'h' => 120,
+                'size' => 7531,
+                'ar' => ['title' => 'شعار اتحاد الإذاعات الأوروبية (EBU)', 'caption' => 'الشعار الرسمي لاتحاد الإذاعات الأوروبية الشريك.'],
+                'en' => ['title' => 'EBU — European Broadcasting Union Logo', 'caption' => 'Official logo of partner European Broadcasting Union (EBU).'],
+                'fr' => ['title' => 'Logo officiel de l’UER / EBU', 'caption' => 'Logo officiel de l’Union Européenne de Radio-Télévision (EBU).'],
+            ],
+            'partner-abu' => [
+                'uuid' => '00000000-0000-4000-8000-000000000033',
+                'path' => 'images/partners/abu.png',
+                'filename' => 'abu.png',
+                'w' => 300,
+                'h' => 120,
+                'size' => 26830,
+                'ar' => ['title' => 'شعار اتحاد إذاعات آسيا والمحيط الهادئ (ABU)', 'caption' => 'الشعار الرسمي لاتحاد إذاعات آسيا والمحيط الهادئ.'],
+                'en' => ['title' => 'ABU — Asia-Pacific Broadcasting Union Logo', 'caption' => 'Official logo of partner Asia-Pacific Broadcasting Union (ABU).'],
+                'fr' => ['title' => 'Logo officiel de l’ABU (Asie-Pacifique)', 'caption' => 'Logo officiel de l’Asia-Pacific Broadcasting Union (ABU).'],
+            ],
+            'partner-aub' => [
+                'uuid' => '00000000-0000-4000-8000-000000000034',
+                'path' => 'images/partners/aub.png',
+                'filename' => 'aub.png',
+                'w' => 300,
+                'h' => 120,
+                'size' => 22555,
+                'ar' => ['title' => 'شعار الاتحاد الإفريقي للإذاعة (AUB / UAR)', 'caption' => 'الشعار الرسمي للاتحاد الإفريقي للإذاعة الشريك.'],
+                'en' => ['title' => 'AUB / UAR — African Union of Broadcasting Logo', 'caption' => 'Official logo of partner African Union of Broadcasting (AUB).'],
+                'fr' => ['title' => 'Logo officiel de l’UAR / AUB (Afrique)', 'caption' => 'Logo officiel de l’Union Africaine de Radiodiffusion (UAR).'],
+            ],
+            'partner-copeam' => [
+                'uuid' => '00000000-0000-4000-8000-000000000035',
+                'path' => 'images/partners/copeam.png',
+                'filename' => 'copeam.png',
+                'w' => 300,
+                'h' => 120,
+                'size' => 24168,
+                'ar' => ['title' => 'شعار المؤتمر الدائم للسمعي البصري في المتوسط (COPEAM)', 'caption' => 'الشعار الرسمي لشبكة التعاون المتوسطي COPEAM.'],
+                'en' => ['title' => 'COPEAM Mediterranean Audio-Visual Conference Logo', 'caption' => 'Official logo of partner Mediterranean union COPEAM.'],
+                'fr' => ['title' => 'Logo officiel de la COPEAM', 'caption' => 'Logo officiel de la Conférence Permanente de l’Audiovisuel Méditerranéen.'],
             ],
         ];
 
@@ -361,15 +416,38 @@ class AsbuInstitutionalSeeder extends Seeder
         }
     }
 
-    private function seedPartners(InstitutionalShowcaseService $showcase): void
+    /**
+     * @param  array<string, Media>  $mediaMap
+     */
+    private function seedPartners(InstitutionalShowcaseService $showcase, array $mediaMap): void
     {
         $arNodes = $showcase->cooperationNodes('ar');
         $enNodes = $showcase->cooperationNodes('en');
         $frNodes = $showcase->cooperationNodes('fr');
 
+        $logoKeyByCode = [
+            'asbu-algiers' => 'emblem',
+            'asbu-tunis' => 'emblem',
+            'arab-mashreq-gulf' => 'partner-arabsat',
+            'ebu-europe' => 'partner-ebu',
+            'abu-asia-pacific' => 'partner-abu',
+            'aub-africa' => 'partner-aub',
+        ];
+
+        $websiteByCode = [
+            'asbu-algiers' => 'https://www.asbucenter.org',
+            'asbu-tunis' => 'https://www.asbu.net',
+            'arab-mashreq-gulf' => 'https://www.arabsat.com',
+            'ebu-europe' => 'https://www.ebu.ch',
+            'abu-asia-pacific' => 'https://www.abu.org.my',
+            'aub-africa' => 'https://www.uar-aub.org',
+        ];
+
         foreach ($arNodes as $idx => $ar) {
             $en = $enNodes[$idx];
             $fr = $frNodes[$idx];
+            $existing = Partner::query()->where('code', $ar['id'])->first();
+            $defaultLogoId = $mediaMap[$logoKeyByCode[$ar['id']] ?? 'emblem']->id ?? null;
 
             $partner = Partner::query()->updateOrCreate(
                 ['code' => $ar['id']],
@@ -380,6 +458,8 @@ class AsbuInstitutionalSeeder extends Seeder
                     'map_y' => $ar['y'],
                     'is_headquarters' => $ar['isHeadquarters'],
                     'is_featured_on_map' => true,
+                    'logo_media_id' => $existing?->logo_media_id ?: $defaultLogoId,
+                    'website_url' => $existing?->website_url ?: ($websiteByCode[$ar['id']] ?? null),
                     'sort_order' => $idx + 1,
                     'is_active' => true,
                 ],

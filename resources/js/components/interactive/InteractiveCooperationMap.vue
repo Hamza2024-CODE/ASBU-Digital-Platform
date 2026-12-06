@@ -25,9 +25,10 @@ const activeNode = computed(
 
 function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; badgeClass: string; borderClass: string } {
     const id = node.id.toLowerCase();
+    const customLogo = node.logo || undefined;
     if (id.includes('algiers') || node.isHeadquarters) {
         return {
-            logo: '/images/brand/asbu-emblem.png',
+            logo: customLogo || '/images/brand/asbu-emblem.png',
             photo: '/images/official/asbu-center-hq.webp',
             badgeClass: 'bg-asbu-gold text-[#0B1626]',
             borderClass: 'from-asbu-gold via-amber-400 to-sky-400',
@@ -35,7 +36,7 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
     }
     if (id.includes('tunis')) {
         return {
-            logo: '/images/brand/asbu-emblem.png',
+            logo: customLogo || '/images/brand/asbu-emblem.png',
             photo: '/images/official/asbu-union-hq.webp',
             badgeClass: 'bg-sky-500 text-white',
             borderClass: 'from-sky-400 via-[#395789] to-[#1B365D]',
@@ -43,7 +44,7 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
     }
     if (id.includes('ebu')) {
         return {
-            logo: '/images/partners/ebu.png',
+            logo: customLogo || '/images/partners/ebu.png',
             photo: '/images/editorial/cooperation-summit.webp',
             badgeClass: 'bg-indigo-600 text-white',
             borderClass: 'from-indigo-500 via-sky-500 to-cyan-400',
@@ -51,7 +52,7 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
     }
     if (id.includes('abu')) {
         return {
-            logo: '/images/partners/abu.png',
+            logo: customLogo || '/images/partners/abu.png',
             photo: '/images/editorial/cooperation-summit.webp',
             badgeClass: 'bg-teal-600 text-white',
             borderClass: 'from-teal-500 via-emerald-400 to-sky-500',
@@ -59,15 +60,23 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
     }
     if (id.includes('aub')) {
         return {
-            logo: '/images/partners/aub.png',
+            logo: customLogo || '/images/partners/aub.png',
             photo: '/images/editorial/cooperation-summit.webp',
             badgeClass: 'bg-emerald-600 text-white',
             borderClass: 'from-emerald-500 via-teal-400 to-asbu-gold',
         };
     }
+    if (id.includes('mashreq') || id.includes('arabsat')) {
+        return {
+            logo: customLogo || '/images/partners/arabsat.png',
+            photo: '/images/editorial/tech-menos-cloud.webp',
+            badgeClass: 'bg-asbu-primary text-white',
+            borderClass: 'from-[#1B365D] via-sky-500 to-asbu-gold',
+        };
+    }
 
     return {
-        logo: '/images/brand/asbu-emblem.png',
+        logo: customLogo || '/images/brand/asbu-emblem.png',
         photo: '/images/editorial/tech-menos-cloud.webp',
         badgeClass: node.region === 'arab' ? 'bg-asbu-primary text-white' : 'bg-teal-600 text-white',
         borderClass: node.region === 'arab' ? 'from-[#1B365D] via-sky-500 to-asbu-gold' : 'from-teal-500 via-indigo-500 to-sky-400',

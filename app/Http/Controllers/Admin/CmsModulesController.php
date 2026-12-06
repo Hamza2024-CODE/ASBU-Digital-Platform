@@ -152,7 +152,7 @@ class CmsModulesController extends Controller
             'roleFr' => $p->translations->firstWhere('locale', 'fr')?->role_label ?? '',
         ]);
 
-        $clearedLogos = Media::query()->publiclyCleared()->where('media_type', 'image')->with('translations')->orderByDesc('id')->limit(30)->get()->map(fn (Media $m) => [
+        $clearedLogos = Media::query()->publiclyCleared()->where('media_type', 'image')->with('translations')->orderByDesc('id')->limit(60)->get()->map(fn (Media $m) => [
             'id' => $m->id,
             'title' => $m->translation('ar')?->title ?? $m->original_filename,
             'url' => $m->publicUrl(),
@@ -167,13 +167,21 @@ class CmsModulesController extends Controller
     public function storePartner(Request $request): RedirectResponse
     {
         $data = $this->validatePartner($request);
+        $logoMediaId = $this->resolveUploadedImageMediaId(
+            $request,
+            isset($data['logo_media_id']) ? (int) $data['logo_media_id'] : null,
+            $data['name_ar'],
+            $data['name_en'],
+            $data['name_fr'],
+            'logo_file',
+        );
 
         $partner = Partner::query()->create([
             'code' => Str::slug($data['name_en']).'-'.Str::lower(Str::random(4)),
             'partner_type' => $data['partner_type'],
             'region' => $data['region'],
             'website_url' => $data['website_url'] ?? null,
-            'logo_media_id' => $data['logo_media_id'] ?? null,
+            'logo_media_id' => $logoMediaId,
             'map_x' => $data['map_x'],
             'map_y' => $data['map_y'],
             'is_featured_on_map' => true,
@@ -191,18 +199,26 @@ class CmsModulesController extends Controller
 
         $this->audit->log('partner.created', $request->user(), $partner, null, ['code' => $partner->code], $request);
 
-        return back()->with('success', 'Partner added to Cooperation Map.');
+        return back()->with('success', 'تمت إضافة الشريك وربط شعاره بخريطة التعاون بنجاح.');
     }
 
     public function updatePartner(Request $request, Partner $partner): RedirectResponse
     {
         $data = $this->validatePartner($request);
+        $logoMediaId = $this->resolveUploadedImageMediaId(
+            $request,
+            isset($data['logo_media_id']) ? (int) $data['logo_media_id'] : null,
+            $data['name_ar'],
+            $data['name_en'],
+            $data['name_fr'],
+            'logo_file',
+        );
 
         $partner->update([
             'partner_type' => $data['partner_type'],
             'region' => $data['region'],
             'website_url' => $data['website_url'] ?? null,
-            'logo_media_id' => $data['logo_media_id'] ?? null,
+            'logo_media_id' => $logoMediaId,
             'map_x' => $data['map_x'],
             'map_y' => $data['map_y'],
             'is_active' => $data['is_active'] ?? $partner->is_active,
@@ -220,7 +236,7 @@ class CmsModulesController extends Controller
 
         $this->audit->log('partner.updated', $request->user(), $partner, null, ['code' => $partner->code], $request);
 
-        return back()->with('success', 'Partner updated.');
+        return back()->with('success', 'تم تحديث بيانات الشريك والشعار بنجاح.');
     }
 
     public function destroyPartner(Request $request, Partner $partner): RedirectResponse
@@ -692,6 +708,7 @@ class CmsModulesController extends Controller
             'partner_type' => ['required', Rule::in(['arab_member', 'international_union', 'technical_partner'])],
             'website_url' => ['nullable', 'url', 'max:255'],
             'logo_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'logo_file' => ['nullable', 'image', 'max:10240'],
             'is_active' => ['nullable', 'boolean'],
             'name_ar' => ['required', 'string', 'max:200'],
             'name_en' => ['required', 'string', 'max:200'],
@@ -728,12 +745,13 @@ class CmsModulesController extends Controller
         string $titleAr,
         string $titleEn,
         string $titleFr,
+        string $fileField = 'image_file',
     ): ?int {
-        if (! $request->hasFile('image_file')) {
+        if (! $request->hasFile($fileField)) {
             return $fallbackId;
         }
 
-        $uploaded = $this->uploader->upload($request->file('image_file'), $request->user(), [
+        $uploaded = $this->uploader->upload($request->file($fileField), $request->user(), [
             'rights_status' => Media::RIGHTS_CLEARED_PUBLIC,
             'rights_holder' => 'ASBU Exchange Center',
             'title_ar' => $titleAr,

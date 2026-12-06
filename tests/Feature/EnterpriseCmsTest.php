@@ -274,5 +274,22 @@ class EnterpriseCmsTest extends TestCase
             'title_fr' => 'Publication avec couverture',
             'image_file' => $pubCover,
         ])->assertRedirect()->assertSessionHas('success');
+
+        // Upload & update partner logo directly from Admin Partners module
+        $partnerLogo = UploadedFile::fake()->image('partner-logo.png', 120, 60);
+        $this->actingAs($admin)->post('/admin/partners', [
+            'region' => 'international',
+            'partner_type' => 'international_union',
+            'website_url' => 'https://example.org',
+            'map_x' => 50,
+            'map_y' => 40,
+            'name_ar' => 'شريك بشعار مباشر',
+            'name_en' => 'Partner With Uploaded Logo',
+            'name_fr' => 'Partenaire avec logo',
+            'role_ar' => 'شريك اختباري',
+            'role_en' => 'Test Partner Role',
+            'role_fr' => 'Rôle test',
+            'logo_file' => $partnerLogo,
+        ])->assertRedirect()->assertSessionHas('success');
     }
 }

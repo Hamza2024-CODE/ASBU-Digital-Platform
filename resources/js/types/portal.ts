@@ -206,6 +206,8 @@ export interface CooperationNode {
     name: string;
     role: string;
     details: string;
+    logo?: string | null;
+    websiteUrl?: string | null;
 }
 
 export interface IndicatorMetric {

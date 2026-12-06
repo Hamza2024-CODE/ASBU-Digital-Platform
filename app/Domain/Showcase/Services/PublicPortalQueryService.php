@@ -76,7 +76,7 @@ final class PublicPortalQueryService
         $rows = Partner::query()
             ->where('is_active', true)
             ->where('is_featured_on_map', true)
-            ->with('translations')
+            ->with(['translations', 'logoMedia'])
             ->orderBy('sort_order')
             ->get();
 
@@ -96,6 +96,8 @@ final class PublicPortalQueryService
                 'name' => $tr?->name ?? $p->code,
                 'role' => $tr?->role_label ?? '',
                 'details' => $tr?->description ?? '',
+                'logo' => $p->logoMedia?->publicUrl(),
+                'websiteUrl' => $p->website_url,
             ];
         })->all();
     }
