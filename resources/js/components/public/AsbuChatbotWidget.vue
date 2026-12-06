@@ -6,6 +6,7 @@ import {
     CheckCircle2,
     Headset,
     MessageSquareText,
+    Move,
     RotateCcw,
     Send,
     Sparkles,
@@ -25,9 +26,12 @@ interface ChatMessage {
 }
 
 const STORAGE_TOKEN_KEY = 'asbu-chatbot-token';
+const STORAGE_POS_KEY = 'asbu-chatbot-pos';
+const ORB_SIZE = 58;
+const EDGE_MARGIN = 14;
 
 const page = usePage();
-const { current, pick } = useLocale();
+const { current, dir, pick } = useLocale();
 
 const config = computed<ChatbotPublicConfig | null>(() => page.props.chatbotConfig ?? null);
 const isEnabled = computed(() => config.value?.enabled === true);
@@ -49,6 +53,162 @@ const escalationError = ref('');
 
 let pollTimer: number | null = null;
 const sessionToken = ref<string>('');
+
+const viewportW = ref(1280);
+const viewportH = ref(800);
+const orbX = ref(20);
+const orbY = ref(710);
+const isDragging = ref(false);
+const isHovered = ref(false);
+
+let dragStartPointerX = 0;
+let dragStartPointerY = 0;
+let dragStartOrbX = 0;
+let dragStartOrbY = 0;
+let dragMoved = false;
+let suppressNextClick = false;
+
+function clampCoords(x: number, y: number): { x: number; y: number } {
+    const maxX = Math.max(EDGE_MARGIN, viewportW.value - ORB_SIZE - EDGE_MARGIN);
+    const maxY = Math.max(EDGE_MARGIN, viewportH.value - ORB_SIZE - EDGE_MARGIN);
+    return {
+        x: Math.min(maxX, Math.max(EDGE_MARGIN, x)),
+        y: Math.min(maxY, Math.max(EDGE_MARGIN, y)),
+    };
+}
+
+function getDefaultCoords(): { x: number; y: number } {
+    const bottomGap = viewportW.value < 1280 ? 96 : 24;
+    const defaultX = dir.value === 'rtl' ? 20 : Math.max(20, viewportW.value - ORB_SIZE - 20);
+    const defaultY = Math.max(EDGE_MARGIN, viewportH.value - ORB_SIZE - bottomGap);
+    return clampCoords(defaultX, defaultY);
+}
+
+function loadSavedCoords(): void {
+    viewportW.value = window.innerWidth;
+    viewportH.value = window.innerHeight;
+    try {
+        const raw = localStorage.getItem(STORAGE_POS_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed?.x === 'number' && typeof parsed?.y === 'number') {
+                const clamped = clampCoords(parsed.x, parsed.y);
+                orbX.value = clamped.x;
+                orbY.value = clamped.y;
+                return;
+            }
+        }
+    } catch {
+        // Fallback to default corner.
+    }
+    const def = getDefaultCoords();
+    orbX.value = def.x;
+    orbY.value = def.y;
+}
+
+function saveCoords(): void {
+    try {
+        localStorage.setItem(STORAGE_POS_KEY, JSON.stringify({ x: Math.round(orbX.value), y: Math.round(orbY.value) }));
+    } catch {
+        // Ignore restricted storage environments.
+    }
+}
+
+function onPointerDown(e: PointerEvent): void {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragStartPointerX = e.clientX;
+    dragStartPointerY = e.clientY;
+    dragStartOrbX = orbX.value;
+    dragStartOrbY = orbY.value;
+    dragMoved = false;
+    window.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+}
+
+function onPointerMove(e: PointerEvent): void {
+    const dx = e.clientX - dragStartPointerX;
+    const dy = e.clientY - dragStartPointerY;
+    if (!dragMoved && Math.hypot(dx, dy) > 6) {
+        dragMoved = true;
+        isDragging.value = true;
+    }
+    if (dragMoved) {
+        e.preventDefault();
+        const clamped = clampCoords(dragStartOrbX + dx, dragStartOrbY + dy);
+        orbX.value = clamped.x;
+        orbY.value = clamped.y;
+    }
+}
+
+function onPointerUp(): void {
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
+
+    if (dragMoved) {
+        isDragging.value = false;
+        suppressNextClick = true;
+        saveCoords();
+    } else {
+        isDragging.value = false;
+    }
+}
+
+function handleOrbClick(): void {
+    if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+    }
+    open.value = !open.value;
+}
+
+function handleWindowResize(): void {
+    viewportW.value = window.innerWidth;
+    viewportH.value = window.innerHeight;
+    const clamped = clampCoords(orbX.value, orbY.value);
+    orbX.value = clamped.x;
+    orbY.value = clamped.y;
+}
+
+const orbStyle = computed(() => ({
+    left: `${orbX.value}px`,
+    top: `${orbY.value}px`,
+    width: `${ORB_SIZE}px`,
+    height: `${ORB_SIZE}px`,
+}));
+
+const tooltipOnEnd = computed(() => orbX.value < viewportW.value / 2);
+
+const dialogStyle = computed(() => {
+    const width = Math.min(400, viewportW.value - 24);
+    const orbCenterX = orbX.value + ORB_SIZE / 2;
+    const alignedLeft =
+        orbCenterX > viewportW.value / 2
+            ? orbX.value + ORB_SIZE - width
+            : orbX.value;
+    const left = Math.min(viewportW.value - width - 12, Math.max(12, alignedLeft));
+
+    const openAbove = orbY.value > viewportH.value / 2;
+    if (openAbove) {
+        const bottom = viewportH.value - orbY.value + 14;
+        const maxH = Math.max(280, Math.min(540, orbY.value - 26));
+        return {
+            left: `${left}px`,
+            bottom: `${bottom}px`,
+            width: `${width}px`,
+            maxHeight: `${maxH}px`,
+        };
+    }
+    const top = orbY.value + ORB_SIZE + 14;
+    const maxH = Math.max(280, Math.min(540, viewportH.value - top - 20));
+    return {
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${width}px`,
+        maxHeight: `${maxH}px`,
+    };
+});
 
 const headerGradient = computed(() => {
     const tone = config.value?.accentTone || 'navy_gold';
@@ -287,6 +447,8 @@ watch(open, async (isOpen) => {
 });
 
 onMounted(() => {
+    loadSavedCoords();
+    window.addEventListener('resize', handleWindowResize, { passive: true });
     sessionToken.value = getOrCreateToken();
     if (isEnabled.value) {
         fetchHistory(true);
@@ -295,6 +457,10 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    window.removeEventListener('resize', handleWindowResize);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
     stopPolling();
 });
 </script>
@@ -314,7 +480,8 @@ onUnmounted(() => {
                 v-if="open"
                 role="dialog"
                 :aria-label="config.botName"
-                class="fixed bottom-40 end-4 z-50 flex max-h-[72vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-[0_24px_60px_-15px_rgba(7,17,30,0.45)] backdrop-blur-2xl sm:w-[400px] xl:bottom-24 xl:end-6 dark:border-white/15 dark:bg-[#0E1A2E]/95"
+                :style="dialogStyle"
+                class="fixed z-50 flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-[0_24px_60px_-15px_rgba(7,17,30,0.45)] backdrop-blur-2xl dark:border-white/15 dark:bg-[#0E1A2E]/95"
             >
                 <!-- Header -->
                 <header :class="`relative flex items-center justify-between gap-3 bg-gradient-to-r ${headerGradient} px-4 py-3.5 text-white`">
@@ -552,30 +719,72 @@ onUnmounted(() => {
             </section>
         </Transition>
 
-        <!-- Floating Launcher Button -->
-        <button
-            type="button"
-            :aria-expanded="open"
-            :aria-label="config.botName"
-            :class="`group fixed bottom-24 end-4 z-40 flex items-center gap-2.5 rounded-full bg-gradient-to-r ${headerGradient} p-3 sm:px-4 sm:py-3 text-white shadow-[0_14px_35px_-6px_rgba(11,22,38,0.55)] ring-2 ring-asbu-gold/75 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_-8px_rgba(196,164,98,0.5)] active:scale-95 sm:end-6 xl:bottom-6`"
-            @click="open = !open"
+        <!-- Draggable Circular Floating Chatbot Orb -->
+        <div
+            :style="orbStyle"
+            class="fixed z-40 touch-none select-none"
+            @mouseenter="isHovered = true"
+            @mouseleave="isHovered = false"
         >
-            <span class="relative flex h-6 w-6 items-center justify-center">
-                <span
-                    v-if="!open"
-                    class="absolute inset-0 animate-ping rounded-full bg-asbu-gold/35"
-                    aria-hidden="true"
-                ></span>
-                <X v-if="open" class="relative h-5 w-5 text-asbu-gold" />
-                <MessageSquareText v-else class="relative h-5 w-5 text-asbu-gold transition-transform duration-300 group-hover:scale-110" />
+            <!-- Ambient Soft Halo Pulse when idle -->
+            <span
+                v-if="!open && !isDragging"
+                class="pointer-events-none absolute -inset-1 animate-pulse rounded-full bg-gradient-to-tr from-asbu-gold/45 via-cyan-400/35 to-asbu-gold/45 blur-md"
+                aria-hidden="true"
+            ></span>
+
+            <!-- Hover Pill Tooltip (does not cover content at rest) -->
+            <Transition
+                enter-active-class="transition duration-200 ease-out"
+                enter-from-class="scale-95 opacity-0"
+                enter-to-class="scale-100 opacity-100"
+                leave-active-class="transition duration-150 ease-in"
+                leave-from-class="scale-100 opacity-100"
+                leave-to-class="scale-95 opacity-0"
+            >
+                <div
+                    v-if="isHovered && !isDragging && !open"
+                    class="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-asbu-gold/40 bg-[#0B1626]/95 px-3 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-xl"
+                    :class="tooltipOnEnd ? 'left-full ml-2.5' : 'right-full mr-2.5'"
+                >
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                        <span>{{ config.botName }}</span>
+                        <span class="text-white/40">·</span>
+                        <span class="text-[10px] font-medium text-asbu-gold">
+                            {{ pick({ ar: 'اسحب للتحريك', en: 'Drag to move', fr: 'Glisser' }) }}
+                        </span>
+                    </div>
+                </div>
+            </Transition>
+
+            <button
+                type="button"
+                :aria-expanded="open"
+                :aria-label="config.botName"
+                :class="`group relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br ${headerGradient} text-white shadow-[0_14px_35px_-6px_rgba(11,22,38,0.6)] ring-2 ring-asbu-gold/85 backdrop-blur-xl transition-transform duration-200 ${isDragging ? 'scale-110 cursor-grabbing ring-4 ring-asbu-gold' : 'cursor-grab hover:scale-105 active:scale-95'}`"
+                @pointerdown="onPointerDown"
+                @click="handleOrbClick"
+            >
+                <!-- Subtle Inner Shimmer Rim -->
+                <span class="pointer-events-none absolute inset-1 rounded-full border border-white/20" aria-hidden="true"></span>
+
+                <X v-if="open" class="relative h-6 w-6 text-asbu-gold transition-transform duration-200 group-hover:rotate-90" />
+                <template v-else>
+                    <MessageSquareText class="relative h-6 w-6 text-asbu-gold transition-transform duration-200 group-hover:scale-110" />
+                    <span
+                        class="absolute -bottom-0.5 -end-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#0B1626] text-sky-300 ring-1 ring-asbu-gold/70 shadow-xs"
+                        aria-hidden="true"
+                    >
+                        <Move class="h-2.5 w-2.5" />
+                    </span>
+                </template>
+
                 <span
                     v-if="hasUnreadAdminReply && !open"
-                    class="absolute -end-1 -top-1 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0B192E]"
+                    class="absolute -top-0.5 -start-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0B1626] animate-bounce"
                 ></span>
-            </span>
-            <span class="hidden text-xs font-extrabold tracking-wide text-white sm:inline">
-                {{ config.botName }}
-            </span>
-        </button>
+            </button>
+        </div>
     </div>
 </template>
