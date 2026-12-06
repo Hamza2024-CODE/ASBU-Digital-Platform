@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+
+@theme {
+    --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-asbu-primary: #174D83;
+    --color-asbu-primary-dark: #3B82C4;
+    --color-asbu-secondary: #2877A8;
+    --color-asbu-gold: #B89B62;
+    --color-asbu-bg: #F4F7FA;
+    --color-asbu-dark: #0B1220;
+    --color-asbu-surface-dark: #111C2D;
+}
+
+@layer base {
+    html[dir='rtl'] body {
+        font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    html[dir='ltr'] body {
+        font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+}
