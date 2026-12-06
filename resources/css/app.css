@@ -127,12 +127,84 @@
     animation-play-state: paused;
 }
 
+/* Hero Entrance & Dynamic Text Animations */
+@keyframes asbu-hero-in-rtl {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translate3d(34px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes asbu-hero-in-ltr {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translate3d(-34px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes asbu-gold-sheen {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+html[dir='rtl'] .asbu-hero-animate {
+    animation: asbu-hero-in-rtl 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[dir='ltr'] .asbu-hero-animate {
+    animation: asbu-hero-in-ltr 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.asbu-hero-bar-sheen {
+    background: linear-gradient(90deg, #c4a462, #fef3c7, #395789, #c4a462);
+    background-size: 250% 100%;
+    animation: asbu-gold-sheen 5s ease infinite;
+}
+
+.asbu-phrase-enter-active,
+.asbu-phrase-leave-active {
+    transition:
+        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.asbu-phrase-enter-from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+}
+
+.asbu-phrase-leave-to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .asbu-reveal,
-    .asbu-reveal-scale {
+    .asbu-reveal-scale,
+    .asbu-hero-animate,
+    .asbu-hero-bar-sheen {
         opacity: 1 !important;
+        filter: none !important;
         transform: none !important;
         transition: none !important;
+        animation: none !important;
     }
     .asbu-ticker-track,
     .asbu-ticker-track-fast {

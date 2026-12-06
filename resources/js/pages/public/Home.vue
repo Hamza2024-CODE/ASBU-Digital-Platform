@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     Radio,
@@ -40,7 +40,7 @@ import type {
 
 defineOptions({ layout: PublicLayout });
 
-defineProps<{
+const props = defineProps<{
     profile: InstitutionalProfile;
     ticker: TickerFeed;
     articles: ArticleItem[];
@@ -55,6 +55,32 @@ defineProps<{
 const { dir, dict, pathFor, pick } = useLocale();
 const heroSearch = ref('');
 const quickRibbonMode = ref<'stats' | 'services'>('stats');
+const activeHeroPhraseIndex = ref(0);
+let phraseTimer: ReturnType<typeof setInterval> | null = null;
+
+const heroPhrases = computed(() => [
+    props.profile.heroSubtitle,
+    pick({
+        ar: 'تجاوز التبادل السنوي 14,113 خبراً وأكثر من 600 برنامج تلفزيوني (+200%) و897 خبراً رياضياً عبر شبكاتنا الرقمية.',
+        en: 'Over 14,113 annual news exchanges, 600+ TV programs (+200%), and 897 sports feeds delivered seamlessly.',
+        fr: 'Plus de 14 113 sujets échangés, 600+ programmes TV (+200 %) et 897 sujets sportifs chaque année.',
+    }),
+    pick({
+        ar: 'شراكة فاعلة مع عرب سات والأوروفزيون والآسيافزيون واتحاد الإذاعات الإفريقية وكوبيام من مقر المركز ببوشاوي، الجزائر.',
+        en: 'Bridging Arab broadcasters with Arabsat, EBU, ABU, AUB, and COPEAM from Bouchaoui Center in Algiers.',
+        fr: 'Partenariat actif avec Arabsat, UER, ABU, UAR et COPEAM depuis le Centre de Bouchaoui à Alger.',
+    }),
+]);
+
+onMounted(() => {
+    phraseTimer = setInterval(() => {
+        activeHeroPhraseIndex.value = (activeHeroPhraseIndex.value + 1) % heroPhrases.value.length;
+    }, 4800);
+});
+
+onBeforeUnmount(() => {
+    if (phraseTimer) clearInterval(phraseTimer);
+});
 
 function submitHeroSearch(): void {
     const q = heroSearch.value.trim();
@@ -73,61 +99,95 @@ function submitHeroSearch(): void {
             class="absolute inset-0 h-full w-full object-cover object-center opacity-60 transition-transform duration-1000"
         />
         <div
-            class="absolute inset-0 bg-gradient-to-b from-[#07111E]/75 via-[#0B1626]/45 to-[#07111E]/75"
+            class="absolute inset-0 bg-gradient-to-b from-[#07111E]/75 via-[#0B1626]/45 to-[#07111E]/75 rtl:bg-gradient-to-l rtl:from-[#07111E]/88 rtl:via-[#0B1626]/65 rtl:to-[#07111E]/30 ltr:bg-gradient-to-r ltr:from-[#07111E]/88 ltr:via-[#0B1626]/65 ltr:to-[#07111E]/30"
             aria-hidden="true"
         ></div>
 
-        <!-- Centered Headline & Frosted Glass Search Input (Above the Wave) -->
-        <div class="relative z-10 mx-auto w-full max-w-4xl px-4 pb-32 pt-40 text-center sm:px-6 sm:pb-40 sm:pt-48 lg:px-8">
-            <div v-reveal class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0B1626]/50 px-4 py-1 text-xs font-bold tracking-wider uppercase text-amber-200 backdrop-blur-md">
-                <span class="h-2 w-2 rounded-full bg-asbu-gold"></span>
-                <span>{{ profile.heroEyebrow }}</span>
-            </div>
+        <!-- Right-Aligned (Start) Animated Headline, Dynamic Rotating Tagline & Search Input -->
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-32 pt-40 sm:px-6 sm:pb-40 sm:pt-48 lg:px-8">
+            <div class="max-w-2xl text-start">
+                <h1
+                    class="asbu-hero-animate text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-[54px]"
+                    style="animation-delay: 80ms"
+                >
+                    {{ profile.heroTitle }}
+                </h1>
 
-            <h1 v-reveal="{ delay: 60 }" class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-[54px]">
-                {{ profile.heroTitle }}
-            </h1>
+                <!-- Animated Shimmer Accent Line -->
+                <div
+                    class="asbu-hero-animate asbu-hero-bar-sheen mt-4 h-1.5 w-32 rounded-full"
+                    style="animation-delay: 160ms"
+                    aria-hidden="true"
+                ></div>
 
-            <p v-reveal="{ delay: 110 }" class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-100/95 sm:text-base">
-                {{ profile.heroSubtitle }}
-            </p>
+                <!-- Animated Transitioning Subtitle Carousel -->
+                <div class="asbu-hero-animate mt-4 min-h-[3.5rem]" style="animation-delay: 240ms">
+                    <Transition name="asbu-phrase" mode="out-in">
+                        <p
+                            :key="activeHeroPhraseIndex"
+                            class="text-sm leading-relaxed text-slate-100/95 sm:text-base"
+                        >
+                            {{ heroPhrases[activeHeroPhraseIndex] }}
+                        </p>
+                    </Transition>
 
-            <!-- Translucent Pill Search Box -->
-            <form v-reveal="{ delay: 150 }" class="mx-auto mt-7 max-w-md" @submit.prevent="submitHeroSearch">
-                <div class="relative flex items-center">
-                    <input
-                        v-model="heroSearch"
-                        type="search"
-                        :placeholder="pick({ ar: 'عمّ تبحث؟ أخبار، خدمات، وثائق، شركاء...', en: 'What are you looking for?', fr: 'Que recherchez-vous ?' })"
-                        class="w-full rounded-full border border-white/45 bg-white/20 py-3 pe-12 ps-6 text-sm text-white placeholder:text-white/85 shadow-2xl backdrop-blur-md transition focus:border-asbu-gold focus:bg-white/30 focus:outline-none"
-                    />
-                    <button
-                        type="submit"
-                        :aria-label="dict.searchButton"
-                        class="absolute end-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-asbu-gold hover:text-[#0B1626]"
-                    >
-                        <Search class="h-4 w-4" />
-                    </button>
+                    <div class="mt-3 flex items-center gap-1.5">
+                        <button
+                            v-for="(_, idx) in heroPhrases"
+                            :key="`phrase-dot-${idx}`"
+                            type="button"
+                            class="h-1.5 rounded-full transition-all duration-300"
+                            :class="activeHeroPhraseIndex === idx ? 'w-7 bg-asbu-gold' : 'w-2.5 bg-white/35 hover:bg-white/60'"
+                            :aria-label="`Phrase ${idx + 1}`"
+                            @click="activeHeroPhraseIndex = idx"
+                        />
+                    </div>
                 </div>
-            </form>
 
-            <!-- Secondary Subtle Actions -->
-            <div v-reveal="{ delay: 190 }" class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                    :href="pathFor('technical-services')"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-asbu-gold/95 px-5 py-2 text-xs font-extrabold text-[#0B1626] shadow-md transition hover:bg-amber-200"
+                <!-- Translucent Pill Search Box Aligned on the Right (Start) -->
+                <form
+                    class="asbu-hero-animate mt-6 max-w-md"
+                    style="animation-delay: 320ms"
+                    @submit.prevent="submitHeroSearch"
                 >
-                    <span>{{ dict.explorePlatform }}</span>
-                    <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
-                    <ArrowRight v-else class="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                    :href="pathFor('about')"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-5 py-2 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+                    <div class="relative flex items-center">
+                        <input
+                            v-model="heroSearch"
+                            type="search"
+                            :placeholder="pick({ ar: 'عمّ تبحث؟ أخبار، خدمات، وثائق، شركاء...', en: 'What are you looking for?', fr: 'Que recherchez-vous ?' })"
+                            class="w-full rounded-full border border-white/45 bg-white/20 py-3 pe-12 ps-6 text-sm text-white placeholder:text-white/85 shadow-2xl backdrop-blur-md transition focus:border-asbu-gold focus:bg-white/30 focus:outline-none"
+                        />
+                        <button
+                            type="submit"
+                            :aria-label="dict.searchButton"
+                            class="absolute end-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-asbu-gold hover:text-[#0B1626]"
+                        >
+                            <Search class="h-4 w-4" />
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Action Buttons Aligned on the Right (Start) -->
+                <div
+                    class="asbu-hero-animate mt-5 flex flex-wrap items-center justify-start gap-3"
+                    style="animation-delay: 400ms"
                 >
-                    <Building2 class="h-3.5 w-3.5" />
-                    <span>{{ pick({ ar: 'التعريف بالمركز والاتحاد', en: 'About Center & ASBU', fr: 'Le Centre & l’ASBU' }) }}</span>
-                </Link>
+                    <Link
+                        :href="pathFor('technical-services')"
+                        class="inline-flex items-center gap-1.5 rounded-full bg-asbu-gold/95 px-5 py-2 text-xs font-extrabold text-[#0B1626] shadow-md transition hover:bg-amber-200"
+                    >
+                        <span>{{ dict.explorePlatform }}</span>
+                        <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                        <ArrowRight v-else class="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                        :href="pathFor('about')"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-5 py-2 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+                    >
+                        <Building2 class="h-3.5 w-3.5" />
+                        <span>{{ pick({ ar: 'التعريف بالمركز والاتحاد', en: 'About Center & ASBU', fr: 'Le Centre & l’ASBU' }) }}</span>
+                    </Link>
+                </div>
             </div>
         </div>
 
