@@ -48,10 +48,51 @@ export interface ContactDepartment {
     email: string;
 }
 
+export interface UnionMembershipTier {
+    key: string;
+    title: string;
+    description: string;
+}
+
+export interface UnionOverview {
+    name: string;
+    foundedLabel: string;
+    headquartersImage: string;
+    summary: string;
+    sportsRightsNote: string;
+    menosSummary: string;
+    menosAwards: string[];
+    membershipTypes: UnionMembershipTier[];
+}
+
+export interface TeamMember {
+    name: string;
+    role: string;
+}
+
+export interface OperationalTeams {
+    tv: {
+        description: string;
+        serviceHours: string;
+        schedule: string;
+        phones: string[];
+        email: string;
+        members: TeamMember[];
+    };
+    radio: {
+        description: string;
+        summary: string;
+        phones: string[];
+        email: string;
+        members: TeamMember[];
+    };
+}
+
 export interface InstitutionalProfile {
     foundedYear: number;
     algiersHqYear: string;
     hqImage?: string;
+    youtubeChannel?: string;
     heroEyebrow: string;
     heroTitle: string;
     heroSubtitle: string;
@@ -64,8 +105,15 @@ export interface InstitutionalProfile {
         name: string;
         title: string;
         image?: string;
+        birthYear: number;
+        degree: string;
+        electedDate: string;
+        assumptionDate: string;
         bio: string;
+        careerMilestones: string[];
     };
+    union: UnionOverview;
+    operationalTeams: OperationalTeams;
     contact: {
         phones: string[];
         email: string;
@@ -73,6 +121,41 @@ export interface InstitutionalProfile {
         parentUnion: string;
         departments: ContactDepartment[];
     };
+}
+
+export interface TechnicalAppItem {
+    key: string;
+    name: string;
+    subtitle: string;
+    url?: string;
+    description: string;
+}
+
+export interface EngineeringDivisionItem {
+    key: string;
+    title: string;
+    summary: string;
+    highlights: string[];
+    linkLabel?: string;
+    linkUrl?: string;
+}
+
+export interface PartnerProfileItem {
+    code: string;
+    name: string;
+    shortName: string;
+    founded: string;
+    logo: string;
+    url?: string;
+    description: string;
+    highlights: string[];
+}
+
+export interface InternationalCoopItem {
+    key: string;
+    title: string;
+    stat?: string;
+    description: string;
 }
 
 export interface TechnicalSystemItem {
@@ -154,4 +237,5 @@ export interface PublicationItem {
     rightsCleared: boolean;
     title: string;
     summary: string;
+    downloadUrl?: string | null;
 }

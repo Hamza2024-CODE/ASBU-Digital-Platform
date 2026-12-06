@@ -199,7 +199,8 @@ final class PublicPortalQueryService
             ->publiclyCleared()
             ->where('media_type', 'image')
             ->where('storage_path', 'not like', 'images/brand/%')
-            ->where('storage_path', '!=', 'images/official/center-director.webp')
+            ->where('storage_path', 'not like', 'images/partners/%')
+            ->whereNotIn('storage_path', ['images/official/center-director.webp', 'images/official/asbu-union-hq.webp'])
             ->when($collectionItems->isNotEmpty(), fn (Builder $q) => $q->whereNotIn('id', $collectionItems->pluck('id')))
             ->with('translations')
             ->orderByDesc('id')
@@ -232,7 +233,13 @@ final class PublicPortalQueryService
     public function publications(string $locale): array
     {
         $l = LocaleRegistry::normalize($locale);
-        $rows = Publication::query()->publiclyCleared()->with('translations')->orderByDesc('published_year')->get();
+        $rows = Publication::query()
+            ->publiclyCleared()
+            ->with(['translations', 'fileMedia'])
+            ->orderByRaw('case when file_media_id is null then 1 else 0 end')
+            ->orderByDesc('published_year')
+            ->orderBy('id')
+            ->get();
 
         if ($rows->isEmpty()) {
             return $this->fallback->publications($l);
@@ -249,6 +256,7 @@ final class PublicPortalQueryService
                 'rightsCleared' => $p->public_clearance_confirmed,
                 'title' => $tr?->title ?? $p->uuid,
                 'summary' => $tr?->summary ?? '',
+                'downloadUrl' => $p->fileMedia?->publicUrl(),
             ];
         })->all();
     }

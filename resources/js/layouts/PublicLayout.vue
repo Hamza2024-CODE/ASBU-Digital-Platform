@@ -14,6 +14,7 @@ import {
     Phone,
     MapPin,
     Network,
+    Video,
 } from '@lucide/vue';
 import { useLocale } from '@/composables/useLocale';
 import { useTheme } from '@/composables/useTheme';
@@ -265,6 +266,18 @@ function isActive(href: string): boolean {
                             <li class="flex items-center gap-2">
                                 <Mail class="h-4 w-4 shrink-0 text-asbu-gold" />
                                 <a href="mailto:dir@asbucenter.dz" class="hover:text-white">dir@asbucenter.dz</a>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <Video class="h-4 w-4 shrink-0 text-asbu-gold" />
+                                <a
+                                    href="https://www.youtube.com/@menosasbu8222"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="hover:text-white"
+                                    dir="ltr"
+                                >
+                                    @menosasbu8222 (YouTube)
+                                </a>
                             </li>
                         </ul>
                     </div>

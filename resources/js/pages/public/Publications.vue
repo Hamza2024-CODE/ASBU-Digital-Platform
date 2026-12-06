@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
-import { FileText, ShieldCheck, Search } from '@lucide/vue';
+import { FileText, ShieldCheck, Search, FileDown } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
@@ -76,6 +76,17 @@ const filteredPublications = computed(() => {
                     </div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-white">{{ pub.title }}</h3>
                     <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ pub.summary }}</p>
+                    <div v-if="pub.downloadUrl" class="mt-4">
+                        <a
+                            :href="pub.downloadUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 rounded-xl bg-asbu-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-asbu-secondary"
+                        >
+                            <FileDown class="h-4 w-4" />
+                            <span>{{ pick({ ar: 'تحميل / قراءة الوثيقة PDF', en: 'Download / View PDF', fr: 'Télécharger / Lire le PDF' }) }}</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

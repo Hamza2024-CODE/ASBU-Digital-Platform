@@ -8,6 +8,7 @@ import {
     ArrowLeft,
     ArrowRight,
     FileText,
+    FileDown,
     Building2,
 } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
@@ -340,6 +341,17 @@ const { dir, dict, pathFor, pick } = useLocale();
                         </div>
                         <h3 class="font-bold text-slate-900 dark:text-white">{{ pub.title }}</h3>
                         <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ pub.summary }}</p>
+                        <div v-if="pub.downloadUrl" class="mt-3">
+                            <a
+                                :href="pub.downloadUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-asbu-primary hover:underline dark:text-asbu-gold"
+                            >
+                                <FileDown class="h-3.5 w-3.5" />
+                                <span>{{ pick({ ar: 'تحميل PDF', en: 'Download PDF', fr: 'Télécharger PDF' }) }}</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

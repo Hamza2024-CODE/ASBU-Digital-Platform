@@ -42,12 +42,12 @@ class PortalController extends Controller
 
         return Inertia::render('public/Home', [
             'profile' => $profile,
-            'articles' => $this->portalQueries->articles($locale),
+            'articles' => array_slice($this->portalQueries->articles($locale), 0, 3),
             'indicators' => $this->portalQueries->indicators($locale),
             'systems' => $this->showcase->technicalSystems($locale),
             'nodes' => $this->portalQueries->cooperationNodes($locale),
             'events' => $this->portalQueries->events($locale),
-            'publications' => $this->portalQueries->publications($locale),
+            'publications' => array_slice($this->portalQueries->publications($locale), 0, 4),
             'gallery' => $this->portalQueries->gallery($locale),
             'schemaJsonLd' => $schema,
         ]);
@@ -88,6 +88,12 @@ class PortalController extends Controller
         return Inertia::render('public/TechnicalServices', [
             'profile' => $this->showcase->profile($locale),
             'systems' => $this->showcase->technicalSystems($locale),
+            'technicalApps' => $this->showcase->technicalApps($locale),
+            'engineeringDivisions' => $this->showcase->engineeringDivisions($locale),
+            'technicalDocs' => array_values(array_filter(
+                $this->portalQueries->publications($locale),
+                fn (array $doc): bool => ! empty($doc['downloadUrl']),
+            )),
             'innovation' => $this->portalQueries->innovationProjects($locale),
         ]);
     }
@@ -99,6 +105,8 @@ class PortalController extends Controller
         return Inertia::render('public/Cooperation', [
             'profile' => $this->showcase->profile($locale),
             'nodes' => $this->portalQueries->cooperationNodes($locale),
+            'partnerProfiles' => $this->showcase->partnerProfiles($locale),
+            'internationalCooperation' => $this->showcase->internationalCooperation($locale),
         ]);
     }
 

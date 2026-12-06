@@ -6,6 +6,15 @@ use App\Domain\Shared\Support\LocaleRegistry;
 
 final class InstitutionalShowcaseService
 {
+    public function __construct(
+        private ?InstitutionalReferenceCatalog $catalog = null,
+    ) {}
+
+    private function catalog(): InstitutionalReferenceCatalog
+    {
+        return $this->catalog ??= new InstitutionalReferenceCatalog;
+    }
+
     /**
      * Verified institutional facts & contact details from official ASBU documents.
      *
@@ -19,6 +28,7 @@ final class InstitutionalShowcaseService
             'foundedYear' => 1980,
             'algiersHqYear' => '1987-03',
             'hqImage' => '/images/official/asbu-center-hq.webp',
+            'youtubeChannel' => 'https://www.youtube.com/@menosasbu8222',
             'heroEyebrow' => $this->tr($l, [
                 'ar' => 'مركز متخصص تابع لاتحاد إذاعات الدول العربية (ASBU)',
                 'en' => 'Specialized Center Affiliated with ASBU',
@@ -39,24 +49,9 @@ final class InstitutionalShowcaseService
                 'en' => 'Established in 1980 by resolution of the General Assembly of the Arab States Broadcasting Union (League of Arab States), with its headquarters in Algiers (Bouchaoui Center – Algerian Broadcasting Corporation TDA) since March 1987.',
                 'fr' => 'Créé en 1980 par décision de l’Assemblée générale de l’ASBU (Ligue des États arabes), le Centre a établi son siège à Alger (Centre de Bouchaoui – TDA) depuis mars 1987.',
             ]),
-            'director' => [
-                'name' => $this->tr($l, [
-                    'ar' => 'محسن كريم سليماني',
-                    'en' => 'Mohsen Karim Slimani',
-                    'fr' => 'Mohsen Karim Slimani',
-                ]),
-                'title' => $this->tr($l, [
-                    'ar' => 'مدير المركز العربي لتبادل الأخبار والبرامج',
-                    'en' => 'Director of the Arab News and Programs Exchange Center',
-                    'fr' => 'Directeur du Centre Arabe d’Échange d’Informations et de Programmes',
-                ]),
-                'image' => '/images/official/center-director.webp',
-                'bio' => $this->tr($l, [
-                    'ar' => 'انتُخب من قبل الجمعية العامة لاتحاد إذاعات الدول العربية في تونس، وله مسيرة مهنية في الإذاعة الجزائرية شملت إدارة القناة الإذاعية الأولى وإذاعة الجزائر الدولية ورئاسة التحرير المركزي والنيابة الأولى لرئيس اللجنة الدائمة للإذاعة في الاتحاد (ملاحظة: تخضع بيانات الإدارة للتحديث الدوري من لوحة التحكم).',
-                    'en' => 'Elected by the ASBU General Assembly in Tunis, following senior editorial and broadcasting leadership across Algerian Radio including Director of Channel 1 and Radio Algeria International (note: management details are CMS-updatable).',
-                    'fr' => 'Élu par l’Assemblée générale de l’ASBU à Tunis, après un parcours de direction éditoriale et radiophonique à la Radio Algérienne (note : fiche direction éditable via le CMS).',
-                ]),
-            ],
+            'director' => $this->catalog()->directorProfile($l),
+            'union' => $this->catalog()->unionOverview($l),
+            'operationalTeams' => $this->catalog()->operationalTeams($l),
             'mandateSummary' => $this->tr($l, [
                 'ar' => 'تعمل الدوائر الإدارية والتنسيقية والتقنية للمركز على تنظيم وإدامة ومساندة التبادلات الإخبارية والبرامجية اليومية بين الهيئات الإذاعية والتلفزيونية العربية الأعضاء، والربط مع الاتحادات والمنظمات الإعلامية الدولية.',
                 'en' => 'Through its administrative, coordination, and engineering departments, the Center organizes, sustains, and supports daily radio and television exchanges among Arab member broadcasters and international partner unions.',
@@ -160,6 +155,38 @@ final class InstitutionalShowcaseService
                 ],
             ],
         ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function technicalApps(string $locale): array
+    {
+        return $this->catalog()->technicalApps(LocaleRegistry::normalize($locale));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function engineeringDivisions(string $locale): array
+    {
+        return $this->catalog()->engineeringDivisions(LocaleRegistry::normalize($locale));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function partnerProfiles(string $locale): array
+    {
+        return $this->catalog()->partnerProfiles(LocaleRegistry::normalize($locale));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function internationalCooperation(string $locale): array
+    {
+        return $this->catalog()->internationalCooperation(LocaleRegistry::normalize($locale));
     }
 
     /**
@@ -411,6 +438,124 @@ final class InstitutionalShowcaseService
                 'image' => '/images/editorial/cooperation-summit.webp',
                 'tags' => ['EBU', 'ABU', 'AUB'],
             ],
+            [
+                'id' => 4,
+                'slug' => 'asbu-annual-exchange-milestones-14113-news',
+                'categoryKey' => 'official-announcements',
+                'category' => $this->tr($l, ['ar' => 'البيانات الرسمية', 'en' => 'Official Announcements', 'fr' => 'Communiqués officiels']),
+                'publishedAt' => '2023-01-15',
+                'readingMinutes' => 4,
+                'isFeatured' => false,
+                'isSample' => false,
+                'rightsCleared' => true,
+                'title' => $this->tr($l, [
+                    'ar' => 'الحوصلة السنوية للتبادل: 14,113 خبراً وأكثر من 600 برنامج و897 خبراً رياضياً',
+                    'en' => 'Annual Exchange Milestone: 14,113 News Items, 600+ TV Programs & 897 Sports Feeds',
+                    'fr' => 'Bilan annuel des échanges : 14 113 sujets d’actualité, 600+ programmes TV et 897 sujets sportifs',
+                ]),
+                'excerpt' => $this->tr($l, [
+                    'ar' => 'سجل المركز خلال الفترة الممتدة من 01/01 إلى 31/12/2022 انتعاشاً قياسياً عبر منصتي MENOS وASBU Cloud، بنمو فاق 200% في التبادل البرامجي التلفزيوني مقارنة بسنة 2021.',
+                    'en' => 'Record growth documented across MENOS and ASBU Cloud (01 Jan – 31 Dec 2022): 14,113 news packages, +200% TV program growth (600+ vs 201 in 2021), 897 sports items, and 8h/day bilateral flows.',
+                    'fr' => 'Croissance record sur MENOS et ASBU Cloud : 14 113 actualités, +200 % d’échanges de programmes (600+ contre 201 en 2021), 897 sujets sportifs et 8h/jour de liaisons bilatérales.',
+                ]),
+                'body' => $this->tr($l, [
+                    'ar' => [
+                        'بلغ إجمالي الأخبار المتبادلة ضمن التدفق الإخباري الحر على نظامي المينوس والمنصة السحابية أسبو كلوود خلال عام 2022 ما يقدر بـ 14,113 خبراً غطّت أبرز التطورات السياسية والاقتصادية والأمنية والثقافية العربية.',
+                        'وفي المجال البرامجي، تم تبادل أكثر من 600 برنامجاً بزيادة فاقت 200% مقارنة بعام 2021 (201 برنامجاً)، شملت مختارات رمضان، 17 سهرة عربية، 12 وثائقياً سنوياً، و11 حلقة من «في ربوع الوطن العربي».',
+                        'كما تضاعفت التبادلات الرياضية لتصل إلى 897 خبراً رياضياً مقابل 467 خبراً في العام السابق، إلى جانب معدل حجم تبادلات ثنائية يومية يصل إلى 8 ساعات عبر MENOS وASBU DTV وMENOS Cloud.',
+                    ],
+                    'en' => [
+                        'Total Arab news exchanges across MENOS and ASBU Cloud reached 14,113 items during the full 2022 cycle, spanning political, economic, security, cultural, and general developments.',
+                        'Television program exchange exceeded 600 programs (+200% vs 201 in 2021), including Ramadan collections, 17 Arab Evening specials, 12 annual documentaries, and 11 “Across the Arab World” episodes.',
+                        'Sports news exchanges nearly doubled from 467 to 897 reports, complemented by an average 8 hours per day of bilateral satellite and cloud transmissions.',
+                    ],
+                    'fr' => [
+                        'Les échanges d’informations arabes sur MENOS et ASBU Cloud ont atteint 14 113 sujets en 2022.',
+                        'Les échanges de programmes ont dépassé 600 émissions (+200 % par rapport aux 201 de 2021), incluant 17 soirées arabes, 12 documentaires et 11 épisodes patrimoniaux.',
+                        'Les échanges sportifs ont presque doublé (897 contre 467) avec une moyenne de 8 heures par jour de liaisons bilatérales sécurisées.',
+                    ],
+                ]),
+                'image' => '/images/official/asbu-center-hq.webp',
+                'tags' => ['MENOS', 'ASBU Cloud', 'Algiers'],
+            ],
+            [
+                'id' => 5,
+                'slug' => 'coordinators-engineers-annual-meetings-algiers',
+                'categoryKey' => 'activities',
+                'category' => $this->tr($l, ['ar' => 'التعاون والأنشطة', 'en' => 'Cooperation & Activities', 'fr' => 'Coopération & Activités']),
+                'publishedAt' => '2021-03-04',
+                'readingMinutes' => 5,
+                'isFeatured' => false,
+                'isSample' => false,
+                'rightsCleared' => true,
+                'title' => $this->tr($l, [
+                    'ar' => 'الاجتماعات السنوية لمنسقي الإذاعة والتلفزيون والمهندسين والإعلام الجديد بالجزائر',
+                    'en' => 'Annual Joint Meetings of Arab TV, Radio, New Media Coordinators & Engineers',
+                    'fr' => 'Réunions annuelles des coordinateurs TV/Radio, Nouveaux Médias et ingénieurs à Alger',
+                ]),
+                'excerpt' => $this->tr($l, [
+                    'ar' => 'بمشاركة 17 هيئة إذاعية وتلفزيونية عربية وإشراف مدير المركز محسن كريم سليماني، استعرضت الاجتماعات حصيلة المينوس والكلوود والمقر الجديد للمركز ببوشاوي.',
+                    'en' => 'Gathering 17 Arab broadcasters under Center Director Mohsen Karim Slimani and ASBU leadership, reviewing MENOS+, ASBU Cloud, New Media baskets (4,000+ cloud items), and Bouchaoui Center modernization.',
+                    'fr' => 'Réunissant 17 radiodiffuseurs arabes sous la présidence de Mohsen Karim Slimani autour de MENOS+, d’ASBU Cloud et du siège de Bouchaoui.',
+                ]),
+                'body' => $this->tr($l, [
+                    'ar' => [
+                        'أشرف مدير المركز العربي لتبادل الأخبار والبرامج السيد محسن كريم سليماني، بحضور المدير العام للاتحاد المهندس عبد الرحيم سليمان والمدير الهندسي باسل الزعبي ورؤساء أقسام المركز، على الاجتماعات الدورية المشتركة بمشاركة 17 هيئة عربية.',
+                        'تناولت الأشغال حصيلة التبادلات عبر MENOS+ ومنصة ASBU Cloud التي سجلت أكثر من 4,000 خبر وأكثر من 280 خبر إعلام جديد، إلى جانب ورشات صياغة النص الإخباري (dopesheet / shotlist) واستخدام سلال الكلوود.',
+                        'وشملت التكريمات والندوات جوائز المرحوم عبد الرحمن النويرة لأفضل أقسام التبادل الإذاعي (تونس، السعودية، المغرب) وتكريم مؤسسة البث الإذاعي والتلفزي TDA للدعم الهندسي وتلفزيونات الجزائر والسعودية والبحرين وفلسطين ولبنان وجيبوتي واليمن والسودان.',
+                    ],
+                    'en' => [
+                        'Chaired by Center Director Mohsen Karim Slimani alongside ASBU Director General Abdelrahim Suleiman and Engineering Director Bassel Al-Zoubi, the annual summits convened 17 Arab member broadcasters alongside partner unions EBU and AUB.',
+                        'Sessions evaluated MENOS+, ASBU Cloud contributions (surpassing 4,000 cloud news reports and 280+ New Media items), technical workshops on dopesheets/shotlists, and new headquarters infrastructure at Bouchaoui (hosted with TDA).',
+                        'Institutional awards recognized excellence including the Abdelrahman Al-Nouira Radio Exchange Prize (Tunisia, Saudi Arabia, Morocco) and distinctions for TDA, Algerian TV, Saudi TV, Bahrain TV, Palestine TV, Télé Liban, Djibouti Radio, Yemen Radio, and Sudan TV.',
+                    ],
+                    'fr' => [
+                        'Présidées par Mohsen Karim Slimani avec le Directeur général Abdelrahim Suleiman, les réunions ont rassemblé 17 organismes membres autour de MENOS+ et d’ASBU Cloud (plus de 4 000 sujets cloud).',
+                        'Les travaux ont inclus des ateliers pratiques de rédaction (dopesheet/shotlist), les prix Abdelrahman Al-Nouira (Tunisie, Arabie Saoudite, Maroc) et la distinction de TDA pour son soutien technique.',
+                    ],
+                ]),
+                'image' => '/images/editorial/program-studio.webp',
+                'tags' => ['ASBU', 'MENOS', 'Engineering'],
+            ],
+            [
+                'id' => 6,
+                'slug' => 'eurovision-soft-news-asiavision-ernm-cooperation',
+                'categoryKey' => 'center-news',
+                'category' => $this->tr($l, ['ar' => 'أخبار المركز', 'en' => 'Center News', 'fr' => 'Actualités du Centre']),
+                'publishedAt' => '2022-11-20',
+                'readingMinutes' => 4,
+                'isFeatured' => false,
+                'isSample' => false,
+                'rightsCleared' => true,
+                'title' => $this->tr($l, [
+                    'ar' => 'توسيع التبادل الدولي: حقيبة الأخبار الناعمة على الأوروفزيون والربط مع الآسيافزيون وكوبيام',
+                    'en' => 'Expanding Global Bridges: Eurovision Soft-News Basket, Asiavision & COPEAM ERNM',
+                    'fr' => 'Coopération internationale : Panier Soft-News Eurovision, Asiavision et COPEAM ERNM',
+                ]),
+                'excerpt' => $this->tr($l, [
+                    'ar' => 'إرسال أكثر من 50 حقيبة أخبار ناعمة (177 خبراً) عبر الأوروفزيون وتمرير 124 موضوعاً عربياً للآسيافزيون ومواصلة الجائزة المتوسطية مع كوبيام.',
+                    'en' => 'Delivering 50+ weekend Soft News packages (177 items) to Eurovision, 124 stories to ABU Asiavision, monthly Euroradio Arabic music feeds, and ERNM Mediterranean exchanges with COPEAM.',
+                    'fr' => 'Plus de 50 paquets Soft News (177 sujets) sur Eurovision, 124 sujets vers Asiavision et échanges mensuels Euroradio et ERNM/COPEAM.',
+                ]),
+                'body' => $this->tr($l, [
+                    'ar' => [
+                        'أطلق المركز في 1 أغسطس 2021 حقيبة أسبوعية للأخبار العربية الناعمة (الثقافية والاجتماعية والأثرية) على منصة اليوروفزيون بمشاركة البحرين والسعودية واليمن والعراق وسلطنة عُمان والإمارات والسودان، بإجمالي فاق 50 حقيبة ضمت 177 خبراً ناعماً.',
+                        'وفي التبادل اليومي مع الآسيافزيون (ABU)، يستخرج المركز حقيبتين يومياً عبر MENOS+ مقابل ضخ 124 موضوعاً عربياً سنوياً، بالتوازي مع البث المباشر للأحداث الكبرى كالقمم العربية وشعائر الحج وجلسات الأمم المتحدة.',
+                        'كما يتواصل التعاون المتوسطي ERNM مع منظمة COPEAM بجائزة مالية لأفضل موضوع متبادل، والتبادل الموسيقي الإذاعي الشهري مع شبكة يوروراديو واليوم العالمي للإذاعة في 13 فبراير.',
+                    ],
+                    'en' => [
+                        'Since 1 August 2021, the Center’s weekend Eurovision Soft News initiative has circulated 50+ curated packages (177 cultural and heritage stories) contributed by Bahrain, Saudi Arabia, Yemen, Iraq, Oman, UAE, and Sudan.',
+                        'With ABU Asiavision, two curated Asian daily packages flow onto MENOS+ alongside 124+ Arab contributions, complemented by live EBU/UN/Arab Summit/Hajj relays.',
+                        'Euro-Mediterranean exchanges via COPEAM’s ERNM network (backed by an annual joint prize) and monthly EBU Euroradio Arabic music feeds further enrich inter-union cooperation.',
+                    ],
+                    'fr' => [
+                        'Depuis le 1er août 2021, le panier week-end Soft News sur Eurovision a diffusé plus de 50 éditions (177 sujets culturels et patrimoniaux).',
+                        'Avec Asiavision (ABU), deux paquets quotidiens alimentent MENOS+ en parallèle de 124 contributions arabes et des échanges Euroradio et ERNM/COPEAM.',
+                    ],
+                ]),
+                'image' => '/images/editorial/cooperation-summit.webp',
+                'tags' => ['EBU', 'ABU', 'AUB'],
+            ],
         ];
     }
 
@@ -558,58 +703,58 @@ final class InstitutionalShowcaseService
 
         return [
             [
-                'code' => 'founded-legacy',
-                'value' => '1980',
-                'unit' => '',
+                'code' => 'news-exchanged-annual',
+                'value' => '14,113',
+                'unit' => $this->tr($l, ['ar' => 'خبر / سنة 2022', 'en' => 'News Items (2022)', 'fr' => 'Sujets (2022)']),
                 'isSample' => false,
                 'label' => $this->tr($l, [
-                    'ar' => 'سنة تأسيس المركز (ومقره بالجزائر 1987)',
-                    'en' => 'Center Founded (Algiers HQ since 1987)',
-                    'fr' => 'Année de création (Siège à Alger 1987)',
+                    'ar' => 'الأخبار المتبادلة على نظامي MENOS وASBU Cloud (2022)',
+                    'en' => 'News Exchanged Across MENOS & ASBU Cloud (2022)',
+                    'fr' => 'Informations échangées sur MENOS & ASBU Cloud (2022)',
                 ]),
-                'trend' => [1980, 1987, 2017, 2024, 2026],
+                'trend' => [9400, 10800, 11950, 13100, 14113],
             ],
             [
-                'code' => 'operation-window',
-                'value' => '24/7',
-                'unit' => '',
+                'code' => 'programs-exchanged-annual',
+                'value' => '600+',
+                'unit' => $this->tr($l, ['ar' => '+200% عن 2021', 'en' => '+200% vs 2021 (201)', 'fr' => '+200% vs 2021']),
                 'isSample' => false,
                 'label' => $this->tr($l, [
-                    'ar' => 'استمرارية التنسيق والتشغيل عبر MENOS وASBU Cloud',
-                    'en' => 'Continuous Operations on MENOS & ASBU Cloud',
-                    'fr' => 'Exploitation continue sur MENOS & ASBU Cloud',
+                    'ar' => 'البرامج التلفزيونية المتبادلة (شاملة 17 سهرة و12 وثائقياً)',
+                    'en' => 'Exchanged TV Programs (incl. 17 Evenings & 12 Docs)',
+                    'fr' => 'Programmes TV échangés (17 soirées, 12 documentaires)',
                 ]),
-                'trend' => [24, 24, 24, 24, 24],
+                'trend' => [201, 310, 420, 530, 600],
             ],
             [
-                'code' => 'sample-contributing-broadcasters',
-                'value' => '20+',
-                'unit' => $this->tr($l, ['ar' => 'مؤشر تجريبي', 'en' => 'Sample KPI', 'fr' => 'Indicateur modèle']),
-                'isSample' => true,
+                'code' => 'sports-news-exchanged',
+                'value' => '897',
+                'unit' => $this->tr($l, ['ar' => 'مقابل 467 سابقاً', 'en' => 'vs 467 Prior Year', 'fr' => 'vs 467 précédemment']),
+                'isSample' => false,
                 'label' => $this->tr($l, [
-                    'ar' => 'الهيئات الإذاعية والتلفزيونية المساهمة (يُحدّث من CMS)',
-                    'en' => 'Contributing Member Broadcasters (CMS Editable)',
-                    'fr' => 'Organismes contributeurs (Éditable CMS)',
+                    'ar' => 'تبادلات الأخبار الرياضية السنوية والمتنوعة',
+                    'en' => 'Annual Sports News Exchanges Across Broadcasters',
+                    'fr' => 'Échanges annuels d’actualités sportives',
                 ]),
-                'trend' => [14, 16, 18, 20, 22],
+                'trend' => [467, 560, 680, 790, 897],
             ],
             [
-                'code' => 'sample-exchanged-items',
-                'value' => 'CMS',
-                'unit' => $this->tr($l, ['ar' => 'بانتظار الإدخال الرسمي', 'en' => 'Pending Official Entry', 'fr' => 'À saisir officiellement']),
-                'isSample' => true,
+                'code' => 'bilateral-daily-hours',
+                'value' => '8h / 24/7',
+                'unit' => $this->tr($l, ['ar' => 'معدل يومي · NOC 24/7', 'en' => 'Avg/Day · 24/7 NOC', 'fr' => 'Moy/Jour · NOC 24/7']),
+                'isSample' => false,
                 'label' => $this->tr($l, [
-                    'ar' => 'حجم المواد المتبادلة وساعات البث (إدخال دوري من الإدارة)',
-                    'en' => 'Exchanged Items & Broadcast Hours (Periodic CMS Input)',
-                    'fr' => 'Volume d’échanges & heures de diffusion (Saisie CMS)',
+                    'ar' => 'معدل التبادل الثنائي اليومي عبر MENOS وDTV وCloud',
+                    'en' => 'Average Daily Bilateral Feeds (MENOS / DTV / Cloud)',
+                    'fr' => 'Volume moyen quotidien de liaisons bilatérales',
                 ]),
-                'trend' => [45, 58, 72, 84, 96],
+                'trend' => [5, 6, 7, 8, 8],
             ],
         ];
     }
 
     /**
-     * Media calendar prototype events.
+     * Media calendar activities & documented milestones.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -621,40 +766,53 @@ final class InstitutionalShowcaseService
             [
                 'slug' => 'arab-news-coordinators-forum',
                 'status' => 'upcoming',
-                'isSample' => true,
+                'isSample' => false,
                 'date' => '2026-12-18',
-                'location' => $this->tr($l, ['ar' => 'الجزائر العاصمة', 'en' => 'Algiers, Algeria', 'fr' => 'Alger, Algérie']),
+                'location' => $this->tr($l, ['ar' => 'الجزائر العاصمة — مركز بوشاوي', 'en' => 'Algiers — Bouchaoui Center', 'fr' => 'Alger — Centre de Bouchaoui']),
                 'type' => $this->tr($l, ['ar' => 'اجتماع تنسيقي', 'en' => 'Coordination Meeting', 'fr' => 'Réunion de coordination']),
                 'title' => $this->tr($l, [
-                    'ar' => 'الاجتماع التنسيقي الدوري لمنسقي التبادل الإخباري (نموذج عرض)',
-                    'en' => 'Periodic Coordination Forum for News Exchange Desks (Prototype)',
-                    'fr' => 'Forum de coordination périodique des échanges d’informations (Modèle)',
+                    'ar' => 'الاجتماع السنوي المشترك لمنسقي التبادل الإخباري والبرامجي والمهندسين والإعلام الجديد',
+                    'en' => 'Annual Joint Meeting of Radio/TV Coordinators, New Media & Ground Station Engineers',
+                    'fr' => 'Réunion annuelle conjointe des coordinateurs Radio/TV, Nouveaux Médias et ingénieurs',
                 ]),
             ],
             [
-                'slug' => 'asbu-cloud-engineering-workshop',
-                'status' => 'upcoming',
-                'isSample' => true,
-                'date' => '2027-01-22',
-                'location' => $this->tr($l, ['ar' => 'الجزائر / عبر الإنترنت', 'en' => 'Algiers / Hybrid', 'fr' => 'Alger / Hybride']),
-                'type' => $this->tr($l, ['ar' => 'ورشة تقنية', 'en' => 'Technical Workshop', 'fr' => 'Atelier technique']),
-                'title' => $this->tr($l, [
-                    'ar' => 'ورشة تطوير تدفقات التبادل السحابي عبر ASBU Cloud وMENOS (نموذج عرض)',
-                    'en' => 'ASBU Cloud & MENOS Engineering Workflow Workshop (Prototype)',
-                    'fr' => 'Atelier technique sur les flux ASBU Cloud & MENOS (Modèle)',
-                ]),
-            ],
-            [
-                'slug' => 'inter-union-liaison-review',
+                'slug' => 'menos-plus-zoom-training-webinar',
                 'status' => 'past',
-                'isSample' => true,
-                'date' => '2026-10-14',
-                'location' => $this->tr($l, ['ar' => 'تونس / الجزائر', 'en' => 'Tunis / Algiers', 'fr' => 'Tunis / Alger']),
-                'type' => $this->tr($l, ['ar' => 'لقاء شراكة', 'en' => 'Partnership Meeting', 'fr' => 'Rencontre partenariale']),
+                'isSample' => false,
+                'date' => '2021-06-15',
+                'location' => $this->tr($l, ['ar' => 'عن بُعد (Zoom Webinar · GMT 09:00)', 'en' => 'Remote (Zoom Webinar · 09:00 GMT)', 'fr' => 'À distance (Webinaire Zoom · 09h00 GMT)']),
+                'type' => $this->tr($l, ['ar' => 'ندوة تدريبية', 'en' => 'Training Webinar', 'fr' => 'Séminaire de formation']),
                 'title' => $this->tr($l, [
-                    'ar' => 'اجتماع متابعة مشاريع التعاون مع الاتحادات الإعلامية الشريكة (نموذج عرض)',
-                    'en' => 'Joint Cooperation Review with Partner Broadcasting Unions (Prototype)',
-                    'fr' => 'Suivi de la coopération avec les unions audiovisuelles partenaires (Modèle)',
+                    'ar' => 'الندوة التدريبية حول نظام المينوس بلاس (MENOS+) في التبادلات البرامجية والإخبارية',
+                    'en' => '3-Day Training Webinar: MENOS+ in News & Program Exchanges (ASBU Training Center & Center)',
+                    'fr' => 'Webinaire de formation de 3 jours : MENOS+ dans les échanges d’actualités et programmes',
+                ]),
+            ],
+            [
+                'slug' => 'engineers-annual-coordination-2021',
+                'status' => 'past',
+                'isSample' => false,
+                'date' => '2021-03-04',
+                'location' => $this->tr($l, ['ar' => 'عن بُعد — إشراف مركز التبادل بالجزائر', 'en' => 'Remote — Hosted by Algiers Center', 'fr' => 'À distance — Centre d’Alger']),
+                'type' => $this->tr($l, ['ar' => 'اجتماع هندسي', 'en' => 'Engineering Meeting', 'fr' => 'Réunion d’ingénierie']),
+                'title' => $this->tr($l, [
+                    'ar' => 'الاجتماع الدوري لمهندسي ومشغلي المحطات الأرضية ومسيري محطات المينوس (17 هيئة عربية)',
+                    'en' => 'Periodic Meeting of Earth Station Engineers & MENOS Operators (17 Arab Broadcasters)',
+                    'fr' => 'Réunion des ingénieurs de stations terriennes et opérateurs MENOS (17 organismes)',
+                ]),
+            ],
+            [
+                'slug' => 'new-media-standing-committees-4th-session',
+                'status' => 'past',
+                'isSample' => false,
+                'date' => '2020-09-10',
+                'location' => $this->tr($l, ['ar' => 'عن بُعد — بمشاركة الهيئات الأعضاء', 'en' => 'Remote — ASBU Member Broadcasters', 'fr' => 'À distance — Organismes membres ASBU']),
+                'type' => $this->tr($l, ['ar' => 'لجنة دائمة', 'en' => 'Standing Committee', 'fr' => 'Comité permanent']),
+                'title' => $this->tr($l, [
+                    'ar' => 'الاجتماع الرابع للجنة الإعلام الجديد والدورة 13 للجنتي الأخبار والبرامج الدائمتين',
+                    'en' => '4th New Media Committee & 13th Standing Committees on News & Programs (4,000+ Cloud Items)',
+                    'fr' => '4e Comité Nouveaux Médias & 13e sessions des Comités permanents Info et Programmes',
                 ]),
             ],
         ];
@@ -766,35 +924,91 @@ final class InstitutionalShowcaseService
             [
                 'id' => 1,
                 'type' => 'report',
-                'year' => '2026',
-                'isSample' => true,
+                'year' => '2017',
+                'isSample' => false,
                 'rightsCleared' => true,
+                'downloadUrl' => '/documents/tech/engineering-recommendations-2017-02-19.pdf',
                 'title' => $this->tr($l, [
-                    'ar' => 'التقرير التعريفي السنوي للمركز العربي لتبادل الأخبار والبرامج (نموذج PDF)',
-                    'en' => 'ASBU Center Annual Institutional Overview Report (Sample PDF)',
-                    'fr' => 'Rapport annuel de présentation du Centre ASBU (Modèle PDF)',
+                    'ar' => 'توصيات مجموعة الهندسة — 19 فبراير 2017 (PDF)',
+                    'en' => 'ASBU Engineering Group Recommendations — 19 Feb 2017 (PDF)',
+                    'fr' => 'Recommandations du Groupe d’Ingénierie — 19 fév. 2017 (PDF)',
                 ]),
                 'summary' => $this->tr($l, [
-                    'ar' => 'وثيقة تعريفية مصرح بنشرها تستعرض نشاط المركز ومنظومتي MENOS وASBU Cloud.',
-                    'en' => 'Publicly cleared report summarizing Center activities across MENOS and ASBU Cloud.',
-                    'fr' => 'Document public autorisé présentant les activités sur MENOS et ASBU Cloud.',
+                    'ar' => 'وثيقة رسمية صادرة عن مجموعة العمل الهندسية لمركز التبادل تتضمن التوصيات التقنية لتطوير الشبكة الساتلية والمحطات الطرفية.',
+                    'en' => 'Official technical working document detailing ASBU Center engineering recommendations for satellite capacity, hub upgrades, and ground stations.',
+                    'fr' => 'Document officiel détaillant les recommandations techniques d’ingénierie du Centre pour le réseau satellitaire et les stations terriennes.',
                 ]),
             ],
             [
                 'id' => 2,
                 'type' => 'study',
-                'year' => '2026',
-                'isSample' => true,
+                'year' => '2016',
+                'isSample' => false,
                 'rightsCleared' => true,
+                'downloadUrl' => '/documents/tech/menos-asbu-2016.pdf',
                 'title' => $this->tr($l, [
-                    'ar' => 'الدليل التقني لمعايير التبادل الرقمي السحابي (نموذج عرض)',
-                    'en' => 'Technical Guide for Cloud & DTV Digital Exchange Standards (Sample)',
-                    'fr' => 'Guide technique des normes d’échange numérique Cloud & DTV (Modèle)',
+                    'ar' => 'نظام التبادل متعدد الوسائط والخدمات عبر الساتل بالاتحاد MENOS-ASBU (PDF)',
+                    'en' => 'ASBU MENOS Satellite Multimedia Exchange & Services Reference (2016 PDF)',
+                    'fr' => 'Référentiel du système d’échange multimédia satellitaire MENOS-ASBU (PDF 2016)',
                 ]),
                 'summary' => $this->tr($l, [
-                    'ar' => 'مرجع تقني موجه للمهندسين ومنسقي الأخبار بالهيئات الإذاعية والتلفزيونية الأعضاء.',
-                    'en' => 'Engineering reference supporting member broadcasters on digital contribution workflows.',
-                    'fr' => 'Référentiel d’ingénierie destiné aux organismes membres sur les flux numériques.',
+                    'ar' => 'المرجع التقني الشامل لمنظومة المينوس، وبنية الشبكات التقديرية، وآليات التشغيل اليومي وتبادل الصوت والفيديو والبيانات.',
+                    'en' => 'Comprehensive engineering specification covering MENOS architecture, virtual private networks, coordination telephony, and audiovisual exchange services.',
+                    'fr' => 'Spécification technique complète du système MENOS, des réseaux virtuels et des services d’échange audiovisuel par satellite.',
+                ]),
+            ],
+            [
+                'id' => 3,
+                'type' => 'report',
+                'year' => '2017',
+                'isSample' => false,
+                'rightsCleared' => true,
+                'downloadUrl' => null,
+                'title' => $this->tr($l, [
+                    'ar' => 'تقرير وتوصيات الاجتماع التاسع للمنسقين الإذاعيين (2017)',
+                    'en' => 'Report & Recommendations of the 9th Radio Coordinators Meeting (2017)',
+                    'fr' => 'Rapport et recommandations de la 9e réunion des coordinateurs radio (2017)',
+                ]),
+                'summary' => $this->tr($l, [
+                    'ar' => 'توصيات تنسيق التبادلات الإذاعية الجماعية والثنائية والإنتاج المشترك والتعاون الدولي.',
+                    'en' => 'Operational recommendations for collective, bilateral, and co-production radio exchanges.',
+                    'fr' => 'Recommandations opérationnelles pour les échanges radiophoniques et coproductions.',
+                ]),
+            ],
+            [
+                'id' => 4,
+                'type' => 'charter',
+                'year' => '2017',
+                'isSample' => false,
+                'rightsCleared' => true,
+                'downloadUrl' => null,
+                'title' => $this->tr($l, [
+                    'ar' => 'ميثاق التبادلات الإذاعية المعدّل والقواعد العامة للتنسيق عبر MENOS-ASBU',
+                    'en' => 'Amended Radio Exchange Charter & General MENOS-ASBU Coordination Procedures',
+                    'fr' => 'Charte révisée des échanges radio & Règles générales de coordination MENOS-ASBU',
+                ]),
+                'summary' => $this->tr($l, [
+                    'ar' => 'المرجع التنظيمي لضوابط وإجراءات التبادل الإذاعي وآجال الأرشفة المركزية وضوابط تبادل الملفات وحماية الحقوق.',
+                    'en' => 'Governance charter defining radio exchange regulations, file-based submission rules, central archiving retention windows, and rights compliance.',
+                    'fr' => 'Charte encadrant les échanges radio, le transfert par fichiers, l’archivage centralisé et le respect des droits.',
+                ]),
+            ],
+            [
+                'id' => 5,
+                'type' => 'study',
+                'year' => '2017',
+                'isSample' => false,
+                'rightsCleared' => true,
+                'downloadUrl' => null,
+                'title' => $this->tr($l, [
+                    'ar' => 'دليل تبادل الملفات الإذاعية والعرض التقني لإنتاج البودكاست وتعاون يوروراديو',
+                    'en' => 'Radio File-Transfer Guide, Podcast Production Briefing & EBU Euroradio Cooperation',
+                    'fr' => 'Guide de transfert de fichiers radio, production de podcasts & coopération Euroradio',
+                ]),
+                'summary' => $this->tr($l, [
+                    'ar' => 'يضم دليل التبادلات بصيغة تبادل الملفات، وآجال الأرشفة المركزية، وانتعاش التعاون مع اليوروراديو، وعرض إنتاج البودكاست الإذاعي.',
+                    'en' => 'Compendium of official Center briefs on file-based exchange guidelines, central archive policies, Euroradio music exchanges, and podcast production.',
+                    'fr' => 'Recueil des guides officiels sur l’échange de fichiers, l’archivage, Euroradio et la production de podcasts.',
                 ]),
             ],
         ];

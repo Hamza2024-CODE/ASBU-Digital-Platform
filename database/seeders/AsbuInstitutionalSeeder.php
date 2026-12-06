@@ -38,7 +38,7 @@ class AsbuInstitutionalSeeder extends Seeder
         $this->seedIndicators($admin, $showcase);
         $this->seedInnovation($showcase);
         $this->seedEvents($showcase);
-        $this->seedPublications($showcase);
+        $this->seedPublications($showcase, $mediaMap);
         $this->seedPagesAndSettings();
     }
 
@@ -147,17 +147,58 @@ class AsbuInstitutionalSeeder extends Seeder
                 'en' => ['title' => 'Official Arab States Broadcasting Union Emblem', 'caption' => 'Cleared institutional asset — Official ASBU emblem.'],
                 'fr' => ['title' => 'Emblème officiel de l’Union de Radiodiffusion des États Arabes', 'caption' => 'Élément institutionnel autorisé — Emblème officiel de l’ASBU.'],
             ],
+            'union-hq' => [
+                'uuid' => '00000000-0000-4000-8000-000000000017',
+                'path' => 'images/official/asbu-union-hq.webp',
+                'filename' => 'asbu-union-hq.webp',
+                'w' => 480,
+                'h' => 640,
+                'size' => 29720,
+                'ar' => ['title' => 'مقر اتحاد إذاعات الدول العربية — تونس', 'caption' => 'المقر الرئيسي لاتحاد إذاعات الدول العربية في تونس.'],
+                'en' => ['title' => 'ASBU General Directorate Headquarters — Tunis', 'caption' => 'Headquarters of the Arab States Broadcasting Union in Tunis.'],
+                'fr' => ['title' => 'Siège de la Direction Générale de l’ASBU — Tunis', 'caption' => 'Siège de l’Union de Radiodiffusion des États Arabes à Tunis.'],
+            ],
+            'doc-engineering' => [
+                'uuid' => '00000000-0000-4000-8000-000000000021',
+                'media_type' => 'document',
+                'path' => 'documents/tech/engineering-recommendations-2017-02-19.pdf',
+                'filename' => 'engineering-recommendations-2017-02-19.pdf',
+                'w' => null,
+                'h' => null,
+                'size' => 328672,
+                'ar' => ['title' => 'توصيات مجموعة الهندسة — 19 فبراير 2017', 'caption' => 'وثيقة العمل الهندسية الرسمية لمركز التبادل.'],
+                'en' => ['title' => 'Engineering Working Group Recommendations — 19 Feb 2017', 'caption' => 'Official ASBU Center engineering recommendations document.'],
+                'fr' => ['title' => 'Recommandations du Groupe d’Ingénierie — 19 fév. 2017', 'caption' => 'Document officiel des recommandations techniques du Centre.'],
+            ],
+            'doc-menos' => [
+                'uuid' => '00000000-0000-4000-8000-000000000022',
+                'media_type' => 'document',
+                'path' => 'documents/tech/menos-asbu-2016.pdf',
+                'filename' => 'menos-asbu-2016.pdf',
+                'w' => null,
+                'h' => null,
+                'size' => 182106,
+                'ar' => ['title' => 'نظام التبادل متعدد الوسائط والخدمات عبر الساتل MENOS-ASBU', 'caption' => 'الوثيقة التقنية المرجعية لنظام المينوس.'],
+                'en' => ['title' => 'MENOS-ASBU Satellite Multimedia Exchange System (2016)', 'caption' => 'Official technical specification for MENOS-ASBU operations.'],
+                'fr' => ['title' => 'Système d’échange multimédia satellitaire MENOS-ASBU (2016)', 'caption' => 'Référentiel technique officiel du système MENOS-ASBU.'],
+            ],
         ];
 
         $models = [];
         foreach ($assets as $key => $item) {
+            $ext = strtolower(pathinfo($item['filename'], PATHINFO_EXTENSION));
+            $mime = match ($ext) {
+                'webp' => 'image/webp',
+                'pdf' => 'application/pdf',
+                default => 'image/png',
+            };
             $media = Media::query()->updateOrCreate(
                 ['uuid' => $item['uuid']],
                 [
                     'uploader_id' => $admin->id,
                     'disk' => 'direct_public',
                     'visibility' => 'public',
-                    'media_type' => 'image',
+                    'media_type' => $item['media_type'] ?? 'image',
                     'rights_status' => Media::RIGHTS_CLEARED_PUBLIC,
                     'rights_holder' => 'ASBU Center',
                     'public_clearance_confirmed' => true,
@@ -165,8 +206,8 @@ class AsbuInstitutionalSeeder extends Seeder
                     'cleared_at' => now(),
                     'original_filename' => $item['filename'],
                     'storage_path' => $item['path'],
-                    'mime_type' => str_ends_with($item['filename'], '.webp') ? 'image/webp' : 'image/png',
-                    'extension' => str_ends_with($item['filename'], '.webp') ? 'webp' : 'png',
+                    'mime_type' => $mime,
+                    'extension' => $ext,
                     'size_bytes' => $item['size'],
                     'width' => $item['w'],
                     'height' => $item['h'],
@@ -248,7 +289,7 @@ class AsbuInstitutionalSeeder extends Seeder
         $arArticles = $showcase->articles('ar');
         $enArticles = $showcase->articles('en');
         $frArticles = $showcase->articles('fr');
-        $mediaKeys = ['hero-hub', 'tech-menos', 'coop-summit'];
+        $mediaKeys = ['hero-hub', 'tech-menos', 'coop-summit', 'center-hq', 'studio', 'coop-summit'];
 
         foreach ($arArticles as $idx => $ar) {
             $en = $enArticles[$idx];
@@ -408,6 +449,10 @@ class AsbuInstitutionalSeeder extends Seeder
                 }
             }
         }
+
+        Indicator::query()
+            ->whereNotIn('code', array_column($arKpis, 'code'))
+            ->delete();
     }
 
     private function seedInnovation(InstitutionalShowcaseService $showcase): void
@@ -463,17 +508,31 @@ class AsbuInstitutionalSeeder extends Seeder
                 );
             }
         }
+
+        Event::query()
+            ->whereNotIn('slug', array_column($arEvents, 'slug'))
+            ->delete();
     }
 
-    private function seedPublications(InstitutionalShowcaseService $showcase): void
+    /**
+     * @param  array<string, Media>  $mediaMap
+     */
+    private function seedPublications(InstitutionalShowcaseService $showcase, array $mediaMap): void
     {
         $arPubs = $showcase->publications('ar');
         $enPubs = $showcase->publications('en');
         $frPubs = $showcase->publications('fr');
 
+        $mediaKeys = [1 => 'doc-engineering', 2 => 'doc-menos'];
+        $seededUuids = [];
+
         foreach ($arPubs as $idx => $ar) {
+            $uuid = sprintf('20000000-0000-4000-8000-%012d', $ar['id']);
+            $seededUuids[] = $uuid;
+            $fileMediaId = isset($mediaKeys[$ar['id']]) ? ($mediaMap[$mediaKeys[$ar['id']]]->id ?? null) : null;
+
             $pub = Publication::query()->updateOrCreate(
-                ['uuid' => sprintf('20000000-0000-4000-8000-%012d', $ar['id'])],
+                ['uuid' => $uuid],
                 [
                     'publication_type' => $ar['type'],
                     'published_year' => (int) $ar['year'],
@@ -481,6 +540,7 @@ class AsbuInstitutionalSeeder extends Seeder
                     'public_clearance_confirmed' => true,
                     'is_sample' => $ar['isSample'],
                     'is_published' => true,
+                    'file_media_id' => $fileMediaId,
                 ],
             );
 
@@ -491,6 +551,8 @@ class AsbuInstitutionalSeeder extends Seeder
                 );
             }
         }
+
+        Publication::query()->whereNotIn('uuid', $seededUuids)->forceDelete();
     }
 
     private function seedPagesAndSettings(): void
