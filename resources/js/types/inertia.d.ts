@@ -64,6 +64,19 @@ declare module '@inertiajs/core' {
                 success: string | null;
                 error: string | null;
             };
+            notifications?: {
+                unreadCount: number;
+                unreadAlerts: number;
+                openInquiriesCount: number;
+                recent: Array<{
+                    id: number;
+                    type: string;
+                    title: string;
+                    severity: string;
+                    isRead: boolean;
+                    createdAt: string | null;
+                }>;
+            } | null;
         };
     }
 }

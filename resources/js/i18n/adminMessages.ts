@@ -34,8 +34,23 @@ export interface AdminDictionary {
         security: string;
         audit: string;
         backups: string;
+        notifications: string;
         systemSettings: string;
         profile: string;
+    };
+    ui: {
+        cardsView: string;
+        tableView: string;
+        edit: string;
+        save: string;
+        delete: string;
+        send: string;
+        notificationsCenter: string;
+        markAllRead: string;
+        openInquiries: string;
+        noAlerts: string;
+        toastSuccessTitle: string;
+        toastErrorTitle: string;
     };
     dock: {
         home: string;
@@ -173,8 +188,23 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             security: 'الأمان والتحقق الثنائي',
             audit: 'سجل التدقيق والتغييرات',
             backups: 'النسخ الاحتياطي والاستعادة',
+            notifications: 'الرسائل والإشعارات',
             systemSettings: 'إعدادات النظام',
             profile: 'الملف الشخصي',
+        },
+        ui: {
+            cardsView: 'بطاقات',
+            tableView: 'جدول',
+            edit: 'تعديل',
+            save: 'حفظ',
+            delete: 'حذف',
+            send: 'إرسال',
+            notificationsCenter: 'مركز الرسائل والإشعارات',
+            markAllRead: 'تحديد الكل كمقروء',
+            openInquiries: 'رسائل الزوار المفتوحة',
+            noAlerts: 'لا توجد إشعارات جديدة حالياً.',
+            toastSuccessTitle: 'تمت العملية بنجاح',
+            toastErrorTitle: 'تعذّر إتمام العملية',
         },
         dock: {
             home: 'الرئيسية',
@@ -318,8 +348,23 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             security: 'Security & TOTP MFA',
             audit: 'Audit & Change Logs',
             backups: 'Backup & Restore',
+            notifications: 'Messages & Alerts',
             systemSettings: 'System Settings',
             profile: 'My Profile',
+        },
+        ui: {
+            cardsView: 'Cards',
+            tableView: 'Table',
+            edit: 'Edit',
+            save: 'Save',
+            delete: 'Delete',
+            send: 'Send',
+            notificationsCenter: 'Messages & Alerts Center',
+            markAllRead: 'Mark All Read',
+            openInquiries: 'Open Inquiries',
+            noAlerts: 'No new alerts right now.',
+            toastSuccessTitle: 'Completed Successfully',
+            toastErrorTitle: 'Action Notice',
         },
         dock: {
             home: 'Dashboard',
@@ -463,8 +508,23 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             security: 'Sécurité & MFA',
             audit: 'Journaux d’audit',
             backups: 'Sauvegarde & Restauration',
+            notifications: 'Messages & Alertes',
             systemSettings: 'Paramètres système',
             profile: 'Mon profil',
+        },
+        ui: {
+            cardsView: 'Cartes',
+            tableView: 'Tableau',
+            edit: 'Modifier',
+            save: 'Enregistrer',
+            delete: 'Supprimer',
+            send: 'Envoyer',
+            notificationsCenter: 'Centre de messages et alertes',
+            markAllRead: 'Tout marquer comme lu',
+            openInquiries: 'Demandes ouvertes',
+            noAlerts: 'Aucune nouvelle alerte.',
+            toastSuccessTitle: 'Opération réussie',
+            toastErrorTitle: 'Avertissement',
         },
         dock: {
             home: 'Accueil',

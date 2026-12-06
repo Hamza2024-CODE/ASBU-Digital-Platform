@@ -10,6 +10,7 @@ use App\Domain\Indicators\Models\Indicator;
 use App\Domain\Indicators\Models\IndicatorSnapshot;
 use App\Domain\Media\Models\Media;
 use App\Domain\Publications\Models\Publication;
+use App\Domain\Settings\Models\AdminNotification;
 use App\Domain\Settings\Models\ContactInquiry;
 use App\Domain\Users\Models\Role;
 use App\Http\Controllers\Controller;
@@ -17,6 +18,8 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -430,6 +433,45 @@ class CmsModulesController extends Controller
         $this->audit->log('inquiry.deleted', $request->user(), null, ['subject' => $subject], null, $request);
 
         return back()->with('success', 'Inquiry removed.');
+    }
+
+    public function replyInquiry(Request $request, ContactInquiry $inquiry): RedirectResponse
+    {
+        $data = $request->validate([
+            'reply_message' => ['required', 'string', 'max:5000'],
+            'status' => ['required', Rule::in(['in_progress', 'resolved'])],
+        ]);
+
+        $emailedAt = null;
+        try {
+            Mail::raw($data['reply_message'], function ($message) use ($inquiry): void {
+                $message->to($inquiry->email)->subject('[ASBU Center] Re: '.$inquiry->subject);
+            });
+            $emailedAt = now();
+        } catch (\Throwable $e) {
+            Log::warning('Inquiry reply fallback log: '.$e->getMessage());
+        }
+
+        $inquiry->update(['status' => $data['status']]);
+
+        AdminNotification::query()->create([
+            'sender_id' => $request->user()?->id,
+            'recipient_scope' => 'external_email',
+            'recipient_target' => $inquiry->email,
+            'channel' => 'both',
+            'severity' => 'success',
+            'subject' => 'رد على استفسار: '.$inquiry->subject,
+            'body' => $data['reply_message'],
+            'read_by_ids' => $request->user() ? [$request->user()->id] : [],
+            'emailed_at' => $emailedAt,
+        ]);
+
+        $this->audit->log('inquiry.replied', $request->user(), $inquiry, null, [
+            'email' => $inquiry->email,
+            'status' => $data['status'],
+        ], $request);
+
+        return back()->with('success', 'تم إرسال الرد البريدي وتوثيق الإشعار بنجاح.');
     }
 
     public function users(): Response

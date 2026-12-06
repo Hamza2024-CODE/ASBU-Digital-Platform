@@ -17,6 +17,7 @@ import {
     Wrench,
 } from '@lucide/vue';
 import type { Component } from 'vue';
+import AdminPageHeader from '@/components/admin/AdminPageHeader.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 
@@ -35,35 +36,41 @@ interface GroupTab {
     ar: string;
     en: string;
     fr: string;
+    toneClass: string;
 }
 
 const ALL_GROUPS: Record<'site' | 'system', GroupTab[]> = {
     site: [
-        { key: 'site', icon: Globe, ar: 'بيانات المركز', en: 'Site Identity', fr: 'Identité du site' },
-        { key: 'contact', icon: Mail, ar: 'الاتصال والموقع', en: 'Contact & Geo', fr: 'Contact & Géo' },
-        { key: 'branding', icon: Palette, ar: 'الشعارات والحقوق', en: 'Logos & Copyright', fr: 'Logos & Droits' },
-        { key: 'languages', icon: Languages, ar: 'اللغات المتاحة', en: 'Languages', fr: 'Langues' },
-        { key: 'seo', icon: Search, ar: 'SEO والخرائط', en: 'SEO & Sitemap', fr: 'SEO & Sitemap' },
-        { key: 'social', icon: Share2, ar: 'التواصل والمنصات', en: 'Social & Portals', fr: 'Réseaux sociaux' },
-        { key: 'privacy', icon: Shield, ar: 'الخصوصية والارتباط', en: 'Privacy & Cookies', fr: 'Confidentialité' },
-        { key: 'maintenance', icon: Wrench, ar: 'وضع الصيانة', en: 'Maintenance Mode', fr: 'Maintenance' },
+        { key: 'site', icon: Globe, ar: 'بيانات المركز', en: 'Site Identity', fr: 'Identité du site', toneClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300' },
+        { key: 'contact', icon: Mail, ar: 'الاتصال والموقع', en: 'Contact & Geo', fr: 'Contact & Géo', toneClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
+        { key: 'branding', icon: Palette, ar: 'الشعارات والحقوق', en: 'Logos & Copyright', fr: 'Logos & Droits', toneClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' },
+        { key: 'languages', icon: Languages, ar: 'اللغات المتاحة', en: 'Languages', fr: 'Langues', toneClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' },
+        { key: 'seo', icon: Search, ar: 'SEO والخرائط', en: 'SEO & Sitemap', fr: 'SEO & Sitemap', toneClass: 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300' },
+        { key: 'social', icon: Share2, ar: 'التواصل والمنصات', en: 'Social & Portals', fr: 'Réseaux sociaux', toneClass: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300' },
+        { key: 'privacy', icon: Shield, ar: 'الخصوصية والارتباط', en: 'Privacy & Cookies', fr: 'Confidentialité', toneClass: 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300' },
+        { key: 'maintenance', icon: Wrench, ar: 'وضع الصيانة', en: 'Maintenance Mode', fr: 'Maintenance', toneClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' },
     ],
     system: [
-        { key: 'mail', icon: Bell, ar: 'البريد والإشعارات', en: 'Mail & Alerts', fr: 'Messagerie' },
-        { key: 'storage', icon: HardDrive, ar: 'التخزين والملفات', en: 'Storage & Quotas', fr: 'Stockage' },
-        { key: 'security', icon: Lock, ar: 'الأمان والجلسات', en: 'Security & MFA', fr: 'Sécurité' },
-        { key: 'backup', icon: SlidersHorizontal, ar: 'جدولة النسخ', en: 'Backup Policy', fr: 'Sauvegardes' },
+        { key: 'mail', icon: Bell, ar: 'البريد والإشعارات', en: 'Mail & Alerts', fr: 'Messagerie', toneClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' },
+        { key: 'storage', icon: HardDrive, ar: 'التخزين والملفات', en: 'Storage & Quotas', fr: 'Stockage', toneClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300' },
+        { key: 'security', icon: Lock, ar: 'الأمان والجلسات', en: 'Security & MFA', fr: 'Sécurité', toneClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' },
+        { key: 'backup', icon: SlidersHorizontal, ar: 'جدولة النسخ', en: 'Backup Policy', fr: 'Sauvegardes', toneClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
     ],
 };
 
 const tabs = computed(() => ALL_GROUPS[props.mode]);
 const activeGroup = ref<string>(tabs.value[0].key);
+const viewMode = ref<'cards' | 'table'>('cards');
 
 const drafts = reactive<Record<string, Record<string, unknown>>>(
     JSON.parse(JSON.stringify(props.settingsByGroup)),
 );
 
 type SettingPrimitive = string | number | boolean | null | string[];
+
+const totalFieldsCount = computed(() =>
+    tabs.value.reduce((acc, tab) => acc + Object.keys(drafts[tab.key] ?? {}).length, 0),
+);
 
 function saveGroup(groupKey: string): void {
     router.put(`/admin/settings/${groupKey}`, {
@@ -95,53 +102,87 @@ function humanizeKey(key: string): string {
         .replace(/_/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+function fieldCount(groupKey: string): number {
+    return Object.keys(drafts[groupKey] ?? {}).length;
+}
 </script>
 
 <template>
     <Head :title="mode === 'site' ? adminDict.nav.siteSettings : adminDict.nav.systemSettings" />
 
     <div class="space-y-6">
-        <div>
-            <h1 class="flex items-center gap-2 text-xl font-extrabold text-asbu-primary dark:text-white">
-                <SlidersHorizontal class="h-5 w-5 text-asbu-gold" />
-                <span>{{ mode === 'site' ? adminDict.nav.siteSettings : adminDict.nav.systemSettings }}</span>
-            </h1>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                {{ pick({ ar: 'إدارة شاملة ومباشرة لإعدادات المنصة والبيانات والسياسات دون تدخل برمجي.', en: 'Centralized real-time configuration stored in database with audit logging.', fr: 'Configuration centralisée en base de données avec journal d’audit.' }) }}
-            </p>
-        </div>
+        <AdminPageHeader
+            v-model:view-mode="viewMode"
+            :icon="mode === 'site' ? SlidersHorizontal : Wrench"
+            accent="indigo"
+            :title="mode === 'site' ? adminDict.nav.siteSettings : adminDict.nav.systemSettings"
+            :subtitle="pick({ ar: 'إدارة شاملة ومباشرة لإعدادات المنصة والبيانات والسياسات دون تدخل برمجي.', en: 'Centralized real-time configuration stored in database with audit logging.', fr: 'Configuration centralisée en base de données avec journal d’audit.' })"
+            :badge="pick({ ar: 'تحديث فوري', en: 'Live Sync', fr: 'Synchro Live' })"
+            :stats="[
+                { label: pick({ ar: 'المجموعات', en: 'Groups', fr: 'Groupes' }), value: tabs.length, tone: 'navy' },
+                { label: pick({ ar: 'الإعدادات', en: 'Settings', fr: 'Paramètres' }), value: totalFieldsCount, tone: 'gold' },
+            ]"
+        >
+            <template #actions>
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:-translate-y-0.5"
+                    @click="saveGroup(activeGroup)"
+                >
+                    <Save class="h-4 w-4" />
+                    <span>{{ pick({ ar: 'حفظ المجموعة الحالية', en: 'Save Active Group', fr: 'Enregistrer le groupe' }) }}</span>
+                </button>
+            </template>
+        </AdminPageHeader>
 
-        <!-- Tabs -->
-        <div class="flex flex-wrap gap-2">
+        <!-- Group Switcher Cards -->
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <button
                 v-for="tab in tabs"
                 :key="tab.key"
                 type="button"
-                class="inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-extrabold transition"
+                class="flex items-center justify-between gap-3 rounded-2xl border p-3.5 text-start transition"
                 :class="
                     activeGroup === tab.key
-                        ? 'bg-gradient-to-r from-asbu-primary to-asbu-secondary text-white shadow-sm'
-                        : 'bg-white text-slate-700 hover:border-asbu-gold dark:bg-slate-900 dark:text-slate-200'
+                        ? 'border-asbu-primary bg-gradient-to-r from-asbu-primary to-asbu-secondary text-white shadow-md'
+                        : 'border-slate-200/80 bg-white/95 text-slate-800 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0E1A2E]/95 dark:text-slate-100'
                 "
                 @click="activeGroup = tab.key"
             >
-                <component :is="tab.icon" class="h-4 w-4" />
-                <span>{{ pick(tab) }}</span>
+                <div class="flex min-w-0 items-center gap-2.5">
+                    <span
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                        :class="activeGroup === tab.key ? 'bg-white/20 text-white' : tab.toneClass"
+                    >
+                        <component :is="tab.icon" class="h-4.5 w-4.5" />
+                    </span>
+                    <span class="truncate text-xs font-extrabold">{{ pick(tab) }}</span>
+                </div>
+                <span
+                    class="rounded-full px-2 py-0.5 text-[10px] font-extrabold"
+                    :class="activeGroup === tab.key ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'"
+                >
+                    {{ fieldCount(tab.key) }}
+                </span>
             </button>
         </div>
 
-        <!-- Active Settings Group Card -->
+        <!-- Active Group: Cards View OR Table View -->
         <div
             v-if="drafts[activeGroup]"
-            class="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
+            class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/95"
         >
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
-                <h2 class="text-base font-extrabold text-asbu-primary dark:text-white">
-                    {{ pick(tabs.find((t) => t.key === activeGroup)!) }}
-                </h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/50">
+                <div class="flex items-center gap-2">
+                    <component :is="tabs.find((t) => t.key === activeGroup)?.icon" class="h-4.5 w-4.5 text-asbu-gold" />
+                    <h2 class="text-base font-extrabold text-asbu-primary dark:text-white">
+                        {{ pick(tabs.find((t) => t.key === activeGroup)!) }}
+                    </h2>
+                </div>
                 <button
                     type="button"
-                    class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-extrabold text-white shadow-sm"
+                    class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:brightness-110"
                     @click="saveGroup(activeGroup)"
                 >
                     <Save class="h-4 w-4" />
@@ -149,17 +190,31 @@ function humanizeKey(key: string): string {
                 </button>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2">
+            <!-- CARDS VIEW -->
+            <div v-if="viewMode === 'cards'" class="grid gap-4 p-6 sm:grid-cols-2">
                 <div
                     v-for="(val, key) in drafts[activeGroup]"
                     :key="key"
-                    class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50"
+                    class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 transition hover:border-asbu-gold/60 dark:border-slate-800 dark:bg-slate-900/50"
                 >
-                    <label class="mb-1.5 block text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                        {{ humanizeKey(String(key)) }}
-                    </label>
+                    <div class="mb-2 flex items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-asbu-primary dark:text-white">
+                            {{ humanizeKey(String(key)) }}
+                        </label>
+                        <code dir="ltr" class="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-slate-400 ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+                            {{ activeGroup }}.{{ key }}
+                        </code>
+                    </div>
 
-                    <label v-if="isBooleanVal(val)" class="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+                    <label
+                        v-if="isBooleanVal(val)"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition"
+                        :class="
+                            val
+                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        "
+                    >
                         <input v-model="drafts[activeGroup][key]" type="checkbox" class="h-4 w-4 rounded" />
                         <span>{{ val ? pick({ ar: 'مفعّل', en: 'Enabled', fr: 'Activé' }) : pick({ ar: 'معطّل', en: 'Disabled', fr: 'Désactivé' }) }}</span>
                     </label>
@@ -181,6 +236,63 @@ function humanizeKey(key: string): string {
                         class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-900"
                     />
                 </div>
+            </div>
+
+            <!-- TABLE VIEW -->
+            <div v-else class="overflow-x-auto">
+                <table class="w-full text-start text-xs">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-asbu-primary to-asbu-secondary text-white">
+                            <th class="px-5 py-3 text-start">{{ pick({ ar: 'الإعداد', en: 'Setting Label', fr: 'Paramètre' }) }}</th>
+                            <th class="px-5 py-3 text-start">{{ pick({ ar: 'المفتاح التقني', en: 'Technical Key', fr: 'Clé' }) }}</th>
+                            <th class="px-5 py-3 text-start">{{ pick({ ar: 'القيمة والتعديل', en: 'Value', fr: 'Valeur' }) }}</th>
+                            <th class="px-5 py-3 text-end">{{ pick({ ar: 'حفظ', en: 'Save', fr: 'Enregistrer' }) }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tr v-for="(val, key) in drafts[activeGroup]" :key="`tbl-${key}`" class="transition hover:bg-slate-50/90 dark:hover:bg-slate-800/40">
+                            <td class="px-5 py-3 font-extrabold text-asbu-primary dark:text-white">
+                                {{ humanizeKey(String(key)) }}
+                            </td>
+                            <td dir="ltr" class="px-5 py-3 font-mono text-[11px] text-slate-500">
+                                {{ activeGroup }}.{{ key }}
+                            </td>
+                            <td class="px-5 py-3">
+                                <label v-if="isBooleanVal(val)" class="inline-flex cursor-pointer items-center gap-2 font-bold">
+                                    <input v-model="drafts[activeGroup][key]" type="checkbox" class="h-4 w-4 rounded" />
+                                    <span :class="val ? 'text-emerald-600' : 'text-slate-500'">
+                                        {{ val ? pick({ ar: 'مفعّل', en: 'Enabled', fr: 'Activé' }) : pick({ ar: 'معطّل', en: 'Disabled', fr: 'Désactivé' }) }}
+                                    </span>
+                                </label>
+                                <input
+                                    v-else-if="isArrayVal(val)"
+                                    :value="formatArray(val)"
+                                    dir="ltr"
+                                    type="text"
+                                    class="w-full min-w-[220px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-900"
+                                    @input="(e) => updateArrayField(activeGroup, String(key), (e.target as HTMLInputElement).value)"
+                                />
+                                <input
+                                    v-else
+                                    v-model="drafts[activeGroup][key]"
+                                    :dir="String(key).endsWith('_ar') ? 'rtl' : 'ltr'"
+                                    type="text"
+                                    class="w-full min-w-[220px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900"
+                                />
+                            </td>
+                            <td class="px-5 py-3 text-end">
+                                <button
+                                    type="button"
+                                    class="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 font-bold text-white hover:bg-emerald-700"
+                                    @click="saveGroup(activeGroup)"
+                                >
+                                    <Save class="h-3.5 w-3.5" />
+                                    <span>{{ adminDict.ui.save }}</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

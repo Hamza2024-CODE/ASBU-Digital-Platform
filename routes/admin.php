@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CmsModulesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PageBuilderController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SecurityController;
@@ -41,6 +42,13 @@ Route::prefix('admin')
             Route::post('/security/mfa/enable', [SecurityController::class, 'enableMfa'])->name('admin.security.mfa.enable');
             Route::post('/security/mfa/disable', [SecurityController::class, 'disableMfa'])->name('admin.security.mfa.disable');
             Route::post('/security/sessions/revoke', [SecurityController::class, 'revokeOtherSessions'])->name('admin.security.sessions.revoke');
+
+            // Messages & Notifications Center
+            Route::get('/notifications', [NotificationController::class, 'index'])->name('admin.notifications.index');
+            Route::post('/notifications', [NotificationController::class, 'store'])->name('admin.notifications.store');
+            Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('admin.notifications.read');
+            Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('admin.notifications.read-all');
+            Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])->name('admin.notifications.destroy');
 
             // Site Management: Pages & Visual Builder
             Route::middleware('permission:pages.manage')->group(function (): void {
@@ -145,6 +153,7 @@ Route::prefix('admin')
                 Route::put('/publications/{publication}', [CmsModulesController::class, 'updatePublication'])->name('admin.publications.update');
                 Route::delete('/publications/{publication}', [CmsModulesController::class, 'destroyPublication'])->name('admin.publications.destroy');
                 Route::patch('/inquiries/{inquiry}', [CmsModulesController::class, 'updateInquiryStatus'])->name('admin.inquiries.update');
+                Route::post('/inquiries/{inquiry}/reply', [CmsModulesController::class, 'replyInquiry'])->name('admin.inquiries.reply');
                 Route::delete('/inquiries/{inquiry}', [CmsModulesController::class, 'destroyInquiry'])->name('admin.inquiries.destroy');
             });
 

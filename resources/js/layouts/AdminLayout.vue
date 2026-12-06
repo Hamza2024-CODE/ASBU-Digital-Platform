@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { computed, onMounted, ref, watch } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import {
     AlertCircle,
     ArrowUpRight,
     BarChart3,
+    Bell,
     CalendarDays,
+    CheckCheck,
     CheckCircle2,
     FileText,
     Globe,
@@ -18,6 +20,7 @@ import {
     ListTree,
     Lock,
     LogOut,
+    Mail,
     Menu,
     Monitor,
     Moon,
@@ -44,6 +47,49 @@ const page = usePage();
 const user = computed(() => page.props.auth?.user);
 const flashSuccess = computed(() => page.props.flash?.success);
 const flashError = computed(() => page.props.flash?.error);
+const notifSummary = computed(() => page.props.notifications);
+
+interface AdminToast {
+    id: number;
+    tone: 'success' | 'error';
+    title: string;
+    message: string;
+}
+
+const toasts = ref<AdminToast[]>([]);
+const notifDropdownOpen = ref(false);
+let nextToastId = 1;
+
+function pushToast(tone: 'success' | 'error', message: string): void {
+    const id = nextToastId++;
+    const title = tone === 'success' ? adminDict.value.ui.toastSuccessTitle : adminDict.value.ui.toastErrorTitle;
+    toasts.value.push({ id, tone, title, message });
+    window.setTimeout(() => {
+        dismissToast(id);
+    }, 5500);
+}
+
+function dismissToast(id: number): void {
+    toasts.value = toasts.value.filter((t) => t.id !== id);
+}
+
+watch(
+    () => [page.props.flash?.success, page.props.flash?.error, page.props.errors],
+    ([succ, err, errs]) => {
+        if (typeof succ === 'string' && succ.trim() !== '') {
+            pushToast('success', succ);
+        }
+        if (typeof err === 'string' && err.trim() !== '') {
+            pushToast('error', err);
+        } else if (errs && typeof errs === 'object') {
+            const firstErr = Object.values(errs)[0];
+            if (typeof firstErr === 'string' && firstErr.trim() !== '') {
+                pushToast('error', firstErr);
+            }
+        }
+    },
+    { immediate: true, deep: true },
+);
 
 const { current, dir, adminDict, pathFor, pick, switchAdminLocale } = useAdminLocale();
 const { themeMode, cycleTheme } = useTheme();
@@ -246,6 +292,13 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     tintClass: 'text-emerald-600 dark:text-emerald-300',
                 },
                 {
+                    key: 'notifications',
+                    href: '/admin/notifications',
+                    label: d.nav.notifications,
+                    icon: Bell,
+                    tintClass: 'text-amber-600 dark:text-amber-300',
+                },
+                {
                     key: 'systemSettings',
                     href: '/admin/system',
                     label: d.nav.systemSettings,
@@ -385,6 +438,104 @@ const LOCALES: { code: LocaleCode; label: string }[] = [
                         <Monitor v-else class="h-3.5 w-3.5 text-emerald-500" />
                     </button>
 
+                    <!-- Messages & Notifications Bell Dropdown -->
+                    <div class="relative">
+                        <button
+                            type="button"
+                            class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition hover:border-asbu-gold/70 hover:text-asbu-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                            :title="adminDict.ui.notificationsCenter"
+                            @click="notifDropdownOpen = !notifDropdownOpen"
+                        >
+                            <Bell class="h-4 w-4" :class="(notifSummary?.unreadCount ?? 0) > 0 ? 'text-amber-500' : ''" />
+                            <span
+                                v-if="(notifSummary?.unreadCount ?? 0) > 0"
+                                class="absolute -top-1 -end-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white ring-2 ring-white dark:ring-[#0B1526]"
+                            >
+                                {{ notifSummary?.unreadCount }}
+                            </span>
+                        </button>
+
+                        <div
+                            v-if="notifDropdownOpen"
+                            class="absolute end-0 top-11 z-50 w-80 overflow-hidden rounded-3xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-slate-700 dark:bg-[#0D182A]/95"
+                        >
+                            <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/70">
+                                <span class="flex items-center gap-1.5 text-xs font-extrabold text-asbu-primary dark:text-white">
+                                    <Bell class="h-3.5 w-3.5 text-asbu-gold" />
+                                    <span>{{ adminDict.ui.notificationsCenter }}</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-sky-600 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/60"
+                                    @click="
+                                        router.post('/admin/notifications/read-all');
+                                        notifDropdownOpen = false;
+                                    "
+                                >
+                                    <CheckCheck class="h-3 w-3" />
+                                    <span>{{ adminDict.ui.markAllRead }}</span>
+                                </button>
+                            </div>
+
+                            <div class="max-h-72 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
+                                <Link
+                                    v-if="(notifSummary?.openInquiriesCount ?? 0) > 0"
+                                    href="/admin/notifications"
+                                    class="flex items-center justify-between bg-amber-50/70 px-4 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100/70 dark:bg-amber-950/40 dark:text-amber-200"
+                                    @click="notifDropdownOpen = false"
+                                >
+                                    <span class="flex items-center gap-1.5">
+                                        <Mail class="h-3.5 w-3.5" />
+                                        <span>{{ adminDict.ui.openInquiries }}</span>
+                                    </span>
+                                    <span class="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                                        {{ notifSummary?.openInquiriesCount }}
+                                    </span>
+                                </Link>
+
+                                <div
+                                    v-for="item in notifSummary?.recent ?? []"
+                                    :key="item.id"
+                                    class="flex items-start gap-2.5 px-4 py-3 text-xs transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                                >
+                                    <span
+                                        class="mt-1 h-2 w-2 shrink-0 rounded-full"
+                                        :class="
+                                            item.severity === 'urgent'
+                                                ? 'bg-rose-500'
+                                                : item.severity === 'warning'
+                                                  ? 'bg-amber-500'
+                                                  : item.severity === 'success'
+                                                    ? 'bg-emerald-500'
+                                                    : 'bg-sky-500'
+                                        "
+                                    ></span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="truncate font-bold text-slate-800 dark:text-slate-100" :class="item.isRead ? 'opacity-70' : ''">
+                                            {{ item.title }}
+                                        </div>
+                                        <div dir="ltr" class="mt-0.5 text-[10px] text-slate-400">{{ item.createdAt }}</div>
+                                    </div>
+                                </div>
+
+                                <div v-if="(notifSummary?.recent?.length ?? 0) === 0 && (notifSummary?.openInquiriesCount ?? 0) === 0" class="px-4 py-6 text-center text-xs text-slate-500">
+                                    {{ adminDict.ui.noAlerts }}
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-100 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-900/50">
+                                <Link
+                                    href="/admin/notifications"
+                                    class="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-3 py-2 text-xs font-extrabold text-white shadow-xs"
+                                    @click="notifDropdownOpen = false"
+                                >
+                                    <Mail class="h-3.5 w-3.5" />
+                                    <span>{{ adminDict.ui.notificationsCenter }}</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- User Profile Chip -->
                     <Link
                         v-if="user"
@@ -510,6 +661,47 @@ const LOCALES: { code: LocaleCode; label: string }[] = [
 
                 <slot />
             </main>
+        </div>
+
+        <!-- Animated Toast Notification Stack -->
+        <div class="pointer-events-none fixed top-20 end-4 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2.5">
+            <TransitionGroup name="asbu-toast">
+                <div
+                    v-for="toast in toasts"
+                    :key="toast.id"
+                    class="pointer-events-auto flex items-start gap-3 overflow-hidden rounded-2xl border bg-white/95 p-3.5 shadow-2xl backdrop-blur-xl dark:bg-[#0D182A]/95"
+                    :class="
+                        toast.tone === 'success'
+                            ? 'border-emerald-200 ring-1 ring-emerald-500/20 dark:border-emerald-800/70'
+                            : 'border-rose-200 ring-1 ring-rose-500/20 dark:border-rose-800/70'
+                    "
+                >
+                    <span
+                        class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+                        :class="
+                            toast.tone === 'success'
+                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
+                        "
+                    >
+                        <CheckCircle2 v-if="toast.tone === 'success'" class="h-4.5 w-4.5" />
+                        <AlertCircle v-else class="h-4.5 w-4.5" />
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-extrabold" :class="toast.tone === 'success' ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'">
+                            {{ toast.title }}
+                        </div>
+                        <p class="mt-0.5 text-xs leading-snug text-slate-700 dark:text-slate-200">{{ toast.message }}</p>
+                    </div>
+                    <button
+                        type="button"
+                        class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+                        @click="dismissToast(toast.id)"
+                    >
+                        <X class="h-3.5 w-3.5" />
+                    </button>
+                </div>
+            </TransitionGroup>
         </div>
 
         <!-- Mobile Slide-Out Navigation Drawer -->
@@ -704,5 +896,16 @@ const LOCALES: { code: LocaleCode; label: string }[] = [
 .asbu-drawer-enter-from,
 .asbu-drawer-leave-to {
     opacity: 0;
+}
+
+.asbu-toast-enter-active,
+.asbu-toast-leave-active {
+    transition: all 0.25s ease;
+}
+
+.asbu-toast-enter-from,
+.asbu-toast-leave-to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
 }
 </style>

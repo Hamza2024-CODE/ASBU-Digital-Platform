@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Domain\Navigation\Services\NavigationService;
+use App\Domain\Settings\Models\AdminNotification;
+use App\Domain\Settings\Models\ContactInquiry;
 use App\Domain\Settings\Models\TranslationEntry;
 use App\Domain\Settings\Services\GlobalSettingsService;
 use App\Domain\Settings\Services\ThemeService;
@@ -115,6 +117,46 @@ class HandleInertiaRequests extends Middleware
                 'success' => $request->hasSession() ? $request->session()->get('success') : null,
                 'error' => $request->hasSession() ? $request->session()->get('error') : null,
             ],
+            'notifications' => $this->resolveNotificationsSummary($user),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function resolveNotificationsSummary(?\App\Models\User $user): ?array
+    {
+        if ($user === null) {
+            return null;
+        }
+
+        try {
+            $openInquiriesCount = ContactInquiry::query()->where('status', 'new')->count();
+            $latestNotifs = AdminNotification::query()->orderByDesc('id')->limit(6)->get();
+            $unreadAlerts = $latestNotifs->filter(fn (AdminNotification $n) => ! $n->isReadBy($user))->count();
+
+            $recent = $latestNotifs->map(fn (AdminNotification $n) => [
+                'id' => $n->id,
+                'type' => 'notification',
+                'title' => $n->subject,
+                'severity' => $n->severity,
+                'isRead' => $n->isReadBy($user),
+                'createdAt' => $n->created_at?->toDateTimeString(),
+            ])->values()->all();
+
+            return [
+                'unreadCount' => $unreadAlerts + $openInquiriesCount,
+                'unreadAlerts' => $unreadAlerts,
+                'openInquiriesCount' => $openInquiriesCount,
+                'recent' => $recent,
+            ];
+        } catch (\Throwable) {
+            return [
+                'unreadCount' => 0,
+                'unreadAlerts' => 0,
+                'openInquiriesCount' => 0,
+                'recent' => [],
+            ];
+        }
     }
 }

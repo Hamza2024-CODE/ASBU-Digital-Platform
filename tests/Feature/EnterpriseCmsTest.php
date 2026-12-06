@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Domain\Indicators\Models\Indicator;
 use App\Domain\Media\Models\Media;
 use App\Domain\Pages\Models\Page;
+use App\Domain\Settings\Models\AdminNotification;
+use App\Domain\Settings\Models\ContactInquiry;
 use App\Domain\Settings\Models\SiteBackup;
 use App\Domain\Settings\Models\ThemePreset;
 use App\Models\User;
@@ -194,5 +196,57 @@ class EnterpriseCmsTest extends TestCase
 
         $ind = Indicator::query()->latest('id')->firstOrFail();
         $this->actingAs($admin)->delete("/admin/indicators/{$ind->id}")->assertRedirect();
+    }
+
+    public function test_notifications_center_inquiry_reply_and_trusted_proxy_https(): void
+    {
+        $admin = User::query()->where('email', 'admin@asbucenter.local')->firstOrFail();
+
+        $this->actingAs($admin)->get('/admin/notifications')->assertOk();
+
+        $this->actingAs($admin)
+            ->post('/admin/notifications', [
+                'recipient_scope' => 'all_admins',
+                'channel' => 'both',
+                'severity' => 'success',
+                'subject' => 'إشعار تجريبي مباشر',
+                'body' => 'محتوى الرسالة والإشعار التجريبي.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $notif = AdminNotification::query()->latest('id')->firstOrFail();
+        $this->actingAs($admin)->post("/admin/notifications/{$notif->id}/read")->assertRedirect();
+        $this->actingAs($admin)->post('/admin/notifications/read-all')->assertRedirect();
+
+        $inquiry = ContactInquiry::query()->create([
+            'name' => 'Visitor Test',
+            'email' => 'visitor@example.org',
+            'organization' => 'Partner TV',
+            'subject' => 'Broadcast Exchange Request',
+            'message' => 'Requesting schedule details.',
+            'status' => 'new',
+            'locale' => 'ar',
+        ]);
+
+        $this->actingAs($admin)
+            ->post("/admin/inquiries/{$inquiry->id}/reply", [
+                'reply_message' => 'Thank you, schedule details sent.',
+                'status' => 'resolved',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertSame('resolved', $inquiry->fresh()?->status);
+
+        // Verify Cloudflare Tunnel forwarded HTTPS protocol generates https:// asset URLs
+        $response = $this->withHeaders([
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'released-threats-horse-gregory.trycloudflare.com',
+            'X-Forwarded-Port' => '443',
+        ])->get('/ar');
+
+        $response->assertOk();
+        $response->assertSee('https://released-threats-horse-gregory.trycloudflare.com/', false);
     }
 }

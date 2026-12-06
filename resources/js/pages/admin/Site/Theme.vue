@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { CheckCircle2, Eye, Palette, RotateCcw, Save, Sparkles, Upload } from '@lucide/vue';
+import AdminPageHeader from '@/components/admin/AdminPageHeader.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 import type { ThemeConfig } from '@/types/inertia';
@@ -65,30 +66,28 @@ function handleBrandUpload(e: Event): void {
     <Head :title="adminDict.nav.theme" />
 
     <div class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <h1 class="flex items-center gap-2 text-xl font-extrabold text-asbu-primary dark:text-white">
-                    <Palette class="h-5 w-5 text-asbu-gold" />
-                    <span>{{ adminDict.nav.theme }}</span>
-                </h1>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {{ pick({ ar: 'تخصيص الهوية البصرية والشعارات والألوان والخطوط وفق دليل ASBU الرسمي مع المعاينة الفورية.', en: 'Configure colors, AR/EN/FR typography, logos, PWA icons, card styling, and saved presets.', fr: 'Personnalisez couleurs, polices, logos, icônes PWA et prévisualisez avant publication.' }) }}
-                </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
+        <AdminPageHeader
+            :icon="Palette"
+            accent="gold"
+            :title="adminDict.nav.theme"
+            :subtitle="pick({ ar: 'تخصيص الهوية البصرية والشعارات والألوان والخطوط وفق دليل ASBU الرسمي مع المعاينة الفورية.', en: 'Configure colors, AR/EN/FR typography, logos, PWA icons, card styling, and saved presets.', fr: 'Personnalisez couleurs, polices, logos, icônes PWA et prévisualisez avant publication.' })"
+            :stats="[
+                { label: pick({ ar: 'القوالب المحفوظة', en: 'Presets', fr: 'Préréglages' }), value: presets.length, tone: 'gold' },
+            ]"
+        >
+            <template #actions>
                 <a
                     :href="`/${current}?theme_preview=1`"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-asbu-gold dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    class="inline-flex items-center gap-1.5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"
                 >
                     <Eye class="h-4 w-4 text-cyan-500" />
                     <span>{{ pick({ ar: 'معاينة المسودة على الموقع', en: 'Preview Draft Live', fr: 'Prévisualiser le brouillon' }) }}</span>
                 </a>
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-2xl border border-asbu-primary/30 bg-white px-4 py-2 text-xs font-bold text-asbu-primary dark:border-slate-700 dark:bg-slate-900 dark:text-amber-200"
+                    class="inline-flex items-center gap-1.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-extrabold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
                     @click="saveDraft"
                 >
                     <Save class="h-4 w-4" />
@@ -96,14 +95,14 @@ function handleBrandUpload(e: Event): void {
                 </button>
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2 text-xs font-extrabold text-white shadow-sm"
+                    class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2 text-xs font-extrabold text-white shadow-sm"
                     @click="publishTheme"
                 >
                     <CheckCircle2 class="h-4 w-4" />
                     <span>{{ pick({ ar: 'نشر المظهر على البوابة', en: 'Publish Theme Live', fr: 'Publier le thème' }) }}</span>
                 </button>
-            </div>
-        </div>
+            </template>
+        </AdminPageHeader>
 
         <!-- Live Brand Preview Ribbon -->
         <div
