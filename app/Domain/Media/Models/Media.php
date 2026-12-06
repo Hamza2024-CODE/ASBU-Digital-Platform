@@ -24,6 +24,7 @@ class Media extends Model
     protected $fillable = [
         'uuid',
         'uploader_id',
+        'folder_id',
         'disk',
         'visibility',
         'media_type',
@@ -62,6 +63,11 @@ class Media extends Model
     public function uploader(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploader_id');
+    }
+
+    public function folder(): BelongsTo
+    {
+        return $this->belongsTo(MediaFolder::class, 'folder_id');
     }
 
     public function scopePubliclyCleared(Builder $query): Builder

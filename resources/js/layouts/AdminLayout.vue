@@ -10,23 +10,31 @@ import {
     FileText,
     Globe,
     Globe2,
+    HardDriveDownload,
     Image,
+    Languages,
+    Layers,
     LayoutDashboard,
+    ListTree,
     Lock,
     LogOut,
     Menu,
     Monitor,
     Moon,
+    Palette,
     PanelLeftClose,
     PanelLeftOpen,
     ScrollText,
+    SlidersHorizontal,
     Sun,
     UserCog,
     Users,
+    Wrench,
     X,
 } from '@lucide/vue';
 import type { Component } from 'vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
+import { useDynamicTheme } from '@/composables/useDynamicTheme';
 import { useTheme } from '@/composables/useTheme';
 import type { LocaleCode } from '@/types/portal';
 
@@ -39,6 +47,7 @@ const flashError = computed(() => page.props.flash?.error);
 
 const { current, dir, adminDict, pathFor, pick, switchAdminLocale } = useAdminLocale();
 const { themeMode, cycleTheme } = useTheme();
+useDynamicTheme();
 
 const sidebarCollapsed = ref(false);
 const mobileDrawerOpen = ref(false);
@@ -97,8 +106,8 @@ const navGroups = computed<AdminNavGroup[]>(() => {
     const d = adminDict.value;
     return [
         {
-            key: 'operations',
-            title: d.navGroups.operations,
+            key: 'dashboard',
+            title: d.navGroups.dashboard,
             items: [
                 {
                     key: 'dashboard',
@@ -107,6 +116,58 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     icon: LayoutDashboard,
                     tintClass: 'text-sky-600 dark:text-sky-300',
                 },
+            ],
+        },
+        {
+            key: 'site',
+            title: d.navGroups.site,
+            items: [
+                {
+                    key: 'pages',
+                    href: '/admin/pages',
+                    label: d.nav.pages,
+                    icon: Layers,
+                    permission: 'pages.manage',
+                    tintClass: 'text-blue-600 dark:text-blue-300',
+                },
+                {
+                    key: 'menus',
+                    href: '/admin/menus',
+                    label: d.nav.menus,
+                    icon: ListTree,
+                    permission: 'menus.manage',
+                    tintClass: 'text-cyan-600 dark:text-cyan-300',
+                },
+                {
+                    key: 'theme',
+                    href: '/admin/theme',
+                    label: d.nav.theme,
+                    icon: Palette,
+                    permission: 'theme.manage',
+                    tintClass: 'text-asbu-gold',
+                },
+                {
+                    key: 'siteSettings',
+                    href: '/admin/settings',
+                    label: d.nav.siteSettings,
+                    icon: SlidersHorizontal,
+                    permission: 'settings.manage',
+                    tintClass: 'text-indigo-600 dark:text-indigo-300',
+                },
+                {
+                    key: 'translations',
+                    href: '/admin/translations',
+                    label: d.nav.translations,
+                    icon: Languages,
+                    permission: 'translations.manage',
+                    tintClass: 'text-teal-600 dark:text-teal-300',
+                },
+            ],
+        },
+        {
+            key: 'content',
+            title: d.navGroups.content,
+            items: [
                 {
                     key: 'articles',
                     href: '/admin/articles',
@@ -131,12 +192,6 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     permission: 'events.manage',
                     tintClass: 'text-amber-600 dark:text-amber-300',
                 },
-            ],
-        },
-        {
-            key: 'data',
-            title: d.navGroups.data,
-            items: [
                 {
                     key: 'indicators',
                     href: '/admin/indicators',
@@ -156,8 +211,8 @@ const navGroups = computed<AdminNavGroup[]>(() => {
             ],
         },
         {
-            key: 'governance',
-            title: d.navGroups.governance,
+            key: 'system',
+            title: d.navGroups.system,
             items: [
                 {
                     key: 'users',
@@ -168,6 +223,13 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     tintClass: 'text-violet-600 dark:text-violet-300',
                 },
                 {
+                    key: 'security',
+                    href: '/admin/security',
+                    label: d.nav.security,
+                    icon: Lock,
+                    tintClass: 'text-rose-600 dark:text-rose-300',
+                },
+                {
                     key: 'audit',
                     href: '/admin/audit-logs',
                     label: d.nav.audit,
@@ -176,11 +238,20 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     tintClass: 'text-slate-600 dark:text-slate-300',
                 },
                 {
-                    key: 'security',
-                    href: '/admin/security',
-                    label: d.nav.security,
-                    icon: Lock,
-                    tintClass: 'text-rose-600 dark:text-rose-300',
+                    key: 'backups',
+                    href: '/admin/backups',
+                    label: d.nav.backups,
+                    icon: HardDriveDownload,
+                    permission: 'backups.manage',
+                    tintClass: 'text-emerald-600 dark:text-emerald-300',
+                },
+                {
+                    key: 'systemSettings',
+                    href: '/admin/system',
+                    label: d.nav.systemSettings,
+                    icon: Wrench,
+                    permission: 'settings.manage',
+                    tintClass: 'text-slate-600 dark:text-slate-300',
                 },
                 {
                     key: 'profile',

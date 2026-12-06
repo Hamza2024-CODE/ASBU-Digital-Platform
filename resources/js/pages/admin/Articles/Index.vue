@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { Plus, ShieldCheck } from '@lucide/vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { Plus, ShieldCheck, Trash2 } from '@lucide/vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 
@@ -92,9 +92,18 @@ defineProps<{
                                 <span v-else class="text-xs font-semibold text-amber-600">{{ pick({ ar: 'معلّق', en: 'Pending', fr: 'En attente' }) }}</span>
                             </td>
                             <td class="px-4 py-3 text-end">
-                                <Link :href="`/admin/articles/${art.id}/edit`" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-asbu-primary hover:text-white dark:bg-slate-800 dark:text-slate-200">
-                                    {{ pick({ ar: 'تعديل / سير العمل', en: 'Edit / Workflow', fr: 'Éditer / Flux' }) }}
-                                </Link>
+                                <div class="inline-flex items-center gap-1.5">
+                                    <Link :href="`/admin/articles/${art.id}/edit`" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-asbu-primary hover:text-white dark:bg-slate-800 dark:text-slate-200">
+                                        {{ pick({ ar: 'تعديل / سير العمل', en: 'Edit / Workflow', fr: 'Éditer / Flux' }) }}
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        class="rounded-xl bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                                        @click="router.delete(`/admin/articles/${art.id}`)"
+                                    >
+                                        <Trash2 class="h-3.5 w-3.5" />
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>

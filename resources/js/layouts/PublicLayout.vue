@@ -18,12 +18,14 @@ import {
     Zap,
 } from '@lucide/vue';
 import { useLocale } from '@/composables/useLocale';
+import { useDynamicTheme } from '@/composables/useDynamicTheme';
 import { useTheme } from '@/composables/useTheme';
 import MobileBottomNav from '@/components/public/MobileBottomNav.vue';
 
 const page = usePage();
 const { current, dict, pathFor, pick } = useLocale();
 const { themeMode, cycleTheme } = useTheme();
+useDynamicTheme();
 
 const mobileMenuOpen = ref(false);
 const searchInput = ref('');

@@ -11,6 +11,35 @@ export interface AuthUser {
     permissions: string[];
 }
 
+export interface ThemeConfig {
+    primaryColor: string;
+    secondaryColor: string;
+    goldColor: string;
+    accentCyan: string;
+    bgLight: string;
+    bgDark: string;
+    surfaceLight: string;
+    surfaceDark: string;
+    textLight: string;
+    textDark: string;
+    fontAr: string;
+    fontEn: string;
+    fontFr: string;
+    logoAr: string;
+    logoEn: string;
+    emblem: string;
+    favicon: string;
+    pwaIcon: string;
+    heroBgImage: string;
+    footerBgImage: string;
+    buttonRadius: string;
+    cardRadius: string;
+    borderStyle: string;
+    defaultColorMode: string;
+    headerStyle: string;
+    footerStyle: string;
+}
+
 declare module '@inertiajs/core' {
     interface InertiaConfig {
         sharedPageProps: {
@@ -23,6 +52,9 @@ declare module '@inertiajs/core' {
                 supported: LocaleMeta[];
             };
             branding: BrandingProps;
+            theme?: ThemeConfig;
+            siteSettings?: Record<string, Record<string, unknown>>;
+            customTranslations?: Record<string, string>;
             navigation: {
                 primary: NavItem[];
                 sections: NavSection[];

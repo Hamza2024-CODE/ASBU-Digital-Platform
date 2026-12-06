@@ -38,4 +38,5 @@ Route::prefix('{locale}')
             ->name('portal.contact.submit');
         Route::get('/search', [PortalController::class, 'search'])->name('portal.search');
         Route::get('/sitemap', [PortalController::class, 'sitemapPage'])->name('portal.sitemap');
+        Route::get('/p/{slug}', [PortalController::class, 'showPage'])->name('portal.dynamic-page');
     });

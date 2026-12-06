@@ -13,20 +13,28 @@ export interface AdminDictionary {
     menuLabel: string;
     themeLabels: { light: string; dark: string; system: string };
     navGroups: {
-        operations: string;
-        data: string;
-        governance: string;
+        dashboard: string;
+        site: string;
+        content: string;
+        system: string;
     };
     nav: {
         dashboard: string;
+        pages: string;
+        menus: string;
+        theme: string;
+        siteSettings: string;
+        translations: string;
         articles: string;
         media: string;
+        events: string;
         indicators: string;
         partners: string;
-        events: string;
         users: string;
-        audit: string;
         security: string;
+        audit: string;
+        backups: string;
+        systemSettings: string;
         profile: string;
     };
     dock: {
@@ -144,20 +152,28 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
         menuLabel: 'القائمة',
         themeLabels: { light: 'نهاري', dark: 'ليلي', system: 'حسب النظام' },
         navGroups: {
-            operations: 'التشغيل والمحتوى',
-            data: 'المؤشرات والشبكة',
-            governance: 'الأمن والحساب الشخصي',
+            dashboard: 'القيادة',
+            site: 'إدارة الموقع',
+            content: 'إدارة المحتوى',
+            system: 'إدارة النظام والأمان',
         },
         nav: {
             dashboard: 'لوحة القيادة الرئيسية',
+            pages: 'الصفحات وبناء الموقع',
+            menus: 'القوائم والتنقل',
+            theme: 'المظهر والألوان والهوية',
+            siteSettings: 'إعدادات الموقع العامة',
+            translations: 'اللغات والترجمات',
             articles: 'الأخبار والتحرير',
-            media: 'الوسائط والحقوق',
+            media: 'مكتبة الوسائط والملفات',
+            events: 'الفعاليات والتقارير',
             indicators: 'المؤشرات والإحصائيات',
-            partners: 'الشركاء والخريطة',
-            events: 'الرزنامة والمنشورات والبريد',
+            partners: 'الشركاء والتعاون',
             users: 'المستخدمون والصلاحيات',
-            audit: 'سجل التدقيق الأمني',
-            security: 'التحقق الثنائي والأمان',
+            security: 'الأمان والتحقق الثنائي',
+            audit: 'سجل التدقيق والتغييرات',
+            backups: 'النسخ الاحتياطي والاستعادة',
+            systemSettings: 'إعدادات النظام',
             profile: 'الملف الشخصي',
         },
         dock: {
@@ -281,20 +297,28 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
         menuLabel: 'Menu',
         themeLabels: { light: 'Light', dark: 'Dark', system: 'System' },
         navGroups: {
-            operations: 'Content & Operations',
-            data: 'KPIs & Network',
-            governance: 'Security & Account',
+            dashboard: 'Overview',
+            site: 'Site Management',
+            content: 'Content Management',
+            system: 'System & Security',
         },
         nav: {
-            dashboard: 'Dashboard',
+            dashboard: 'Main Dashboard',
+            pages: 'Pages & Site Builder',
+            menus: 'Menus & Navigation',
+            theme: 'Theme, Colors & Identity',
+            siteSettings: 'General Site Settings',
+            translations: 'Languages & Translations',
             articles: 'News & Editorial',
-            media: 'Media & Rights',
+            media: 'Media & Asset Library',
+            events: 'Events & Publications',
             indicators: 'KPIs & Statistics',
-            partners: 'Partners & Map',
-            events: 'Events, Reports & Inbox',
+            partners: 'Partners & Cooperation',
             users: 'Users & RBAC',
-            audit: 'Audit Logs',
-            security: 'MFA & Security',
+            security: 'Security & TOTP MFA',
+            audit: 'Audit & Change Logs',
+            backups: 'Backup & Restore',
+            systemSettings: 'System Settings',
             profile: 'My Profile',
         },
         dock: {
@@ -418,20 +442,28 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
         menuLabel: 'Menu',
         themeLabels: { light: 'Clair', dark: 'Sombre', system: 'Système' },
         navGroups: {
-            operations: 'Contenu & Opérations',
-            data: 'Indicateurs & Réseau',
-            governance: 'Sécurité & Mon Compte',
+            dashboard: 'Pilotage',
+            site: 'Gestion du site',
+            content: 'Gestion du contenu',
+            system: 'Système & Sécurité',
         },
         nav: {
             dashboard: 'Tableau de bord',
+            pages: 'Pages & Constructeur',
+            menus: 'Menus & Navigation',
+            theme: 'Thème, Couleurs & Identité',
+            siteSettings: 'Paramètres généraux',
+            translations: 'Langues & Traductions',
             articles: 'Actualités & Rédaction',
-            media: 'Médias & Droits',
+            media: 'Médiathèque & Fichiers',
+            events: 'Événements & Rapports',
             indicators: 'Indicateurs & Stats',
-            partners: 'Partenaires & Carte',
-            events: 'Événements & Courrier',
+            partners: 'Partenaires & Coopération',
             users: 'Utilisateurs & RBAC',
+            security: 'Sécurité & MFA',
             audit: 'Journaux d’audit',
-            security: 'MFA & Sécurité',
+            backups: 'Sauvegarde & Restauration',
+            systemSettings: 'Paramètres système',
             profile: 'Mon profil',
         },
         dock: {

@@ -3,6 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Domain\Navigation\Services\NavigationService;
+use App\Domain\Settings\Models\TranslationEntry;
+use App\Domain\Settings\Services\GlobalSettingsService;
+use App\Domain\Settings\Services\ThemeService;
 use App\Domain\Shared\Support\LocaleRegistry;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -13,6 +16,8 @@ class HandleInertiaRequests extends Middleware
 
     public function __construct(
         private readonly NavigationService $navigationService,
+        private readonly ThemeService $themeService,
+        private readonly GlobalSettingsService $settingsService,
     ) {}
 
     public function version(Request $request): ?string
@@ -21,7 +26,7 @@ class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * Share global institutional metadata, locale direction, navigation, and flash alerts.
+     * Share global institutional metadata, locale direction, navigation, theme tokens, and flash alerts.
      *
      * @return array<string, mixed>
      */
@@ -31,6 +36,35 @@ class HandleInertiaRequests extends Middleware
         $locale = LocaleRegistry::normalize(is_string($routeLocale) ? $routeLocale : app()->getLocale());
         $meta = LocaleRegistry::meta($locale);
         $user = $request->user();
+
+        $activeTheme = $this->themeService->resolveForRequest($request->boolean('theme_preview'), $user);
+        $siteSettings = $this->settingsService->publicSnapshot();
+
+        $customTranslations = [];
+        try {
+            $entries = TranslationEntry::query()->where('status', 'published')->get(['group', 'key', 'value_ar', 'value_en', 'value_fr']);
+            foreach ($entries as $entry) {
+                $customTranslations["{$entry->group}.{$entry->key}"] = match ($locale) {
+                    'en' => $entry->value_en,
+                    'fr' => $entry->value_fr,
+                    default => $entry->value_ar,
+                };
+            }
+        } catch (\Throwable) {
+            $customTranslations = [];
+        }
+
+        $centerName = match ($locale) {
+            'en' => (string) ($siteSettings['site']['site_name_en'] ?? $meta['centerName']),
+            'fr' => (string) ($siteSettings['site']['site_name_fr'] ?? $meta['centerName']),
+            default => (string) ($siteSettings['site']['site_name_ar'] ?? $meta['centerName']),
+        };
+
+        $affiliation = match ($locale) {
+            'en' => (string) ($siteSettings['site']['tagline_en'] ?? $meta['affiliation']),
+            'fr' => (string) ($siteSettings['site']['tagline_fr'] ?? $meta['affiliation']),
+            default => (string) ($siteSettings['site']['tagline_ar'] ?? $meta['affiliation']),
+        };
 
         return [
             ...parent::share($request),
@@ -60,17 +94,22 @@ class HandleInertiaRequests extends Middleware
                 'supported' => array_values(LocaleRegistry::all()),
             ],
             'branding' => [
-                'centerName' => $meta['centerName'],
-                'affiliation' => $meta['affiliation'],
+                'centerName' => $centerName,
+                'affiliation' => $affiliation,
                 'fullTitle' => $meta['fullTitle'],
-                'logoPath' => $meta['logoPath'],
-                'emblemPath' => '/images/brand/asbu-emblem.png',
+                'logoPath' => $locale === 'ar'
+                    ? ($activeTheme['logoAr'] ?? $meta['logoPath'])
+                    : ($activeTheme['logoEn'] ?? $meta['logoPath']),
+                'emblemPath' => $activeTheme['emblem'] ?? '/images/brand/asbu-emblem.png',
                 'logos' => [
-                    'ar' => '/images/brand/asbu-logo-ar.png',
-                    'en' => '/images/brand/asbu-logo-en.png',
-                    'emblem' => '/images/brand/asbu-emblem.png',
+                    'ar' => $activeTheme['logoAr'] ?? '/images/brand/asbu-logo-ar.png',
+                    'en' => $activeTheme['logoEn'] ?? '/images/brand/asbu-logo-en.png',
+                    'emblem' => $activeTheme['emblem'] ?? '/images/brand/asbu-emblem.png',
                 ],
             ],
+            'theme' => $activeTheme,
+            'siteSettings' => $siteSettings,
+            'customTranslations' => $customTranslations,
             'navigation' => $this->navigationService->forRequest($request, $locale),
             'flash' => [
                 'success' => $request->hasSession() ? $request->session()->get('success') : null,

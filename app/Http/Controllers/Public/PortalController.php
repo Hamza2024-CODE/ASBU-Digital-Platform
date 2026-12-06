@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Domain\Navigation\Services\NavigationService;
+use App\Domain\Pages\Models\Page;
 use App\Domain\Settings\Models\ContactInquiry;
 use App\Domain\Shared\Support\LocaleRegistry;
 use App\Domain\Showcase\Services\InstitutionalShowcaseService;
@@ -242,6 +243,42 @@ class PortalController extends Controller
         ]);
     }
 
+    public function showPage(Request $request, string $locale, string $slug): Response
+    {
+        $l = LocaleRegistry::normalize($locale);
+        $canPreview = $request->boolean('preview') && $request->user() !== null && $request->user()->hasPermission('pages.manage');
+
+        $query = Page::query()
+            ->with(['translations', 'heroMedia'])
+            ->whereHas('translations', fn ($q) => $q->where('slug', $slug));
+
+        if (! $canPreview) {
+            $query->where('is_published', true)->where('status', Page::STATUS_PUBLISHED);
+        }
+
+        $page = $query->firstOrFail();
+        $tr = $page->translation($l) ?? $page->translation('ar') ?? $page->translation('en');
+
+        return Inertia::render('public/DynamicPage', [
+            'pageData' => [
+                'id' => $page->id,
+                'code' => $page->code,
+                'templateKey' => $page->template_key,
+                'status' => $page->status,
+                'isPreview' => $canPreview,
+                'heroImage' => $page->heroMedia?->publicUrl() ?? '/images/editorial/hero-broadcast-hub.webp',
+                'title' => $tr?->title ?? $page->code,
+                'summary' => $tr?->summary ?? '',
+                'contentHtml' => $tr?->content_html ?? '',
+                'sections' => array_values(array_filter(
+                    is_array($tr?->sections_json) ? $tr->sections_json : [],
+                    fn (array $s): bool => (bool) ($s['visible'] ?? true),
+                )),
+            ],
+            'indicators' => $this->portalQueries->indicators($l),
+        ]);
+    }
+
     public function offline(): Response
     {
         return Inertia::render('public/Offline');
@@ -259,6 +296,13 @@ class PortalController extends Controller
             }
             foreach ($this->portalQueries->articles($locale) as $article) {
                 $urls[] = url("/{$locale}/news/{$article['slug']}");
+            }
+            $customPages = Page::query()->where('is_published', true)->where('is_home', false)->with('translations')->get();
+            foreach ($customPages as $p) {
+                $pSlug = $p->translation($locale)?->slug;
+                if ($pSlug) {
+                    $urls[] = url("/{$locale}/p/{$pSlug}");
+                }
             }
         }
 

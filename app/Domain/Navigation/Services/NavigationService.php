@@ -2,6 +2,8 @@
 
 namespace App\Domain\Navigation\Services;
 
+use App\Domain\Navigation\Models\Menu;
+use App\Domain\Navigation\Models\MenuItem;
 use App\Domain\Shared\Support\LocaleRegistry;
 use Illuminate\Http\Request;
 
@@ -16,7 +18,7 @@ final class NavigationService
     {
         $locale = LocaleRegistry::normalize($locale);
 
-        $primary = [
+        $fallbackPrimary = [
             $this->item('home', $locale, '', [
                 'ar' => 'الرئيسية',
                 'en' => 'Home',
@@ -69,6 +71,13 @@ final class NavigationService
             ]),
         ];
 
+        $dbPrimary = $this->fromMenuLocation('primary', $locale);
+        $primary = $dbPrimary !== [] ? $dbPrimary : $fallbackPrimary;
+
+        $footerInst = $this->fromMenuLocation('footer_institution', $locale);
+        $footerExch = $this->fromMenuLocation('footer_exchange', $locale);
+        $footerMedia = $this->fromMenuLocation('footer_media', $locale);
+
         $sections = [
             [
                 'key' => 'institution',
@@ -77,7 +86,7 @@ final class NavigationService
                     'en' => 'Institution & Mandate',
                     'fr' => 'Institution & Mandat',
                 ]),
-                'items' => [$primary[0], $primary[1], $primary[7], $primary[9]],
+                'items' => $footerInst !== [] ? $footerInst : [$fallbackPrimary[0], $fallbackPrimary[1], $fallbackPrimary[7], $fallbackPrimary[9]],
             ],
             [
                 'key' => 'exchange',
@@ -86,7 +95,7 @@ final class NavigationService
                     'en' => 'Exchange & Systems',
                     'fr' => 'Échanges & Systèmes',
                 ]),
-                'items' => [$primary[2], $primary[3], $primary[4], $primary[5]],
+                'items' => $footerExch !== [] ? $footerExch : [$fallbackPrimary[2], $fallbackPrimary[3], $fallbackPrimary[4], $fallbackPrimary[5]],
             ],
             [
                 'key' => 'media',
@@ -95,14 +104,14 @@ final class NavigationService
                     'en' => 'News, Calendar & Archive',
                     'fr' => 'Actualités, Calendrier & Archives',
                 ]),
-                'items' => [
-                    $primary[6],
+                'items' => $footerMedia !== [] ? $footerMedia : [
+                    $fallbackPrimary[6],
                     $this->item('events', $locale, 'events', [
                         'ar' => 'الرزنامة والمعرض المؤسسي',
                         'en' => 'Media Calendar & Gallery',
                         'fr' => 'Calendrier & Galerie',
                     ]),
-                    $primary[8],
+                    $fallbackPrimary[8],
                     $this->item('sitemap', $locale, 'sitemap', [
                         'ar' => 'خريطة الموقع',
                         'en' => 'Sitemap',
@@ -117,6 +126,43 @@ final class NavigationService
             'sections' => $sections,
             'localeUrls' => $this->buildLocaleSwitchUrls($request),
         ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function fromMenuLocation(string $location, string $locale): array
+    {
+        try {
+            $menu = Menu::query()
+                ->where('location', $location)
+                ->with(['items' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')->with('translations')])
+                ->first();
+        } catch (\Throwable) {
+            return [];
+        }
+
+        if ($menu === null || $menu->items->isEmpty()) {
+            return [];
+        }
+
+        return $menu->items->map(function (MenuItem $item) use ($locale): array {
+            $path = trim($item->url_path);
+            if (preg_match('#^https?://#i', $path)) {
+                $href = $path;
+            } else {
+                $clean = trim($path, '/');
+                $href = $clean === '' ? "/{$locale}" : "/{$locale}/{$clean}";
+            }
+
+            return [
+                'key' => $item->route_key,
+                'label' => $item->translation($locale)?->label
+                    ?? $item->translation('ar')?->label
+                    ?? $item->route_key,
+                'href' => $href,
+            ];
+        })->values()->all();
     }
 
     /**

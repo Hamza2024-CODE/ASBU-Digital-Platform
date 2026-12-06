@@ -234,6 +234,16 @@ class ArticleController extends Controller
         return back()->with('success', 'Editorial note added.');
     }
 
+    public function destroy(Request $request, Article $article): RedirectResponse
+    {
+        Gate::authorize('update', $article);
+
+        $article->delete();
+        $this->audit->log('article.deleted', $request->user(), $article, null, ['id' => $article->id], $request);
+
+        return redirect('/admin/articles')->with('success', 'Article moved to archive.');
+    }
+
     /**
      * @return array<string, mixed>
      */

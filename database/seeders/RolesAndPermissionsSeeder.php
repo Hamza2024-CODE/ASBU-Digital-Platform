@@ -36,6 +36,10 @@ class RolesAndPermissionsSeeder extends Seeder
             ['slug' => 'roles.manage', 'module' => 'users', 'name_ar' => 'إدارة الأدوار', 'name_en' => 'Manage Roles', 'name_fr' => 'Gérer les rôles'],
             ['slug' => 'audit.view', 'module' => 'audit', 'name_ar' => 'عرض سجل التدقيق', 'name_en' => 'View Audit Logs', 'name_fr' => 'Voir les journaux d’audit'],
             ['slug' => 'settings.manage', 'module' => 'settings', 'name_ar' => 'إدارة الإعدادات التقنية', 'name_en' => 'Manage Technical Settings', 'name_fr' => 'Gérer les paramètres'],
+            ['slug' => 'theme.manage', 'module' => 'theme', 'name_ar' => 'إدارة المظهر والهوية', 'name_en' => 'Manage Theme & Identity', 'name_fr' => 'Gérer l’apparence et identité'],
+            ['slug' => 'menus.manage', 'module' => 'menus', 'name_ar' => 'إدارة القوائم والتنقل', 'name_en' => 'Manage Menus & Navigation', 'name_fr' => 'Gérer les menus'],
+            ['slug' => 'translations.manage', 'module' => 'translations', 'name_ar' => 'إدارة اللغات والترجمات', 'name_en' => 'Manage Languages & Translations', 'name_fr' => 'Gérer les traductions'],
+            ['slug' => 'backups.manage', 'module' => 'backups', 'name_ar' => 'إدارة النسخ الاحتياطي', 'name_en' => 'Manage Backups & Restore', 'name_fr' => 'Gérer les sauvegardes'],
         ];
 
         $permIds = [];
@@ -67,7 +71,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name_en' => 'Editorial Manager',
                 'name_fr' => 'Directeur éditorial',
                 'description' => 'End-to-end editorial management, scheduling, archiving, and pages.',
-                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'articles.archive', 'media.view', 'media.upload', 'media.clear_rights', 'pages.manage', 'events.manage', 'publications.manage', 'indicators.manage', 'partners.manage', 'inquiries.manage', 'audit.view'],
+                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'articles.archive', 'media.view', 'media.upload', 'media.clear_rights', 'pages.manage', 'menus.manage', 'translations.manage', 'events.manage', 'publications.manage', 'indicators.manage', 'partners.manage', 'inquiries.manage', 'audit.view'],
             ],
             [
                 'slug' => 'chief_editor',
@@ -107,7 +111,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name_en' => 'Technical Administrator',
                 'name_fr' => 'Administrateur technique',
                 'description' => 'Platform settings, SEO, user accounts, security sessions, and audit logs.',
-                'permissions' => ['articles.view', 'media.view', 'pages.manage', 'users.manage', 'roles.manage', 'audit.view', 'settings.manage', 'inquiries.manage'],
+                'permissions' => ['articles.view', 'media.view', 'pages.manage', 'menus.manage', 'theme.manage', 'translations.manage', 'backups.manage', 'users.manage', 'roles.manage', 'audit.view', 'settings.manage', 'inquiries.manage'],
             ],
         ];
 
