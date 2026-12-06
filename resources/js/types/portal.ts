@@ -225,6 +225,7 @@ export interface EventItem {
     location: string;
     type: string;
     title: string;
+    image?: string;
 }
 
 export interface GalleryItem {
@@ -244,5 +245,6 @@ export interface PublicationItem {
     rightsCleared: boolean;
     title: string;
     summary: string;
+    image?: string;
     downloadUrl?: string | null;
 }

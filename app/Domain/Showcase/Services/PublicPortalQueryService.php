@@ -157,13 +157,20 @@ final class PublicPortalQueryService
     public function events(string $locale): array
     {
         $l = LocaleRegistry::normalize($locale);
-        $rows = Event::query()->where('is_published', true)->with('translations')->orderByDesc('starts_at')->get();
+        $rows = Event::query()->where('is_published', true)->with(['translations', 'featuredMedia'])->orderByDesc('starts_at')->get();
 
         if ($rows->isEmpty()) {
             return $this->fallback->events($l);
         }
 
-        return $rows->map(function (Event $ev) use ($l): array {
+        $fallbackImages = [
+            '/images/editorial/cooperation-summit.webp',
+            '/images/editorial/tech-menos-cloud.webp',
+            '/images/editorial/hero-broadcast-hub.webp',
+            '/images/official/asbu-center-hq.webp',
+        ];
+
+        return $rows->values()->map(function (Event $ev, int $idx) use ($l, $fallbackImages): array {
             $tr = $ev->translation($l);
 
             return [
@@ -174,6 +181,7 @@ final class PublicPortalQueryService
                 'location' => $tr?->location ?? '',
                 'type' => $tr?->event_type ?? '',
                 'title' => $tr?->title ?? $ev->slug,
+                'image' => $ev->featuredMedia?->publicUrl() ?? $fallbackImages[$idx % count($fallbackImages)],
             ];
         })->all();
     }
@@ -235,7 +243,7 @@ final class PublicPortalQueryService
         $l = LocaleRegistry::normalize($locale);
         $rows = Publication::query()
             ->publiclyCleared()
-            ->with(['translations', 'fileMedia'])
+            ->with(['translations', 'fileMedia', 'coverMedia'])
             ->orderByRaw('case when file_media_id is null then 1 else 0 end')
             ->orderByDesc('published_year')
             ->orderBy('id')
@@ -245,7 +253,15 @@ final class PublicPortalQueryService
             return $this->fallback->publications($l);
         }
 
-        return $rows->map(function (Publication $p) use ($l): array {
+        $fallbackCovers = [
+            '/images/official/asbu-center-hq.webp',
+            '/images/editorial/tech-menos-cloud.webp',
+            '/images/editorial/cooperation-summit.webp',
+            '/images/editorial/program-studio.webp',
+            '/images/editorial/hero-broadcast-hub.webp',
+        ];
+
+        return $rows->values()->map(function (Publication $p, int $idx) use ($l, $fallbackCovers): array {
             $tr = $p->translation($l);
 
             return [
@@ -257,6 +273,7 @@ final class PublicPortalQueryService
                 'title' => $tr?->title ?? $p->uuid,
                 'summary' => $tr?->summary ?? '',
                 'downloadUrl' => $p->fileMedia?->publicUrl(),
+                'image' => $p->coverMedia?->publicUrl() ?? $fallbackCovers[$idx % count($fallbackCovers)],
             ];
         })->all();
     }

@@ -307,7 +307,10 @@ class MediaController extends Controller
             $refs[] = "Events ({$eventsCount})";
         }
 
-        $pubsCount = Publication::query()->where('file_media_id', $media->id)->count();
+        $pubsCount = Publication::query()
+            ->where('file_media_id', $media->id)
+            ->orWhere('cover_media_id', $media->id)
+            ->count();
         if ($pubsCount > 0) {
             $refs[] = "Publications ({$pubsCount})";
         }

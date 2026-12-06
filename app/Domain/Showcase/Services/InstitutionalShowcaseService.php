@@ -778,6 +778,7 @@ final class InstitutionalShowcaseService
                 'status' => 'upcoming',
                 'isSample' => false,
                 'date' => '2026-12-18',
+                'image' => '/images/editorial/cooperation-summit.webp',
                 'location' => $this->tr($l, ['ar' => 'الجزائر العاصمة — مركز بوشاوي', 'en' => 'Algiers — Bouchaoui Center', 'fr' => 'Alger — Centre de Bouchaoui']),
                 'type' => $this->tr($l, ['ar' => 'اجتماع تنسيقي', 'en' => 'Coordination Meeting', 'fr' => 'Réunion de coordination']),
                 'title' => $this->tr($l, [
@@ -791,6 +792,7 @@ final class InstitutionalShowcaseService
                 'status' => 'past',
                 'isSample' => false,
                 'date' => '2021-06-15',
+                'image' => '/images/editorial/tech-menos-cloud.webp',
                 'location' => $this->tr($l, ['ar' => 'عن بُعد (Zoom Webinar · GMT 09:00)', 'en' => 'Remote (Zoom Webinar · 09:00 GMT)', 'fr' => 'À distance (Webinaire Zoom · 09h00 GMT)']),
                 'type' => $this->tr($l, ['ar' => 'ندوة تدريبية', 'en' => 'Training Webinar', 'fr' => 'Séminaire de formation']),
                 'title' => $this->tr($l, [
@@ -804,6 +806,7 @@ final class InstitutionalShowcaseService
                 'status' => 'past',
                 'isSample' => false,
                 'date' => '2021-03-04',
+                'image' => '/images/editorial/hero-broadcast-hub.webp',
                 'location' => $this->tr($l, ['ar' => 'عن بُعد — إشراف مركز التبادل بالجزائر', 'en' => 'Remote — Hosted by Algiers Center', 'fr' => 'À distance — Centre d’Alger']),
                 'type' => $this->tr($l, ['ar' => 'اجتماع هندسي', 'en' => 'Engineering Meeting', 'fr' => 'Réunion d’ingénierie']),
                 'title' => $this->tr($l, [
@@ -817,6 +820,7 @@ final class InstitutionalShowcaseService
                 'status' => 'past',
                 'isSample' => false,
                 'date' => '2020-09-10',
+                'image' => '/images/official/asbu-center-hq.webp',
                 'location' => $this->tr($l, ['ar' => 'عن بُعد — بمشاركة الهيئات الأعضاء', 'en' => 'Remote — ASBU Member Broadcasters', 'fr' => 'À distance — Organismes membres ASBU']),
                 'type' => $this->tr($l, ['ar' => 'لجنة دائمة', 'en' => 'Standing Committee', 'fr' => 'Comité permanent']),
                 'title' => $this->tr($l, [
@@ -937,6 +941,7 @@ final class InstitutionalShowcaseService
                 'year' => '2017',
                 'isSample' => false,
                 'rightsCleared' => true,
+                'image' => '/images/official/asbu-center-hq.webp',
                 'downloadUrl' => '/documents/tech/engineering-recommendations-2017-02-19.pdf',
                 'title' => $this->tr($l, [
                     'ar' => 'توصيات مجموعة الهندسة — 19 فبراير 2017 (PDF)',
@@ -955,6 +960,7 @@ final class InstitutionalShowcaseService
                 'year' => '2016',
                 'isSample' => false,
                 'rightsCleared' => true,
+                'image' => '/images/editorial/tech-menos-cloud.webp',
                 'downloadUrl' => '/documents/tech/menos-asbu-2016.pdf',
                 'title' => $this->tr($l, [
                     'ar' => 'نظام التبادل متعدد الوسائط والخدمات عبر الساتل بالاتحاد MENOS-ASBU (PDF)',
@@ -973,6 +979,7 @@ final class InstitutionalShowcaseService
                 'year' => '2017',
                 'isSample' => false,
                 'rightsCleared' => true,
+                'image' => '/images/editorial/cooperation-summit.webp',
                 'downloadUrl' => null,
                 'title' => $this->tr($l, [
                     'ar' => 'تقرير وتوصيات الاجتماع التاسع للمنسقين الإذاعيين (2017)',
@@ -991,6 +998,7 @@ final class InstitutionalShowcaseService
                 'year' => '2017',
                 'isSample' => false,
                 'rightsCleared' => true,
+                'image' => '/images/editorial/program-studio.webp',
                 'downloadUrl' => null,
                 'title' => $this->tr($l, [
                     'ar' => 'ميثاق التبادلات الإذاعية المعدّل والقواعد العامة للتنسيق عبر MENOS-ASBU',
@@ -1009,6 +1017,7 @@ final class InstitutionalShowcaseService
                 'year' => '2017',
                 'isSample' => false,
                 'rightsCleared' => true,
+                'image' => '/images/editorial/hero-broadcast-hub.webp',
                 'downloadUrl' => null,
                 'title' => $this->tr($l, [
                     'ar' => 'دليل تبادل الملفات الإذاعية والعرض التقني لإنتاج البودكاست وتعاون يوروراديو',

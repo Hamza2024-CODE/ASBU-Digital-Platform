@@ -23,6 +23,7 @@ class Publication extends Model
         'is_sample',
         'is_published',
         'file_media_id',
+        'cover_media_id',
         'download_count',
     ];
 
@@ -45,6 +46,11 @@ class Publication extends Model
         return $this->belongsTo(Media::class, 'file_media_id');
     }
 
+    public function coverMedia(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'cover_media_id');
+    }
+
     public function scopePubliclyCleared(Builder $query): Builder
     {
         return $query
@@ -56,5 +62,10 @@ class Publication extends Model
     public function downloadUrl(): ?string
     {
         return $this->fileMedia?->publicUrl();
+    }
+
+    public function coverUrl(): ?string
+    {
+        return $this->coverMedia?->publicUrl();
     }
 }

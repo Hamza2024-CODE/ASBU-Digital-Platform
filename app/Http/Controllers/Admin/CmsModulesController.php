@@ -9,6 +9,7 @@ use App\Domain\Events\Models\Event;
 use App\Domain\Indicators\Models\Indicator;
 use App\Domain\Indicators\Models\IndicatorSnapshot;
 use App\Domain\Media\Models\Media;
+use App\Domain\Media\Services\SecureMediaUploadService;
 use App\Domain\Publications\Models\Publication;
 use App\Domain\Settings\Models\AdminNotification;
 use App\Domain\Settings\Models\ContactInquiry;
@@ -29,6 +30,7 @@ class CmsModulesController extends Controller
 {
     public function __construct(
         private readonly AuditLogger $audit,
+        private readonly SecureMediaUploadService $uploader,
     ) {}
 
     public function indicators(): Response
@@ -237,11 +239,19 @@ class CmsModulesController extends Controller
             'title' => $m->translation('ar')?->title ?? $m->original_filename,
         ]);
 
+        $clearedImages = Media::query()->publiclyCleared()->where('media_type', 'image')->with('translations')->orderByDesc('id')->limit(60)->get()->map(fn (Media $m) => [
+            'id' => $m->id,
+            'title' => $m->translation('ar')?->title ?? $m->original_filename,
+            'url' => $m->publicUrl(),
+        ]);
+
         return Inertia::render('admin/Modules/EventsPublications', [
-            'events' => Event::query()->with('translations')->orderByDesc('starts_at')->get()->map(fn (Event $e) => [
+            'events' => Event::query()->with(['translations', 'featuredMedia'])->orderByDesc('starts_at')->get()->map(fn (Event $e) => [
                 'id' => $e->id,
                 'date' => $e->starts_at?->format('Y-m-d'),
                 'status' => $e->status,
+                'featuredMediaId' => $e->featured_media_id,
+                'imageUrl' => $e->featuredMedia?->publicUrl(),
                 'title' => $e->translation('ar')?->title ?? $e->slug,
                 'titleAr' => $e->translations->firstWhere('locale', 'ar')?->title ?? '',
                 'titleEn' => $e->translations->firstWhere('locale', 'en')?->title ?? '',
@@ -249,13 +259,15 @@ class CmsModulesController extends Controller
                 'location' => $e->translation('ar')?->location ?? '',
                 'eventType' => $e->translation('ar')?->event_type ?? 'Coordination Meeting',
             ]),
-            'publications' => Publication::query()->with(['translations', 'fileMedia'])->orderByDesc('id')->get()->map(fn (Publication $p) => [
+            'publications' => Publication::query()->with(['translations', 'fileMedia', 'coverMedia'])->orderByDesc('id')->get()->map(fn (Publication $p) => [
                 'id' => $p->id,
                 'year' => $p->published_year,
                 'type' => $p->publication_type,
                 'rightsStatus' => $p->rights_status,
                 'isPublished' => $p->is_published,
                 'fileMediaId' => $p->file_media_id,
+                'coverMediaId' => $p->cover_media_id,
+                'coverUrl' => $p->coverUrl(),
                 'downloadUrl' => $p->downloadUrl(),
                 'title' => $p->translation('ar')?->title ?? $p->uuid,
                 'titleAr' => $p->translations->firstWhere('locale', 'ar')?->title ?? '',
@@ -266,6 +278,7 @@ class CmsModulesController extends Controller
                 'summaryFr' => $p->translations->firstWhere('locale', 'fr')?->summary ?? '',
             ]),
             'clearedDocs' => $clearedDocs,
+            'clearedImages' => $clearedImages,
             'inquiries' => ContactInquiry::query()->orderByDesc('id')->limit(30)->get(),
         ]);
     }
@@ -274,12 +287,25 @@ class CmsModulesController extends Controller
     {
         $data = $this->validateEvent($request);
 
+        try {
+            $featuredMediaId = $this->resolveUploadedImageMediaId(
+                $request,
+                isset($data['featured_media_id']) ? (int) $data['featured_media_id'] : null,
+                $data['title_ar'],
+                $data['title_en'],
+                $data['title_fr'],
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['image_file' => $e->getMessage()]);
+        }
+
         $event = Event::query()->create([
             'slug' => Str::slug($data['title_en']).'-'.Str::lower(Str::random(4)),
             'starts_at' => $data['starts_at'],
             'status' => $data['status'],
             'is_sample' => false,
             'is_published' => true,
+            'featured_media_id' => $featuredMediaId,
         ]);
 
         foreach (['ar', 'en', 'fr'] as $l) {
@@ -300,9 +326,22 @@ class CmsModulesController extends Controller
     {
         $data = $this->validateEvent($request);
 
+        try {
+            $featuredMediaId = $this->resolveUploadedImageMediaId(
+                $request,
+                array_key_exists('featured_media_id', $data) ? ($data['featured_media_id'] ? (int) $data['featured_media_id'] : null) : $event->featured_media_id,
+                $data['title_ar'],
+                $data['title_en'],
+                $data['title_fr'],
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['image_file' => $e->getMessage()]);
+        }
+
         $event->update([
             'starts_at' => $data['starts_at'],
             'status' => $data['status'],
+            'featured_media_id' => $featuredMediaId,
         ]);
 
         foreach (['ar', 'en', 'fr'] as $l) {
@@ -336,6 +375,8 @@ class CmsModulesController extends Controller
             'publication_type' => ['required', 'string', 'max:32'],
             'published_year' => ['required', 'integer', 'min:1980', 'max:2100'],
             'file_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'cover_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'image_file' => ['nullable', 'image', 'max:10240'],
             'title_ar' => ['required', 'string', 'max:240'],
             'title_en' => ['required', 'string', 'max:240'],
             'title_fr' => ['required', 'string', 'max:240'],
@@ -343,6 +384,18 @@ class CmsModulesController extends Controller
             'summary_en' => ['nullable', 'string'],
             'summary_fr' => ['nullable', 'string'],
         ]);
+
+        try {
+            $coverMediaId = $this->resolveUploadedImageMediaId(
+                $request,
+                isset($data['cover_media_id']) ? (int) $data['cover_media_id'] : null,
+                $data['title_ar'],
+                $data['title_en'],
+                $data['title_fr'],
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['image_file' => $e->getMessage()]);
+        }
 
         $pub = Publication::query()->create([
             'uuid' => (string) Str::uuid(),
@@ -353,6 +406,7 @@ class CmsModulesController extends Controller
             'is_sample' => false,
             'is_published' => true,
             'file_media_id' => $data['file_media_id'] ?? null,
+            'cover_media_id' => $coverMediaId,
         ]);
 
         foreach (['ar', 'en', 'fr'] as $l) {
@@ -374,6 +428,8 @@ class CmsModulesController extends Controller
             'publication_type' => ['required', 'string', 'max:32'],
             'published_year' => ['required', 'integer', 'min:1980', 'max:2100'],
             'file_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'cover_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'image_file' => ['nullable', 'image', 'max:10240'],
             'is_published' => ['boolean'],
             'title_ar' => ['required', 'string', 'max:240'],
             'title_en' => ['required', 'string', 'max:240'],
@@ -383,10 +439,23 @@ class CmsModulesController extends Controller
             'summary_fr' => ['nullable', 'string'],
         ]);
 
+        try {
+            $coverMediaId = $this->resolveUploadedImageMediaId(
+                $request,
+                array_key_exists('cover_media_id', $data) ? ($data['cover_media_id'] ? (int) $data['cover_media_id'] : null) : $publication->cover_media_id,
+                $data['title_ar'],
+                $data['title_en'],
+                $data['title_fr'],
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->withErrors(['image_file' => $e->getMessage()]);
+        }
+
         $publication->update([
             'publication_type' => $data['publication_type'],
             'published_year' => $data['published_year'],
             'file_media_id' => $data['file_media_id'] ?? null,
+            'cover_media_id' => $coverMediaId,
             'is_published' => $data['is_published'] ?? $publication->is_published,
         ]);
 
@@ -643,11 +712,35 @@ class CmsModulesController extends Controller
         return $request->validate([
             'starts_at' => ['required', 'date'],
             'status' => ['required', Rule::in(['upcoming', 'past'])],
+            'featured_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'image_file' => ['nullable', 'image', 'max:10240'],
             'title_ar' => ['required', 'string', 'max:220'],
             'title_en' => ['required', 'string', 'max:220'],
             'title_fr' => ['required', 'string', 'max:220'],
             'location' => ['required', 'string', 'max:180'],
             'event_type' => ['required', 'string', 'max:80'],
         ]);
+    }
+
+    private function resolveUploadedImageMediaId(
+        Request $request,
+        ?int $fallbackId,
+        string $titleAr,
+        string $titleEn,
+        string $titleFr,
+    ): ?int {
+        if (! $request->hasFile('image_file')) {
+            return $fallbackId;
+        }
+
+        $uploaded = $this->uploader->upload($request->file('image_file'), $request->user(), [
+            'rights_status' => Media::RIGHTS_CLEARED_PUBLIC,
+            'rights_holder' => 'ASBU Exchange Center',
+            'title_ar' => $titleAr,
+            'title_en' => $titleEn,
+            'title_fr' => $titleFr,
+        ]);
+
+        return $uploaded->id;
     }
 }

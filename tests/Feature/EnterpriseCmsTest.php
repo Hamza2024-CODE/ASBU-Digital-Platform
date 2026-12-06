@@ -249,5 +249,30 @@ class EnterpriseCmsTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('https://released-threats-horse-gregory.trycloudflare.com/', false);
+
+        // Upload cover photos directly for Events & Publications from Admin
+        Storage::fake('public_media');
+        $eventCover = UploadedFile::fake()->image('event-cover.png', 64, 64);
+        $pubCover = UploadedFile::fake()->image('pub-cover.png', 64, 64);
+
+        $this->actingAs($admin)->post('/admin/events', [
+            'starts_at' => '2027-04-12',
+            'status' => 'upcoming',
+            'location' => 'Algiers',
+            'event_type' => 'Summit',
+            'title_ar' => 'فعالية بصورة مباشرة',
+            'title_en' => 'Event With Uploaded Cover',
+            'title_fr' => 'Événement avec image',
+            'image_file' => $eventCover,
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $this->actingAs($admin)->post('/admin/publications', [
+            'publication_type' => 'report',
+            'published_year' => 2027,
+            'title_ar' => 'تقرير بصورة غلاف',
+            'title_en' => 'Publication With Cover Photo',
+            'title_fr' => 'Publication avec couverture',
+            'image_file' => $pubCover,
+        ])->assertRedirect()->assertSessionHas('success');
     }
 }

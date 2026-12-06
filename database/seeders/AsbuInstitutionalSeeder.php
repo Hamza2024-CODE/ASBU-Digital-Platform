@@ -37,7 +37,7 @@ class AsbuInstitutionalSeeder extends Seeder
         $this->seedPartners($showcase);
         $this->seedIndicators($admin, $showcase);
         $this->seedInnovation($showcase);
-        $this->seedEvents($showcase);
+        $this->seedEvents($showcase, $mediaMap);
         $this->seedPublications($showcase, $mediaMap);
         $this->seedPagesAndSettings();
     }
@@ -480,13 +480,21 @@ class AsbuInstitutionalSeeder extends Seeder
         }
     }
 
-    private function seedEvents(InstitutionalShowcaseService $showcase): void
+    /**
+     * @param  array<string, Media>  $mediaMap
+     */
+    private function seedEvents(InstitutionalShowcaseService $showcase, array $mediaMap): void
     {
         $arEvents = $showcase->events('ar');
         $enEvents = $showcase->events('en');
         $frEvents = $showcase->events('fr');
 
+        $eventImages = ['coop-summit', 'tech-menos', 'hero-hub', 'center-hq'];
+
         foreach ($arEvents as $idx => $ar) {
+            $imgKey = $eventImages[$idx % count($eventImages)];
+            $featuredMediaId = $mediaMap[$imgKey]->id ?? null;
+
             $event = Event::query()->updateOrCreate(
                 ['slug' => $ar['slug']],
                 [
@@ -494,6 +502,7 @@ class AsbuInstitutionalSeeder extends Seeder
                     'status' => $ar['status'],
                     'is_sample' => $ar['isSample'],
                     'is_published' => true,
+                    'featured_media_id' => $featuredMediaId,
                 ],
             );
 
@@ -524,12 +533,15 @@ class AsbuInstitutionalSeeder extends Seeder
         $frPubs = $showcase->publications('fr');
 
         $mediaKeys = [1 => 'doc-engineering', 2 => 'doc-menos'];
+        $coverKeys = [1 => 'center-hq', 2 => 'tech-menos', 3 => 'coop-summit', 4 => 'studio', 5 => 'hero-hub'];
         $seededUuids = [];
 
         foreach ($arPubs as $idx => $ar) {
             $uuid = sprintf('20000000-0000-4000-8000-%012d', $ar['id']);
             $seededUuids[] = $uuid;
             $fileMediaId = isset($mediaKeys[$ar['id']]) ? ($mediaMap[$mediaKeys[$ar['id']]]->id ?? null) : null;
+            $coverKey = $coverKeys[$ar['id']] ?? 'tech-menos';
+            $coverMediaId = $mediaMap[$coverKey]->id ?? null;
 
             $pub = Publication::query()->updateOrCreate(
                 ['uuid' => $uuid],
@@ -541,6 +553,7 @@ class AsbuInstitutionalSeeder extends Seeder
                     'is_sample' => $ar['isSample'],
                     'is_published' => true,
                     'file_media_id' => $fileMediaId,
+                    'cover_media_id' => $coverMediaId,
                 ],
             );
 

@@ -85,53 +85,59 @@ const filteredPublications = computed(() => {
             </div>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-2">
-            <div
+        <div class="grid gap-6 md:grid-cols-2">
+            <article
                 v-for="(pub, idx) in filteredPublications"
                 :key="pub.id"
                 v-reveal="{ delay: idx * 80 }"
-                class="asbu-glass group relative flex items-start gap-4 overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-asbu-gold/70 hover:shadow-xl"
+                class="group relative flex flex-col overflow-hidden rounded-2xl border border-[#1B365D]/14 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-asbu-gold hover:shadow-xl sm:flex-row dark:border-slate-800 dark:bg-[#0D1A2E]"
             >
                 <div
-                    class="absolute inset-x-0 top-0 h-1"
-                    :class="pub.downloadUrl ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-[#1B365D] to-[#C4A462]'"
+                    class="absolute inset-x-0 top-0 z-10 h-[3px] origin-start scale-x-50 bg-gradient-to-r from-[#1B365D] via-[#0E7490] to-[#C4A462] transition-transform duration-300 group-hover:scale-x-100"
                     aria-hidden="true"
                 ></div>
 
-                <div
-                    class="rounded-xl p-3 shadow-xs transition group-hover:scale-105"
-                    :class="pub.downloadUrl ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-asbu-primary/10 text-asbu-primary dark:bg-sky-900/40 dark:text-sky-300'"
-                >
-                    <FileText class="h-6 w-6" />
+                <div class="relative h-48 w-full shrink-0 overflow-hidden bg-slate-900 sm:h-auto sm:w-44">
+                    <img
+                        :src="pub.image || '/images/official/asbu-center-hq.webp'"
+                        :alt="pub.title"
+                        loading="lazy"
+                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
+                    <span class="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-lg bg-[#0B1626]/85 px-2.5 py-1 font-mono text-[11px] font-bold text-asbu-gold backdrop-blur">
+                        <FileText class="h-3.5 w-3.5" />
+                        {{ pub.year }} · {{ pub.type.toUpperCase() }}
+                    </span>
                 </div>
-                <div class="flex-1">
-                    <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                            {{ pub.year }} · {{ pub.type.toUpperCase() }}
-                        </span>
-                        <span v-if="pub.rightsCleared" class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-400">
-                            <ShieldCheck class="h-3.5 w-3.5" />
-                            {{ dict.rightsClearedBadge }}
-                        </span>
-                        <span v-if="pub.isSample" class="rounded-full bg-amber-50 px-2 py-0.5 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
-                            {{ dict.sampleBadge }}
-                        </span>
+
+                <div class="flex flex-1 flex-col justify-between p-5 transition-colors group-hover:bg-[#F9FBFF] dark:group-hover:bg-[#10203A]">
+                    <div>
+                        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                            <span v-if="pub.rightsCleared" class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-400">
+                                <ShieldCheck class="h-3.5 w-3.5" />
+                                {{ dict.rightsClearedBadge }}
+                            </span>
+                            <span v-if="pub.isSample" class="rounded-full bg-amber-50 px-2 py-0.5 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+                                {{ dict.sampleBadge }}
+                            </span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-[#11243E] transition-colors group-hover:text-[#1B365D] dark:text-white dark:group-hover:text-asbu-gold">{{ pub.title }}</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ pub.summary }}</p>
                     </div>
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">{{ pub.title }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ pub.summary }}</p>
-                    <div v-if="pub.downloadUrl" class="mt-4">
+                    <div v-if="pub.downloadUrl" class="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
                         <a
                             :href="pub.downloadUrl"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1B365D] to-[#0F4C5C] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+                            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1B365D] to-[#0E7490] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
                         >
                             <FileDown class="h-4 w-4" />
                             <span>{{ pick({ ar: 'تحميل / قراءة الوثيقة PDF', en: 'Download / View PDF', fr: 'Télécharger / Lire le PDF' }) }}</span>
                         </a>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 </template>
