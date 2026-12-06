@@ -93,7 +93,7 @@ function isActive(href: string): boolean {
                 "
             >
                 <div
-                    class="mx-auto flex max-w-7xl items-center justify-end px-4 sm:px-6 lg:px-8"
+                    class="mx-auto flex w-full items-center justify-end px-4 sm:px-6 lg:px-10 xl:px-14"
                     :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
                 >
                     <div
@@ -159,30 +159,69 @@ function isActive(href: string): boolean {
                 "
             >
                 <div
-                    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+                    class="mx-auto flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10 xl:px-14"
                     :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
                 >
                     <Link :href="pathFor('')" class="flex shrink-0 items-center gap-3">
-                        <div class="rounded-xl bg-white/95 px-2.5 py-1 shadow-sm">
+                        <template v-if="isHeroOverlay">
+                            <img
+                                v-if="current === 'ar'"
+                                :src="branding.logos.arWhite || branding.logos.ar"
+                                :alt="branding.centerName"
+                                class="h-12 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-14"
+                            />
+                            <img
+                                v-else-if="current === 'en'"
+                                :src="branding.logos.enWhite || branding.logos.en"
+                                :alt="branding.centerName"
+                                class="h-12 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-14"
+                            />
+                            <img
+                                v-else
+                                :src="branding.logos.emblemWhite || branding.logos.emblem"
+                                :alt="branding.centerName"
+                                class="h-12 w-12 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-14 sm:w-14"
+                            />
+                        </template>
+                        <template v-else>
                             <img
                                 v-if="current === 'ar'"
                                 :src="branding.logos.ar"
                                 :alt="branding.centerName"
-                                :class="isHeroOverlay ? 'h-11 w-auto sm:h-12 object-contain' : 'h-14 w-auto object-contain sm:h-16'"
+                                class="h-14 w-auto object-contain dark:hidden sm:h-16"
                             />
                             <img
                                 v-else-if="current === 'en'"
                                 :src="branding.logos.en"
                                 :alt="branding.centerName"
-                                :class="isHeroOverlay ? 'h-11 w-auto sm:h-12 object-contain' : 'h-14 w-auto object-contain sm:h-16'"
+                                class="h-14 w-auto object-contain dark:hidden sm:h-16"
                             />
                             <img
                                 v-else
                                 :src="branding.logos.emblem"
                                 :alt="branding.centerName"
-                                :class="isHeroOverlay ? 'h-11 w-11 object-contain' : 'h-14 w-14 object-contain sm:h-16 sm:w-16'"
+                                class="h-14 w-14 object-contain dark:hidden sm:h-16 sm:w-16"
                             />
-                        </div>
+
+                            <img
+                                v-if="current === 'ar'"
+                                :src="branding.logos.arWhite || branding.logos.ar"
+                                :alt="branding.centerName"
+                                class="hidden h-14 w-auto object-contain dark:block sm:h-16"
+                            />
+                            <img
+                                v-else-if="current === 'en'"
+                                :src="branding.logos.enWhite || branding.logos.en"
+                                :alt="branding.centerName"
+                                class="hidden h-14 w-auto object-contain dark:block sm:h-16"
+                            />
+                            <img
+                                v-else
+                                :src="branding.logos.emblemWhite || branding.logos.emblem"
+                                :alt="branding.centerName"
+                                class="hidden h-14 w-14 object-contain dark:block sm:h-16 sm:w-16"
+                            />
+                        </template>
                         <div v-if="current === 'fr'" class="hidden sm:block">
                             <div
                                 class="text-sm font-bold"
@@ -259,7 +298,7 @@ function isActive(href: string): boolean {
                     class="hidden border-t border-slate-100 bg-slate-50/80 xl:block dark:border-slate-800 dark:bg-[#0D1829]/80"
                     aria-label="Main Navigation"
                 >
-                    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-4 py-1.5 sm:px-6 lg:px-8">
+                    <div class="mx-auto flex w-full flex-wrap items-center gap-1 px-4 py-1.5 sm:px-6 lg:px-10 xl:px-14">
                         <Link
                             v-for="item in navigation.primary"
                             :key="item.key"
@@ -344,18 +383,18 @@ function isActive(href: string): boolean {
                 aria-hidden="true"
             ></div>
 
-            <div class="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 lg:px-8 xl:pb-10">
+            <div class="relative z-10 mx-auto w-full px-4 pb-28 pt-10 sm:px-6 lg:px-10 xl:px-14 xl:pb-10">
                 <!-- Main Footer Columns -->
                 <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     <div>
                         <Link
                             :href="pathFor('')"
-                            class="mb-4 inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm transition hover:bg-white"
+                            class="mb-4 inline-flex items-center transition hover:opacity-90"
                         >
                             <img
-                                :src="current === 'ar' ? branding.logos.ar : branding.logos.en"
+                                :src="current === 'ar' ? (branding.logos.arWhite || branding.logos.ar) : (branding.logos.enWhite || branding.logos.en)"
                                 :alt="branding.centerName"
-                                class="h-12 w-auto object-contain sm:h-14"
+                                class="h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-16"
                             />
                         </Link>
                         <ul class="space-y-2 text-xs text-slate-300">

@@ -72,7 +72,7 @@ function secSubtitle(sec: SectionBlock, loc: LocaleCode): string {
         </template>
     </PageHeroBanner>
 
-    <section class="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full space-y-10 px-4 py-12 sm:px-6 lg:px-10 xl:px-14">
         <!-- Main rich HTML body -->
         <article
             v-if="pageData.contentHtml"

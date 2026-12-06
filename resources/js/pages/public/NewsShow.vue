@@ -49,7 +49,7 @@ async function copyShareUrl(): Promise<void> {
         </template>
     </PageHeroBanner>
 
-    <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <article class="mx-auto w-full px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
         <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link
                 :href="pathFor('news')"

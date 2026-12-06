@@ -30,7 +30,7 @@ const { pick } = useLocale();
         </template>
     </PageHeroBanner>
 
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
 
         <div class="grid gap-6 md:grid-cols-2">
             <div v-reveal="{ delay: 0 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">

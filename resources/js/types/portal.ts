@@ -37,6 +37,9 @@ export interface BrandingProps {
         ar: string;
         en: string;
         emblem: string;
+        arWhite?: string;
+        enWhite?: string;
+        emblemWhite?: string;
     };
 }
 

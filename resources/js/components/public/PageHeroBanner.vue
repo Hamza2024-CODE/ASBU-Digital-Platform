@@ -55,9 +55,9 @@ const gradientClass = computed(() => {
             aria-hidden="true"
         ></div>
 
-        <div class="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8">
+        <div class="relative z-10 mx-auto w-full px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-10 xl:px-14">
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div class="max-w-3xl text-start">
+                <div class="max-w-4xl text-start">
                     <div v-if="$slots.badge" class="asbu-hero-animate mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
                         <slot name="badge" />
                     </div>

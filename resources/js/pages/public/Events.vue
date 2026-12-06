@@ -47,7 +47,7 @@ const { pick } = useLocale();
         </template>
     </PageHeroBanner>
 
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
         <div v-reveal>
             <MediaCalendarWidget :events="events" />
         </div>

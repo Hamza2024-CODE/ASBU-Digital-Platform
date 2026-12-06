@@ -105,8 +105,8 @@ function submitHeroSearch(): void {
         ></div>
 
         <!-- Right-Aligned (Start) Animated Headline, Dynamic Rotating Tagline & Search Input -->
-        <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-32 pt-40 sm:px-6 sm:pb-40 sm:pt-48 lg:px-8">
-            <div class="max-w-2xl text-start">
+        <div class="relative z-10 mx-auto w-full px-4 pb-32 pt-40 sm:px-6 sm:pb-40 sm:pt-48 lg:px-10 xl:px-14">
+            <div class="max-w-3xl text-start">
                 <h1
                     class="asbu-hero-animate text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-[54px]"
                     style="animation-delay: 80ms"
@@ -216,7 +216,7 @@ function submitHeroSearch(): void {
 
     <!-- Organic Circular Access Icons & Quick Stats Strip (Seamless White/Dark Surface with Wave) -->
     <section class="relative z-20 w-full bg-white pb-8 pt-2 dark:bg-[#0D1829]">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
+        <div class="mx-auto flex w-full flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-10 xl:px-14">
             <!-- Stacked Organic Filter Pills (Like JE SUIS... / JE VEUX...) -->
             <div class="flex flex-wrap justify-center gap-2.5 lg:flex-col">
                 <button
@@ -339,7 +339,7 @@ function submitHeroSearch(): void {
     <AsbuNewsTicker :ticker="ticker" />
 
     <!-- Core Institutional Pillars with Editorial Photography -->
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-14">
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <Link
                 v-reveal="{ delay: 0 }"
@@ -432,7 +432,7 @@ function submitHeroSearch(): void {
     </section>
 
     <!-- Featured News & Institutional Activities -->
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
         <div v-reveal>
             <SectionHeader
                 :eyebrow="pick({ ar: 'الأخبار والأنشطة', en: 'News & Activities', fr: 'Actualités & Activités' })"
@@ -458,7 +458,7 @@ function submitHeroSearch(): void {
 
     <!-- Center KPIs & Indicators Strip -->
     <section class="border-y border-slate-200 bg-[#F4F7FB] py-14 dark:border-slate-800 dark:bg-[#091322]">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-14">
             <div v-reveal>
                 <SectionHeader
                     :eyebrow="pick({ ar: 'لوحة مؤشرات المركز', en: 'Center Indicators', fr: 'Tableau d’indicateurs' })"
@@ -487,7 +487,7 @@ function submitHeroSearch(): void {
     </section>
 
     <!-- Interactive Media Cooperation Map -->
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-14 sm:px-6 lg:px-10 xl:px-14">
         <div v-reveal>
             <SectionHeader
                 :eyebrow="pick({ ar: 'خريطة التعاون الإعلامي', en: 'Cooperation Map', fr: 'Carte de coopération' })"
@@ -501,7 +501,7 @@ function submitHeroSearch(): void {
 
     <!-- Institutional Photo Gallery Showcase -->
     <section class="border-y border-slate-200 bg-[#F4F7FB] py-14 dark:border-slate-800 dark:bg-[#091322]">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-14">
             <div v-reveal>
                 <SectionHeader
                     :eyebrow="pick({ ar: 'معرض الصور المؤسسي', en: 'Institutional Photo Gallery', fr: 'Galerie photo institutionnelle' })"
@@ -521,7 +521,7 @@ function submitHeroSearch(): void {
     </section>
 
     <!-- Media Calendar & Publications Split -->
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-14">
         <div v-reveal>
             <SectionHeader
                 :eyebrow="pick({ ar: 'الرزنامة الإعلامية', en: 'Media Calendar', fr: 'Calendrier médiatique' })"

@@ -75,7 +75,7 @@ function submit(term?: string): void {
         </div>
     </PageHeroBanner>
 
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
         <div class="space-y-10">
             <div v-if="articles.length">
                 <h3 class="mb-4 text-lg font-extrabold text-slate-900 dark:text-white">

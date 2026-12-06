@@ -87,8 +87,8 @@ const isPaused = ref(false);
                                     :dir="dir"
                                     class="inline-flex items-center gap-3 whitespace-nowrap text-xs font-semibold text-slate-100 sm:text-sm"
                                 >
-                                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-xs">
-                                        <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-full w-full object-contain" />
+                                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-asbu-gold/40 bg-white/10 p-0.5">
+                                        <img src="/images/brand/asbu-emblem-white.png" alt="ASBU" class="h-full w-full object-contain" />
                                     </span>
                                     <span>{{ item }}</span>
                                 </span>

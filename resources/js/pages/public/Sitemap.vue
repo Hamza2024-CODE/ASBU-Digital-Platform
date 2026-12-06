@@ -67,7 +67,7 @@ const cardStyles: Record<string, { header: string; iconBg: string }> = {
         </template>
     </PageHeroBanner>
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-14">
         <!-- Color-Coded Animated Section Columns -->
         <div class="grid gap-6 md:grid-cols-3">
             <div

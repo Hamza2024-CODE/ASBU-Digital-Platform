@@ -150,8 +150,8 @@ const activeTelemetryText = computed(() => {
                 <div>
                     <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-5">
                         <div class="flex items-center gap-3.5">
-                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-asbu-gold/70 bg-white p-1.5 shadow-md">
-                                <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-full w-full object-contain" />
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-asbu-gold/60 bg-white/10 p-1.5 backdrop-blur-xs">
+                                <img src="/images/brand/asbu-emblem-white.png" alt="ASBU" class="h-full w-full object-contain" />
                             </div>
                             <div>
                                 <div dir="ltr" class="text-[11px] font-bold uppercase tracking-[0.12em] text-asbu-gold">
