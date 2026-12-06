@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { Head, router, useForm, usePage } from '@inertiajs/vue3';
-import { Save, Send, CheckCircle2, MessageSquare } from '@lucide/vue';
+import { ref } from 'vue';
+import { Head, router, useForm } from '@inertiajs/vue3';
+import { Save, Send, MessageSquare } from '@lucide/vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { useAdminLocale } from '@/composables/useAdminLocale';
 
 defineOptions({ layout: AdminLayout });
 
@@ -27,10 +28,8 @@ const props = defineProps<{
     clearedMedia: Array<{ id: number; title: string; url: string | null }>;
 }>();
 
-const page = usePage();
+const { adminDict, pick } = useAdminLocale();
 const activeLocaleTab = ref<'ar' | 'en' | 'fr'>('ar');
-const flashSuccess = computed(() => page.props.flash?.success);
-const flashError = computed(() => page.props.flash?.error);
 
 const form = useForm({
     category_id: props.article?.category_id ?? props.categories[0]?.id ?? null,
@@ -70,25 +69,17 @@ function transition(toStatus: string): void {
 </script>
 
 <template>
-    <Head :title="article ? `Edit Article #${article.id}` : 'New Article'" />
+    <Head :title="article ? `${adminDict.modules.articleEditHeading} #${article.id}` : adminDict.modules.articleNewHeading" />
 
     <div class="space-y-6">
-        <div v-if="flashSuccess" class="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-            <CheckCircle2 class="h-4 w-4" />
-            <span>{{ flashSuccess }}</span>
-        </div>
-        <div v-if="flashError" class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-            {{ flashError }}
-        </div>
-
-        <form class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark" @submit.prevent="saveArticle">
+        <form class="space-y-6 rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90" @submit.prevent="saveArticle">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <h1 class="text-xl font-bold text-slate-900 dark:text-white">
-                    {{ article ? `Edit Article #${article.id} (${article.status})` : 'Create Trilingual Institutional Article' }}
+                <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">
+                    {{ article ? `${adminDict.modules.articleEditHeading} #${article.id} (${adminDict.dashboard.statuses[article.status] || article.status})` : adminDict.modules.articleNewHeading }}
                 </h1>
-                <button type="submit" :disabled="form.processing" class="inline-flex items-center gap-1.5 rounded-xl bg-asbu-primary px-5 py-2 text-xs font-bold text-white hover:bg-asbu-secondary">
+                <button type="submit" :disabled="form.processing" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-bold text-white shadow-sm">
                     <Save class="h-4 w-4" />
-                    <span>Save Draft / Translations</span>
+                    <span>{{ pick({ ar: 'حفظ المسودة والترجمات', en: 'Save Draft / Translations', fr: 'Enregistrer brouillon / traductions' }) }}</span>
                 </button>
             </div>
 
@@ -167,18 +158,18 @@ function transition(toStatus: string): void {
 
         <!-- Workflow Controls -->
         <div v-if="article" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark">
-            <h2 class="mb-4 text-base font-bold text-slate-900 dark:text-white">Editorial Workflow & Scheduling ({{ article.revisionsCount }} revisions)</h2>
+            <h2 class="mb-4 text-base font-extrabold text-slate-900 dark:text-white">{{ adminDict.modules.editorialWorkflowHeading }} ({{ article.revisionsCount }})</h2>
             <div class="mb-4 grid gap-3 sm:grid-cols-2">
-                <input v-model="workflowNote" type="text" placeholder="Workflow transition note..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="scheduledAt" type="datetime-local" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="workflowNote" type="text" :placeholder="pick({ ar: 'ملاحظة التحويل التحريري...', en: 'Workflow transition note...', fr: 'Note de transition...' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="scheduledAt" type="datetime-local" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" class="rounded-lg bg-sky-600 px-3 py-2 text-xs font-bold text-white" @click="transition('in_review')">Submit for Review</button>
-                <button type="button" class="rounded-lg bg-amber-600 px-3 py-2 text-xs font-bold text-white" @click="transition('changes_requested')">Request Changes</button>
-                <button type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white" @click="transition('approved')">Approve</button>
-                <button type="button" class="rounded-lg bg-purple-600 px-3 py-2 text-xs font-bold text-white" @click="transition('scheduled')">Schedule</button>
-                <button type="button" class="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white" @click="transition('published')">Publish Now</button>
-                <button type="button" class="rounded-lg bg-slate-700 px-3 py-2 text-xs font-bold text-white" @click="transition('archived')">Archive</button>
+                <button type="button" class="rounded-xl bg-sky-600 px-3 py-2 text-xs font-bold text-white" @click="transition('in_review')">{{ pick({ ar: 'إرسال للمراجعة', en: 'Submit for Review', fr: 'Soumettre' }) }}</button>
+                <button type="button" class="rounded-xl bg-amber-600 px-3 py-2 text-xs font-bold text-white" @click="transition('changes_requested')">{{ pick({ ar: 'طلب تعديل', en: 'Request Changes', fr: 'Demander révision' }) }}</button>
+                <button type="button" class="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white" @click="transition('approved')">{{ pick({ ar: 'اعتماد', en: 'Approve', fr: 'Approuver' }) }}</button>
+                <button type="button" class="rounded-xl bg-purple-600 px-3 py-2 text-xs font-bold text-white" @click="transition('scheduled')">{{ pick({ ar: 'جدولة النشر', en: 'Schedule', fr: 'Planifier' }) }}</button>
+                <button type="button" class="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white" @click="transition('published')">{{ pick({ ar: 'نشر الآن', en: 'Publish Now', fr: 'Publier maintenant' }) }}</button>
+                <button type="button" class="rounded-xl bg-slate-700 px-3 py-2 text-xs font-bold text-white" @click="transition('archived')">{{ pick({ ar: 'أرشفة', en: 'Archive', fr: 'Archiver' }) }}</button>
             </div>
 
             <div class="mt-6 grid gap-6 md:grid-cols-2">

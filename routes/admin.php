@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CmsModulesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Middleware\AdminSecurityHeaders;
 use App\Http\Middleware\SetLocale;
@@ -15,6 +16,7 @@ Route::prefix('admin')
     ->group(function (): void {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('admin.login');
         Route::post('/login', [AuthController::class, 'login'])->name('admin.login.store');
+        Route::post('/locale', [AuthController::class, 'switchLocale'])->name('admin.locale.switch');
 
         Route::middleware(['auth'])->group(function (): void {
             Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
@@ -24,6 +26,10 @@ Route::prefix('admin')
 
         Route::middleware(['auth', 'admin.mfa'])->group(function (): void {
             Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+            Route::get('/profile', [ProfileController::class, 'edit'])->name('admin.profile.edit');
+            Route::put('/profile', [ProfileController::class, 'updateInfo'])->name('admin.profile.update');
+            Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('admin.profile.password');
 
             Route::get('/security', [SecurityController::class, 'index'])->name('admin.security');
             Route::post('/security/mfa/enable', [SecurityController::class, 'enableMfa'])->name('admin.security.mfa.enable');

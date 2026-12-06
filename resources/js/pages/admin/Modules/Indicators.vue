@@ -2,8 +2,11 @@
 import { Head, router } from '@inertiajs/vue3';
 import { reactive } from 'vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { useAdminLocale } from '@/composables/useAdminLocale';
 
 defineOptions({ layout: AdminLayout });
+
+const { adminDict, pick } = useAdminLocale();
 
 const props = defineProps<{
     indicators: Array<{
@@ -41,42 +44,42 @@ function saveIndicator(item: (typeof drafts)[number]): void {
 </script>
 
 <template>
-    <Head title="KPIs & Statistics — ASBU Admin" />
+    <Head :title="adminDict.modules.indicatorsTitle" />
 
     <div class="space-y-4">
-        <h1 class="text-xl font-bold text-slate-900 dark:text-white">Achievements & Statistical Indicators (CMS Updatable)</h1>
+        <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">{{ adminDict.modules.indicatorsHeading }}</h1>
         <div
             v-for="item in drafts"
             :key="item.id"
-            class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark"
+            class="rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
         >
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <code class="text-xs font-bold text-asbu-secondary">{{ item.code }}</code>
                 <label class="inline-flex items-center gap-2 text-xs font-semibold">
                     <input v-model="item.is_verified" type="checkbox" class="rounded" />
-                    <span>Officially Verified Public Indicator</span>
+                    <span>{{ pick({ ar: 'مؤشر موثق رسمياً للنشر العام', en: 'Officially Verified Public Indicator', fr: 'Indicateur public officiel vérifié' }) }}</span>
                 </label>
             </div>
             <div class="grid gap-3 sm:grid-cols-2">
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Display Value</label>
-                    <input v-model="item.display_value" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <label class="mb-1 block text-xs font-bold">{{ pick({ ar: 'القيمة المعروضة', en: 'Display Value', fr: 'Valeur affichée' }) }}</label>
+                    <input v-model="item.display_value" dir="ltr" type="text" class="w-full rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Arabic Label</label>
-                    <input v-model="item.label_ar" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <label class="mb-1 block text-xs font-bold">{{ pick({ ar: 'التسمية (بالعربية)', en: 'Arabic Label', fr: 'Libellé arabe' }) }}</label>
+                    <input v-model="item.label_ar" dir="rtl" type="text" class="w-full rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">English Label</label>
-                    <input v-model="item.label_en" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <label class="mb-1 block text-xs font-bold">{{ pick({ ar: 'التسمية (بالإنجليزية)', en: 'English Label', fr: 'Libellé anglais' }) }}</label>
+                    <input v-model="item.label_en" dir="ltr" type="text" class="w-full rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">French Label</label>
-                    <input v-model="item.label_fr" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <label class="mb-1 block text-xs font-bold">{{ pick({ ar: 'التسمية (بالفرنسية)', en: 'French Label', fr: 'Libellé français' }) }}</label>
+                    <input v-model="item.label_fr" dir="ltr" type="text" class="w-full rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
                 </div>
             </div>
-            <button type="button" class="mt-3 rounded-xl bg-asbu-primary px-4 py-2 text-xs font-bold text-white" @click="saveIndicator(item)">
-                Save Indicator
+            <button type="button" class="mt-3 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-4 py-2 text-xs font-bold text-white" @click="saveIndicator(item)">
+                {{ pick({ ar: 'حفظ المؤشر', en: 'Save Indicator', fr: 'Enregistrer' }) }}
             </button>
         </div>
     </div>

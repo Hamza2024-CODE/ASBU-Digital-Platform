@@ -4,8 +4,10 @@ export interface AuthUser {
     id: number;
     name: string;
     email: string;
+    jobTitle?: string;
     mfaEnabled: boolean;
     roles: string[];
+    roleLabels?: string[];
     permissions: string[];
 }
 

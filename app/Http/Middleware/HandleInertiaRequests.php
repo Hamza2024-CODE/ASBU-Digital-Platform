@@ -39,8 +39,18 @@ class HandleInertiaRequests extends Middleware
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
+                    'jobTitle' => match ($locale) {
+                        'en' => $user->job_title_en ?: ($user->job_title_ar ?? ''),
+                        'fr' => $user->job_title_fr ?: ($user->job_title_ar ?? ''),
+                        default => $user->job_title_ar ?: ($user->job_title_en ?? ''),
+                    },
                     'mfaEnabled' => $user->mfa_enabled,
                     'roles' => $user->roles()->pluck('slug')->all(),
+                    'roleLabels' => $user->roles()->get(['slug', 'name_ar', 'name_en', 'name_fr'])->map(fn ($r) => match ($locale) {
+                        'en' => $r->name_en,
+                        'fr' => $r->name_fr,
+                        default => $r->name_ar,
+                    })->all(),
                     'permissions' => $user->permissionSlugs(),
                 ] : null,
             ],

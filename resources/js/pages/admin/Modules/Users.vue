@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { useAdminLocale } from '@/composables/useAdminLocale';
 
 defineOptions({ layout: AdminLayout });
+
+const { adminDict, pick } = useAdminLocale();
 
 defineProps<{
     users: Array<{
@@ -26,48 +29,50 @@ const form = useForm({
 </script>
 
 <template>
-    <Head title="Users & RBAC — ASBU Admin" />
+    <Head :title="adminDict.modules.usersTitle" />
 
     <div class="space-y-6">
-        <form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark" @submit.prevent="form.post('/admin/users', { onSuccess: () => form.reset() })">
-            <h1 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Create Staff Account (RBAC)</h1>
+        <form class="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90" @submit.prevent="form.post('/admin/users', { onSuccess: () => form.reset() })">
+            <h1 class="mb-4 text-lg font-extrabold text-slate-900 dark:text-white">{{ adminDict.modules.usersCreateHeading }}</h1>
             <div class="grid gap-3 sm:grid-cols-4">
-                <input v-model="form.name" required placeholder="Full Name" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.email" type="email" required placeholder="Email" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.password" type="password" required minlength="12" placeholder="Strong Password (12+ chars)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <select v-model="form.role_slug" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
-                    <option v-for="r in roles" :key="r.slug" :value="r.slug">{{ r.name_en }} ({{ r.name_ar }})</option>
+                <input v-model="form.name" required :placeholder="pick({ ar: 'الاسم الكامل', en: 'Full Name', fr: 'Nom complet' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.email" dir="ltr" type="email" required :placeholder="pick({ ar: 'البريد الإلكتروني', en: 'Email', fr: 'E-mail' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.password" dir="ltr" type="password" required minlength="12" :placeholder="pick({ ar: 'كلمة مرور قوية (12+ حرف)', en: 'Strong Password (12+ chars)', fr: 'Mot de passe fort (12+ car.)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <select v-model="form.role_slug" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                    <option v-for="r in roles" :key="r.slug" :value="r.slug">{{ r.name_ar }} · {{ r.name_en }}</option>
                 </select>
             </div>
-            <button type="submit" class="mt-4 rounded-xl bg-asbu-primary px-5 py-2 text-xs font-bold text-white">Create User</button>
+            <button type="submit" class="mt-4 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-bold text-white shadow-sm">
+                {{ pick({ ar: 'إنشاء الحساب', en: 'Create User', fr: 'Créer l’utilisateur' }) }}
+            </button>
         </form>
 
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark">
+        <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90">
             <table class="w-full text-start text-xs">
                 <thead>
-                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900">
-                        <th class="px-4 py-3 text-start">User</th>
-                        <th class="px-4 py-3 text-start">Role</th>
+                    <tr class="border-b border-slate-200 bg-slate-50/80 text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
+                        <th class="px-4 py-3 text-start">{{ pick({ ar: 'المستخدم', en: 'User', fr: 'Utilisateur' }) }}</th>
+                        <th class="px-4 py-3 text-start">{{ pick({ ar: 'الدور', en: 'Role', fr: 'Rôle' }) }}</th>
                         <th class="px-4 py-3 text-center">MFA</th>
-                        <th class="px-4 py-3 text-center">Active</th>
+                        <th class="px-4 py-3 text-center">{{ pick({ ar: 'الحالة', en: 'Active', fr: 'Actif' }) }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     <tr v-for="u in users" :key="u.id">
                         <td class="px-4 py-3">
                             <div class="font-bold text-slate-900 dark:text-white">{{ u.name }}</div>
-                            <div class="text-slate-500">{{ u.email }}</div>
+                            <div dir="ltr" class="inline-block text-slate-500">{{ u.email }}</div>
                         </td>
-                        <td class="px-4 py-3 font-mono">{{ u.roles.join(', ') }}</td>
-                        <td class="px-4 py-3 text-center">{{ u.mfaEnabled ? 'Enabled' : 'Off' }}</td>
+                        <td dir="ltr" class="px-4 py-3 font-mono">{{ u.roles.join(', ') }}</td>
+                        <td class="px-4 py-3 text-center">{{ u.mfaEnabled ? pick({ ar: 'مفعّل', en: 'Enabled', fr: 'Activé' }) : pick({ ar: 'معطّل', en: 'Off', fr: 'Désactivé' }) }}</td>
                         <td class="px-4 py-3 text-center">
                             <button
                                 type="button"
-                                class="rounded px-2 py-1 font-semibold"
+                                class="rounded-lg px-2.5 py-1 font-bold"
                                 :class="u.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'"
                                 @click="router.patch(`/admin/users/${u.id}`, { role_slug: u.roles[0] || 'journalist', is_active: !u.isActive })"
                             >
-                                {{ u.isActive ? 'Active' : 'Suspended' }}
+                                {{ u.isActive ? pick({ ar: 'نشط', en: 'Active', fr: 'Actif' }) : pick({ ar: 'معلّق', en: 'Suspended', fr: 'Suspendu' }) }}
                             </button>
                         </td>
                     </tr>

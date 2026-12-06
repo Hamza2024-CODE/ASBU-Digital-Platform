@@ -9,6 +9,7 @@ use App\Domain\Media\Models\Media;
 use App\Domain\News\Models\Article;
 use App\Domain\Settings\Models\ContactInquiry;
 use App\Domain\Settings\Models\VisitMetricDaily;
+use App\Domain\Shared\Support\LocaleRegistry;
 use App\Http\Controllers\Controller;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -30,6 +31,8 @@ class DashboardController extends Controller
             'restricted' => Media::query()->where('rights_status', '!=', Media::RIGHTS_CLEARED_PUBLIC)->count(),
         ];
 
+        $locale = LocaleRegistry::normalize(app()->getLocale());
+
         $recentWorkflows = EditorialWorkflow::query()
             ->with(['actor:id,name', 'article.translations'])
             ->orderByDesc('created_at')
@@ -37,7 +40,10 @@ class DashboardController extends Controller
             ->get()
             ->map(fn (EditorialWorkflow $wf) => [
                 'id' => $wf->id,
-                'articleTitle' => $wf->article?->translation('ar')?->title ?? $wf->article?->translation('en')?->title ?? 'Untitled',
+                'articleTitle' => $wf->article?->translation($locale)?->title
+                    ?? $wf->article?->translation('ar')?->title
+                    ?? $wf->article?->translation('en')?->title
+                    ?? 'Untitled',
                 'fromStatus' => $wf->from_status,
                 'toStatus' => $wf->to_status,
                 'actorName' => $wf->actor?->name,

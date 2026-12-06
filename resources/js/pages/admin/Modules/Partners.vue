@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { useAdminLocale } from '@/composables/useAdminLocale';
 
 defineOptions({ layout: AdminLayout });
+
+const { adminDict, pick } = useAdminLocale();
 
 defineProps<{
     partners: Array<{
@@ -32,37 +35,39 @@ const form = useForm({
 </script>
 
 <template>
-    <Head title="Partners & Cooperation Map — ASBU Admin" />
+    <Head :title="adminDict.modules.partnersTitle" />
 
     <div class="space-y-6">
-        <form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark" @submit.prevent="form.post('/admin/partners', { onSuccess: () => form.reset() })">
-            <h1 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Add Cooperation Partner / Broadcaster Node</h1>
+        <form class="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90" @submit.prevent="form.post('/admin/partners', { onSuccess: () => form.reset() })">
+            <h1 class="mb-4 text-lg font-extrabold text-slate-900 dark:text-white">{{ adminDict.modules.partnersHeading }}</h1>
             <div class="grid gap-3 sm:grid-cols-3">
-                <select v-model="form.region" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
-                    <option value="arab">Arab Region</option>
-                    <option value="international">International</option>
+                <select v-model="form.region" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                    <option value="arab">{{ pick({ ar: 'المنطقة العربية', en: 'Arab Region', fr: 'Région arabe' }) }}</option>
+                    <option value="international">{{ pick({ ar: 'دولي', en: 'International', fr: 'International' }) }}</option>
                 </select>
-                <select v-model="form.partner_type" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
-                    <option value="arab_member">Arab Member Broadcaster</option>
-                    <option value="international_union">International Union</option>
-                    <option value="technical_partner">Technical Partner</option>
+                <select v-model="form.partner_type" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                    <option value="arab_member">{{ pick({ ar: 'هيئة بث عربية عضو', en: 'Arab Member Broadcaster', fr: 'Organisme membre arabe' }) }}</option>
+                    <option value="international_union">{{ pick({ ar: 'اتحاد دولي', en: 'International Union', fr: 'Union internationale' }) }}</option>
+                    <option value="technical_partner">{{ pick({ ar: 'شريك تقني', en: 'Technical Partner', fr: 'Partenaire technique' }) }}</option>
                 </select>
                 <div class="flex gap-2">
-                    <input v-model.number="form.map_x" type="number" min="5" max="95" placeholder="X" class="w-1/2 rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                    <input v-model.number="form.map_y" type="number" min="5" max="68" placeholder="Y" class="w-1/2 rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <input v-model.number="form.map_x" type="number" min="5" max="95" placeholder="X" class="w-1/2 rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                    <input v-model.number="form.map_y" type="number" min="5" max="68" placeholder="Y" class="w-1/2 rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
                 </div>
-                <input v-model="form.name_ar" required placeholder="Name (AR)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.name_en" required placeholder="Name (EN)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.name_fr" required placeholder="Name (FR)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.role_ar" required placeholder="Role (AR)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.role_en" required placeholder="Role (EN)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-                <input v-model="form.role_fr" required placeholder="Role (FR)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.name_ar" required :placeholder="pick({ ar: 'الاسم (بالعربية)', en: 'Name (AR)', fr: 'Nom (AR)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.name_en" required :placeholder="pick({ ar: 'الاسم (بالإنجليزية)', en: 'Name (EN)', fr: 'Nom (EN)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.name_fr" required :placeholder="pick({ ar: 'الاسم (بالفرنسية)', en: 'Name (FR)', fr: 'Nom (FR)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.role_ar" required :placeholder="pick({ ar: 'الدور (بالعربية)', en: 'Role (AR)', fr: 'Rôle (AR)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.role_en" required :placeholder="pick({ ar: 'الدور (بالإنجليزية)', en: 'Role (EN)', fr: 'Rôle (EN)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input v-model="form.role_fr" required :placeholder="pick({ ar: 'الدور (بالفرنسية)', en: 'Role (FR)', fr: 'Rôle (FR)' })" class="rounded-2xl border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
             </div>
-            <button type="submit" class="mt-4 rounded-xl bg-asbu-primary px-5 py-2 text-xs font-bold text-white">Add Partner</button>
+            <button type="submit" class="mt-4 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-bold text-white shadow-sm">
+                {{ pick({ ar: 'إضافة الشريك', en: 'Add Partner', fr: 'Ajouter' }) }}
+            </button>
         </form>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark">
-            <h2 class="mb-4 text-base font-bold text-slate-900 dark:text-white">Registered Cooperation Map Nodes ({{ partners.length }})</h2>
+        <div class="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90">
+            <h2 class="mb-4 text-base font-extrabold text-slate-900 dark:text-white">{{ adminDict.modules.partnersListHeading }} ({{ partners.length }})</h2>
             <div class="divide-y divide-slate-100 text-sm dark:divide-slate-800">
                 <div v-for="p in partners" :key="p.id" class="flex items-center justify-between py-3">
                     <div>

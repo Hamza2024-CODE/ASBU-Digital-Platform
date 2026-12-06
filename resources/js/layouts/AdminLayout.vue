@@ -1,25 +1,68 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import {
-    ShieldCheck,
+    AlertCircle,
     ArrowUpRight,
-    LayoutDashboard,
-    FileText,
-    Image,
-    Users,
     BarChart3,
-    Lock,
-    Globe2,
     CalendarDays,
-    ScrollText,
+    CheckCircle2,
+    FileText,
+    Globe,
+    Globe2,
+    Image,
+    LayoutDashboard,
+    Lock,
     LogOut,
+    Menu,
+    Monitor,
+    Moon,
+    PanelLeftClose,
+    PanelLeftOpen,
+    ScrollText,
+    ShieldCheck,
+    Sun,
+    UserCog,
+    Users,
+    X,
 } from '@lucide/vue';
+import type { Component } from 'vue';
+import { useAdminLocale } from '@/composables/useAdminLocale';
+import { useTheme } from '@/composables/useTheme';
+import type { LocaleCode } from '@/types/portal';
+
+const SIDEBAR_STORAGE_KEY = 'asbu-admin-sidebar-collapsed';
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
+const flashSuccess = computed(() => page.props.flash?.success);
+const flashError = computed(() => page.props.flash?.error);
 
-function can(permission: string): boolean {
+const { current, dir, adminDict, pathFor, switchAdminLocale } = useAdminLocale();
+const { themeMode, cycleTheme } = useTheme();
+
+const sidebarCollapsed = ref(false);
+const mobileDrawerOpen = ref(false);
+
+onMounted(() => {
+    try {
+        sidebarCollapsed.value = localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+    } catch {
+        sidebarCollapsed.value = false;
+    }
+});
+
+function toggleSidebarCollapse(): void {
+    sidebarCollapsed.value = !sidebarCollapsed.value;
+    try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, sidebarCollapsed.value ? '1' : '0');
+    } catch {
+        // Ignore storage write errors in restricted privacy contexts.
+    }
+}
+
+function can(permission?: string): boolean {
+    if (!permission) return true;
     const perms = user.value?.permissions ?? [];
     return perms.includes('*') || perms.includes(permission);
 }
@@ -29,143 +72,539 @@ function isActive(prefix: string): boolean {
     if (prefix === '/admin') return path === '/admin';
     return path === prefix || path.startsWith(`${prefix}/`);
 }
+
+interface AdminNavItem {
+    key: string;
+    href: string;
+    label: string;
+    icon: Component;
+    permission?: string;
+    tintClass: string;
+}
+
+interface AdminNavGroup {
+    key: string;
+    title: string;
+    items: AdminNavItem[];
+}
+
+const navGroups = computed<AdminNavGroup[]>(() => {
+    const d = adminDict.value;
+    return [
+        {
+            key: 'operations',
+            title: d.navGroups.operations,
+            items: [
+                {
+                    key: 'dashboard',
+                    href: '/admin',
+                    label: d.nav.dashboard,
+                    icon: LayoutDashboard,
+                    tintClass: 'text-sky-600 dark:text-sky-300',
+                },
+                {
+                    key: 'articles',
+                    href: '/admin/articles',
+                    label: d.nav.articles,
+                    icon: FileText,
+                    permission: 'articles.view',
+                    tintClass: 'text-indigo-600 dark:text-indigo-300',
+                },
+                {
+                    key: 'media',
+                    href: '/admin/media',
+                    label: d.nav.media,
+                    icon: Image,
+                    permission: 'media.view',
+                    tintClass: 'text-emerald-600 dark:text-emerald-300',
+                },
+                {
+                    key: 'events',
+                    href: '/admin/events',
+                    label: d.nav.events,
+                    icon: CalendarDays,
+                    permission: 'events.manage',
+                    tintClass: 'text-amber-600 dark:text-amber-300',
+                },
+            ],
+        },
+        {
+            key: 'data',
+            title: d.navGroups.data,
+            items: [
+                {
+                    key: 'indicators',
+                    href: '/admin/indicators',
+                    label: d.nav.indicators,
+                    icon: BarChart3,
+                    permission: 'indicators.manage',
+                    tintClass: 'text-teal-600 dark:text-teal-300',
+                },
+                {
+                    key: 'partners',
+                    href: '/admin/partners',
+                    label: d.nav.partners,
+                    icon: Globe2,
+                    permission: 'partners.manage',
+                    tintClass: 'text-cyan-600 dark:text-cyan-300',
+                },
+            ],
+        },
+        {
+            key: 'governance',
+            title: d.navGroups.governance,
+            items: [
+                {
+                    key: 'users',
+                    href: '/admin/users',
+                    label: d.nav.users,
+                    icon: Users,
+                    permission: 'users.manage',
+                    tintClass: 'text-violet-600 dark:text-violet-300',
+                },
+                {
+                    key: 'audit',
+                    href: '/admin/audit-logs',
+                    label: d.nav.audit,
+                    icon: ScrollText,
+                    permission: 'audit.view',
+                    tintClass: 'text-slate-600 dark:text-slate-300',
+                },
+                {
+                    key: 'security',
+                    href: '/admin/security',
+                    label: d.nav.security,
+                    icon: Lock,
+                    tintClass: 'text-rose-600 dark:text-rose-300',
+                },
+                {
+                    key: 'profile',
+                    href: '/admin/profile',
+                    label: d.nav.profile,
+                    icon: UserCog,
+                    tintClass: 'text-asbu-gold',
+                },
+            ],
+        },
+    ]
+        .map((group) => ({
+            ...group,
+            items: group.items.filter((item) => can(item.permission)),
+        }))
+        .filter((group) => group.items.length > 0);
+});
+
+const userInitials = computed(() => {
+    const raw = user.value?.name?.trim() || 'A';
+    const parts = raw.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+        return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+    return raw.slice(0, 2).toUpperCase();
+});
+
+const primaryRoleLabel = computed(() => {
+    return user.value?.roleLabels?.[0] || user.value?.roles?.[0] || 'CMS';
+});
+
+const LOCALES: { code: LocaleCode; label: string }[] = [
+    { code: 'ar', label: 'العربية' },
+    { code: 'en', label: 'EN' },
+    { code: 'fr', label: 'FR' },
+];
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-100 text-slate-900 dark:bg-asbu-dark dark:text-slate-100">
-        <header class="border-b border-slate-200 bg-asbu-primary text-white dark:border-slate-800 dark:bg-slate-950">
-            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-                <div class="flex items-center gap-3">
-                    <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-10 w-10 rounded-lg bg-white p-1" />
-                    <div>
-                        <div class="text-sm font-bold">ASBU Digital Platform — CMS Administration</div>
-                        <div class="text-xs text-sky-200">
-                            {{ user ? `${user.name} (${user.roles.join(', ')})` : 'Isolated Admin Plane' }}
+    <div :dir="dir" class="min-h-screen bg-[#EEF2F7] text-slate-900 transition-colors duration-300 dark:bg-[#070E1A] dark:text-slate-100">
+        <!-- Ambient Mesh Gradient Atmosphere -->
+        <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="absolute -top-40 start-[-10%] h-96 w-96 rounded-full bg-asbu-secondary/10 blur-3xl dark:bg-sky-500/10"></div>
+            <div class="absolute bottom-0 end-[-10%] h-[28rem] w-[28rem] rounded-full bg-asbu-gold/12 blur-3xl dark:bg-asbu-gold/10"></div>
+        </div>
+
+        <!-- Sticky Glassmorphic Command Header -->
+        <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#0B1526]/85">
+            <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+                <!-- Start Brand + Collapse / Mobile Drawer Toggle -->
+                <div class="flex min-w-0 items-center gap-2.5">
+                    <button
+                        type="button"
+                        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-asbu-gold/60 hover:text-asbu-primary lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        :aria-label="adminDict.openMenu"
+                        @click="mobileDrawerOpen = true"
+                    >
+                        <Menu class="h-5 w-5" />
+                    </button>
+
+                    <button
+                        type="button"
+                        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-asbu-gold/60 hover:text-asbu-primary lg:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                        :title="sidebarCollapsed ? adminDict.expandSidebar : adminDict.collapseSidebar"
+                        @click="toggleSidebarCollapse"
+                    >
+                        <PanelLeftOpen v-if="sidebarCollapsed" class="h-4.5 w-4.5" />
+                        <PanelLeftClose v-else class="h-4.5 w-4.5" />
+                    </button>
+
+                    <Link href="/admin" class="flex min-w-0 items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-xs ring-1 ring-asbu-gold/50">
+                            <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-full w-full object-contain" />
                         </div>
-                    </div>
+                        <div class="min-w-0">
+                            <div class="truncate text-sm font-extrabold text-asbu-primary dark:text-white">
+                                {{ adminDict.brandTitle }}
+                            </div>
+                            <div class="hidden items-center gap-2 text-[11px] font-semibold text-slate-500 sm:flex dark:text-slate-400">
+                                <span>{{ adminDict.brandSubtitle }}</span>
+                                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                    <ShieldCheck class="h-3 w-3" />
+                                    {{ adminDict.isolatedBadge }}
+                                </span>
+                            </div>
+                        </div>
+                    </Link>
                 </div>
 
-                <div class="flex items-center gap-2.5">
-                    <span class="hidden items-center gap-1 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-200 sm:inline-flex">
-                        <ShieldCheck class="h-4 w-4" />
-                        Noindex · PWA Excluded
-                    </span>
-                    <Link
-                        href="/ar"
-                        class="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20"
+                <!-- End Controls: Locale Switcher + Theme + Profile Chip + Public Site + Logout -->
+                <div class="flex items-center gap-2">
+                    <!-- Trilingual Locale Switcher -->
+                    <div class="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 p-1 sm:inline-flex dark:border-slate-700 dark:bg-slate-900">
+                        <Globe class="mx-1 h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+                        <button
+                            v-for="loc in LOCALES"
+                            :key="loc.code"
+                            type="button"
+                            class="rounded-full px-2.5 py-1 text-[11px] font-bold transition"
+                            :class="
+                                current === loc.code
+                                    ? 'bg-asbu-gold text-asbu-dark shadow-2xs'
+                                    : 'text-slate-600 hover:text-asbu-primary dark:text-slate-300 dark:hover:text-white'
+                            "
+                            @click="switchAdminLocale(loc.code)"
+                        >
+                            {{ loc.label }}
+                        </button>
+                    </div>
+
+                    <!-- Theme Switcher -->
+                    <button
+                        type="button"
+                        class="hidden h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-asbu-gold/60 sm:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        :title="adminDict.themeLabels[themeMode]"
+                        @click="cycleTheme"
                     >
-                        <span>Public Website</span>
-                        <ArrowUpRight class="h-3.5 w-3.5" />
+                        <Sun v-if="themeMode === 'light'" class="h-3.5 w-3.5 text-amber-500" />
+                        <Moon v-else-if="themeMode === 'dark'" class="h-3.5 w-3.5 text-sky-400" />
+                        <Monitor v-else class="h-3.5 w-3.5 text-emerald-500" />
+                    </button>
+
+                    <!-- User Profile Chip -->
+                    <Link
+                        v-if="user"
+                        href="/admin/profile"
+                        class="hidden items-center gap-2 rounded-full border px-2.5 py-1 text-xs transition md:inline-flex"
+                        :class="
+                            isActive('/admin/profile')
+                                ? 'border-asbu-gold bg-asbu-gold/15 font-bold text-asbu-primary dark:text-amber-200'
+                                : 'border-slate-200 bg-white/90 hover:border-asbu-gold/60 dark:border-slate-700 dark:bg-slate-900'
+                        "
+                    >
+                        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-asbu-primary to-asbu-secondary text-[11px] font-extrabold text-white">
+                            {{ userInitials }}
+                        </span>
+                        <span class="max-w-[130px] truncate font-bold text-slate-800 dark:text-slate-100">{{ user.name }}</span>
+                        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {{ primaryRoleLabel }}
+                        </span>
                     </Link>
+
+                    <Link
+                        :href="pathFor()"
+                        class="inline-flex h-9 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-xs font-bold text-asbu-primary transition hover:border-asbu-gold/60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    >
+                        <span class="hidden sm:inline">{{ adminDict.publicWebsite }}</span>
+                        <ArrowUpRight class="h-3.5 w-3.5 text-asbu-gold" />
+                    </Link>
+
                     <Link
                         href="/admin/logout"
                         method="post"
                         as="button"
-                        class="inline-flex items-center gap-1 rounded-lg bg-rose-600/80 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-600"
+                        class="inline-flex h-9 items-center gap-1.5 rounded-full bg-rose-600 px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-rose-700"
                     >
                         <LogOut class="h-3.5 w-3.5" />
-                        <span>Sign Out</span>
+                        <span class="hidden md:inline">{{ adminDict.signOut }}</span>
                     </Link>
                 </div>
             </div>
         </header>
 
-        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <aside class="lg:col-span-3">
-                <nav class="space-y-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark">
-                    <Link
-                        href="/admin"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition"
-                        :class="isActive('/admin') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <LayoutDashboard class="h-4 w-4" />
-                        <span>Dashboard</span>
-                    </Link>
+        <!-- Main Workspace Shell -->
+        <div class="relative z-10 mx-auto flex max-w-[1440px] gap-6 px-4 py-6 sm:px-6">
+            <!-- Collapsible Desktop Glass Sidebar -->
+            <aside
+                class="hidden shrink-0 transition-all duration-300 lg:block"
+                :class="sidebarCollapsed ? 'w-20' : 'w-72'"
+            >
+                <div class="sticky top-20 flex max-h-[calc(100vh-6.5rem)] flex-col justify-between overflow-y-auto rounded-3xl border border-slate-200/80 bg-white/85 p-3 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90">
+                    <nav class="space-y-4">
+                        <div v-for="group in navGroups" :key="group.key">
+                            <div
+                                v-if="!sidebarCollapsed"
+                                class="mb-1.5 px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500"
+                            >
+                                {{ group.title }}
+                            </div>
+                            <div class="space-y-1">
+                                <Link
+                                    v-for="item in group.items"
+                                    :key="item.key"
+                                    :href="item.href"
+                                    :title="sidebarCollapsed ? item.label : undefined"
+                                    class="group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-bold transition-all"
+                                    :class="[
+                                        sidebarCollapsed ? 'justify-center px-2' : '',
+                                        isActive(item.href)
+                                            ? 'bg-gradient-to-r from-asbu-primary via-asbu-secondary to-cyan-600 text-white shadow-md shadow-asbu-primary/20'
+                                            : 'text-slate-700 hover:bg-slate-100/90 dark:text-slate-200 dark:hover:bg-slate-800/80',
+                                    ]"
+                                >
+                                    <span
+                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
+                                        :class="isActive(item.href) ? 'bg-white/20 text-white' : `bg-slate-100 dark:bg-slate-800/80 ${item.tintClass}`"
+                                    >
+                                        <component :is="item.icon" class="h-4 w-4" />
+                                    </span>
+                                    <span v-if="!sidebarCollapsed" class="truncate">{{ item.label }}</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </nav>
 
-                    <Link
-                        v-if="can('articles.view')"
-                        href="/admin/articles"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/articles') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
+                    <!-- Bottom Account Footer inside Sidebar -->
+                    <div
+                        v-if="user && !sidebarCollapsed"
+                        class="mt-5 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-sky-50/60 p-3 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900/60"
                     >
-                        <FileText class="h-4 w-4" />
-                        <span>News & Editorial</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('media.view')"
-                        href="/admin/media"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/media') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <Image class="h-4 w-4" />
-                        <span>Media & Rights</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('indicators.manage')"
-                        href="/admin/indicators"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/indicators') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <BarChart3 class="h-4 w-4" />
-                        <span>KPIs & Statistics</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('partners.manage')"
-                        href="/admin/partners"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/partners') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <Globe2 class="h-4 w-4" />
-                        <span>Partners & Map</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('events.manage')"
-                        href="/admin/events"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/events') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <CalendarDays class="h-4 w-4" />
-                        <span>Events, Reports & Inbox</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('users.manage')"
-                        href="/admin/users"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/users') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <Users class="h-4 w-4" />
-                        <span>Users & RBAC</span>
-                    </Link>
-
-                    <Link
-                        v-if="can('audit.view')"
-                        href="/admin/audit-logs"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/audit-logs') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <ScrollText class="h-4 w-4" />
-                        <span>Audit Logs</span>
-                    </Link>
-
-                    <Link
-                        href="/admin/security"
-                        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition"
-                        :class="isActive('/admin/security') ? 'bg-asbu-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'"
-                    >
-                        <Lock class="h-4 w-4" />
-                        <span>MFA & Security</span>
-                    </Link>
-                </nav>
+                        <Link href="/admin/profile" class="flex items-center gap-2.5 group">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-asbu-primary to-asbu-gold text-xs font-extrabold text-white shadow-xs">
+                                {{ userInitials }}
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="truncate text-xs font-extrabold text-slate-900 group-hover:text-asbu-primary dark:text-white dark:group-hover:text-asbu-gold">
+                                    {{ user.name }}
+                                </div>
+                                <div class="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                    {{ user.jobTitle || primaryRoleLabel }}
+                                </div>
+                            </div>
+                        </Link>
+                    </div>
+                </div>
             </aside>
 
-            <main class="lg:col-span-9">
+            <!-- Main Content Column -->
+            <main class="min-w-0 flex-1 pb-28 lg:pb-10">
+                <!-- Localized Flash Feedback Alerts -->
+                <div
+                    v-if="flashSuccess"
+                    class="mb-5 flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-xs font-bold text-emerald-800 shadow-xs backdrop-blur-md dark:border-emerald-800/70 dark:bg-emerald-950/70 dark:text-emerald-200"
+                >
+                    <CheckCircle2 class="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <span>{{ flashSuccess }}</span>
+                </div>
+
+                <div
+                    v-if="flashError"
+                    class="mb-5 flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-xs font-bold text-rose-800 shadow-xs backdrop-blur-md dark:border-rose-800/70 dark:bg-rose-950/70 dark:text-rose-200"
+                >
+                    <AlertCircle class="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                    <span>{{ flashError }}</span>
+                </div>
+
                 <slot />
             </main>
         </div>
+
+        <!-- Mobile Slide-Out Navigation Drawer -->
+        <Transition name="asbu-drawer">
+            <div
+                v-if="mobileDrawerOpen"
+                class="fixed inset-0 z-50 flex lg:hidden"
+            >
+                <div
+                    class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+                    @click="mobileDrawerOpen = false"
+                ></div>
+
+                <div class="relative z-10 flex h-full w-80 max-w-[85vw] flex-col justify-between overflow-y-auto bg-white p-4 shadow-2xl dark:bg-[#0D182A]">
+                    <div>
+                        <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+                            <div class="flex items-center gap-2.5">
+                                <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-9 w-9 rounded-xl bg-white p-1 ring-1 ring-asbu-gold/50" />
+                                <div>
+                                    <div class="text-xs font-extrabold text-asbu-primary dark:text-white">{{ adminDict.brandTitle }}</div>
+                                    <div class="text-[10px] font-semibold text-asbu-gold">{{ primaryRoleLabel }}</div>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                class="rounded-xl p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                :aria-label="adminDict.closeMenu"
+                                @click="mobileDrawerOpen = false"
+                            >
+                                <X class="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        <!-- Mobile Locale & Theme Controls -->
+                        <div class="mb-4 flex items-center justify-between gap-2 rounded-2xl bg-slate-100 p-2 dark:bg-slate-900">
+                            <div class="flex items-center gap-1">
+                                <button
+                                    v-for="loc in LOCALES"
+                                    :key="loc.code"
+                                    type="button"
+                                    class="rounded-full px-2.5 py-1 text-[11px] font-bold transition"
+                                    :class="current === loc.code ? 'bg-asbu-gold text-asbu-dark' : 'text-slate-600 dark:text-slate-300'"
+                                    @click="switchAdminLocale(loc.code)"
+                                >
+                                    {{ loc.label }}
+                                </button>
+                            </div>
+                            <button
+                                type="button"
+                                class="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-2xs dark:bg-slate-800 dark:text-slate-200"
+                                @click="cycleTheme"
+                            >
+                                <Sun v-if="themeMode === 'light'" class="h-3.5 w-3.5 text-amber-500" />
+                                <Moon v-else-if="themeMode === 'dark'" class="h-3.5 w-3.5 text-sky-400" />
+                                <Monitor v-else class="h-3.5 w-3.5 text-emerald-500" />
+                                <span>{{ adminDict.themeLabels[themeMode] }}</span>
+                            </button>
+                        </div>
+
+                        <!-- Drawer Nav Items -->
+                        <nav class="space-y-4">
+                            <div v-for="group in navGroups" :key="`mob-${group.key}`">
+                                <div class="mb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                                    {{ group.title }}
+                                </div>
+                                <div class="space-y-1">
+                                    <Link
+                                        v-for="item in group.items"
+                                        :key="`mob-${item.key}`"
+                                        :href="item.href"
+                                        class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-bold transition"
+                                        :class="
+                                            isActive(item.href)
+                                                ? 'bg-gradient-to-r from-asbu-primary to-asbu-secondary text-white shadow-sm'
+                                                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'
+                                        "
+                                        @click="mobileDrawerOpen = false"
+                                    >
+                                        <component :is="item.icon" class="h-4 w-4 shrink-0" />
+                                        <span>{{ item.label }}</span>
+                                    </Link>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+
+                    <div class="mt-6 border-t border-slate-100 pt-3 dark:border-slate-800">
+                        <Link
+                            href="/admin/logout"
+                            method="post"
+                            as="button"
+                            class="flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white"
+                        >
+                            <LogOut class="h-4 w-4" />
+                            <span>{{ adminDict.signOut }}</span>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </Transition>
+
+        <!-- Floating Mobile Bottom Navigation Dock (< lg) -->
+        <nav
+            :aria-label="adminDict.menuLabel"
+            class="fixed inset-x-3 bottom-3 z-40 rounded-3xl border border-white/60 bg-white/85 px-2 py-1.5 shadow-2xl shadow-slate-900/15 backdrop-blur-2xl lg:hidden dark:border-slate-700/80 dark:bg-[#0D182A]/90"
+        >
+            <div class="grid grid-cols-5 items-center gap-1">
+                <Link
+                    href="/admin"
+                    class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-bold transition"
+                    :class="
+                        isActive('/admin')
+                            ? 'bg-asbu-primary/12 text-asbu-primary dark:bg-asbu-gold/15 dark:text-asbu-gold'
+                            : 'text-slate-500 hover:text-asbu-primary dark:text-slate-400'
+                    "
+                >
+                    <LayoutDashboard class="h-4.5 w-4.5" />
+                    <span class="truncate">{{ adminDict.dock.home }}</span>
+                </Link>
+
+                <Link
+                    :href="can('articles.view') ? '/admin/articles' : '/admin/security'"
+                    class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-bold transition"
+                    :class="
+                        isActive('/admin/articles')
+                            ? 'bg-asbu-primary/12 text-asbu-primary dark:bg-asbu-gold/15 dark:text-asbu-gold'
+                            : 'text-slate-500 hover:text-asbu-primary dark:text-slate-400'
+                    "
+                >
+                    <FileText class="h-4.5 w-4.5" />
+                    <span class="truncate">{{ adminDict.dock.articles }}</span>
+                </Link>
+
+                <!-- Center Elevated Drawer Menu FAB -->
+                <button
+                    type="button"
+                    class="-mt-5 flex h-13 w-13 mx-auto flex-col items-center justify-center rounded-full bg-gradient-to-br from-asbu-primary via-asbu-secondary to-cyan-600 text-white shadow-lg shadow-asbu-primary/35 ring-4 ring-white transition active:scale-95 dark:ring-[#0D182A]"
+                    :aria-label="adminDict.openMenu"
+                    @click="mobileDrawerOpen = true"
+                >
+                    <Menu class="h-5 w-5" />
+                </button>
+
+                <Link
+                    :href="can('media.view') ? '/admin/media' : '/admin/events'"
+                    class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-bold transition"
+                    :class="
+                        isActive('/admin/media')
+                            ? 'bg-asbu-primary/12 text-asbu-primary dark:bg-asbu-gold/15 dark:text-asbu-gold'
+                            : 'text-slate-500 hover:text-asbu-primary dark:text-slate-400'
+                    "
+                >
+                    <Image class="h-4.5 w-4.5" />
+                    <span class="truncate">{{ adminDict.dock.media }}</span>
+                </Link>
+
+                <Link
+                    href="/admin/profile"
+                    class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-bold transition"
+                    :class="
+                        isActive('/admin/profile')
+                            ? 'bg-asbu-primary/12 text-asbu-primary dark:bg-asbu-gold/15 dark:text-asbu-gold'
+                            : 'text-slate-500 hover:text-asbu-primary dark:text-slate-400'
+                    "
+                >
+                    <UserCog class="h-4.5 w-4.5" />
+                    <span class="truncate">{{ adminDict.dock.profile }}</span>
+                </Link>
+            </div>
+        </nav>
     </div>
 </template>
+
+<style scoped>
+.asbu-drawer-enter-active,
+.asbu-drawer-leave-active {
+    transition: opacity 0.25s ease;
+}
+
+.asbu-drawer-enter-from,
+.asbu-drawer-leave-to {
+    opacity: 0;
+}
+</style>

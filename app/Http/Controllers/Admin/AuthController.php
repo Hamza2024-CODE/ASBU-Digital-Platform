@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Domain\Audit\Services\AuditLogger;
+use App\Domain\Shared\Support\LocaleRegistry;
 use App\Domain\Users\Services\TotpService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\RateLimiter;
@@ -30,6 +32,19 @@ class AuthController extends Controller
         return Inertia::render('admin/Login', [
             'isLocalDemo' => app()->environment('local'),
         ]);
+    }
+
+    public function switchLocale(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'locale' => ['required', 'string', 'in:ar,en,fr'],
+        ]);
+
+        $locale = LocaleRegistry::normalize($data['locale']);
+        $request->session()->put('locale', $locale);
+        App::setLocale($locale);
+
+        return back();
     }
 
     public function login(Request $request): RedirectResponse

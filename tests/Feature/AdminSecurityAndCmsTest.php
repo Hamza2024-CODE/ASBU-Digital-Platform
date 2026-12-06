@@ -178,4 +178,61 @@ class AdminSecurityAndCmsTest extends TestCase
 
         $this->get('/admin')->assertOk();
     }
+
+    public function test_admin_can_update_personal_profile_and_password_with_audit_trail(): void
+    {
+        $editor = User::query()->where('email', 'editor@asbucenter.local')->firstOrFail();
+
+        $this->actingAs($editor)
+            ->get('/admin/profile')
+            ->assertOk();
+
+        $this->actingAs($editor)
+            ->put('/admin/profile', [
+                'name' => 'Karim Mansour',
+                'email' => 'editor@asbucenter.local',
+                'job_title_ar' => 'رئيس التحرير التنفيذي',
+                'job_title_en' => 'Executive Chief Editor',
+                'job_title_fr' => 'Rédacteur en chef exécutif',
+            ])
+            ->assertRedirect();
+
+        $editor->refresh();
+        $this->assertSame('Karim Mansour', $editor->name);
+        $this->assertSame('Executive Chief Editor', $editor->job_title_en);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'profile.updated', 'actor_id' => $editor->id]);
+
+        $this->actingAs($editor)
+            ->put('/admin/profile/password', [
+                'current_password' => 'WrongPassword123',
+                'password' => 'NewStrongPass#2026!',
+                'password_confirmation' => 'NewStrongPass#2026!',
+            ])
+            ->assertSessionHasErrors(['current_password']);
+
+        $this->actingAs($editor)
+            ->put('/admin/profile/password', [
+                'current_password' => 'AsbuAdmin#2026!',
+                'password' => 'NewStrongPass#2026!',
+                'password_confirmation' => 'NewStrongPass#2026!',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('audit_logs', ['action' => 'profile.password_changed', 'actor_id' => $editor->id]);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('NewStrongPass#2026!', (string) $editor->fresh()?->password));
+    }
+
+    public function test_admin_locale_switcher_persists_trilingual_session(): void
+    {
+        $admin = User::query()->where('email', 'admin@asbucenter.local')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post('/admin/locale', ['locale' => 'fr'])
+            ->assertRedirect();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSessionHas('locale', 'fr');
+    }
 }
