@@ -178,6 +178,20 @@ html[dir='ltr'] .asbu-hero-animate {
     animation: asbu-gold-sheen 5s ease infinite;
 }
 
+@keyframes asbu-orb-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-14px, 8px, 0) scale(1.08);
+    }
+}
+
+.asbu-orb-float {
+    animation: asbu-orb-float 7s ease-in-out infinite;
+}
+
 .asbu-phrase-enter-active,
 .asbu-phrase-leave-active {
     transition:
@@ -199,7 +213,8 @@ html[dir='ltr'] .asbu-hero-animate {
     .asbu-reveal,
     .asbu-reveal-scale,
     .asbu-hero-animate,
-    .asbu-hero-bar-sheen {
+    .asbu-hero-bar-sheen,
+    .asbu-orb-float {
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
