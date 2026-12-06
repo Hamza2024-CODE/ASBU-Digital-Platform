@@ -6,7 +6,6 @@ import {
     ArrowUpRight,
     BarChart3,
     CalendarDays,
-    CheckCircle2,
     Eye,
     FilePlus2,
     FileText,
@@ -16,7 +15,6 @@ import {
     Mail,
     PieChart,
     ScrollText,
-    ShieldAlert,
     ShieldCheck,
     UserCog,
     Users,
@@ -194,71 +192,54 @@ function statusPillClass(status: string): string {
             <div aria-hidden="true" class="pointer-events-none absolute -top-20 end-10 h-60 w-60 rounded-full bg-cyan-500/20 blur-3xl"></div>
             <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 start-8 h-60 w-60 rounded-full bg-asbu-gold/20 blur-3xl"></div>
 
-            <div class="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-                <div class="space-y-2.5">
-                    <div class="inline-flex flex-wrap items-center gap-2">
-                        <span
-                            class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold"
-                            :class="
-                                user?.mfaEnabled
-                                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
-                                    : 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-                            "
-                        >
-                            <CheckCircle2 v-if="user?.mfaEnabled" class="h-3.5 w-3.5" />
-                            <ShieldAlert v-else class="h-3.5 w-3.5" />
-                            <span>{{ user?.mfaEnabled ? adminDict.dashboard.mfaActive : adminDict.dashboard.mfaPending }}</span>
-                        </span>
-
-                        <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-asbu-gold">
-                            {{ user?.roleLabels?.[0] || user?.roles?.[0] }}
-                        </span>
-                    </div>
-
-                    <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <div class="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+                <div class="space-y-2">
+                    <h1 class="text-xl font-extrabold tracking-tight sm:text-3xl">
                         {{ adminDict.dashboard.welcomePrefix }} {{ user?.name }}
                     </h1>
-                    <p class="max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+                    <p class="max-w-2xl text-xs leading-relaxed text-slate-200/90 sm:text-sm">
                         {{ adminDict.dashboard.welcomeSubtitle }}
                     </p>
                 </div>
 
-                <!-- Quick Action CTA Pills -->
-                <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Quick Action CTA Chips responsive across mobile & desktop -->
+                <div class="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                     <Link
                         v-if="can('articles.create')"
                         href="/admin/articles/create"
-                        class="inline-flex items-center gap-2 rounded-2xl bg-asbu-gold px-4 py-2.5 text-xs font-extrabold text-asbu-dark shadow-lg shadow-asbu-gold/20 transition hover:-translate-y-0.5 hover:bg-[#d5b470]"
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-asbu-gold px-4 py-2.5 text-xs font-extrabold text-asbu-dark shadow-lg shadow-asbu-gold/25 transition hover:-translate-y-0.5 hover:bg-[#d5b470]"
                     >
                         <FilePlus2 class="h-4 w-4" />
                         <span>{{ adminDict.dashboard.newArticle }}</span>
                     </Link>
 
-                    <Link
-                        v-if="can('media.view')"
-                        href="/admin/media"
-                        class="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20"
-                    >
-                        <Image class="h-4 w-4 text-emerald-300" />
-                        <span>{{ adminDict.dashboard.uploadMedia }}</span>
-                    </Link>
+                    <div class="grid grid-cols-2 gap-2 sm:contents">
+                        <Link
+                            v-if="can('media.view')"
+                            href="/admin/media"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20 sm:px-4"
+                        >
+                            <Image class="h-4 w-4 shrink-0 text-emerald-300" />
+                            <span class="truncate">{{ adminDict.dashboard.uploadMedia }}</span>
+                        </Link>
 
-                    <Link
-                        href="/admin/profile"
-                        class="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20"
-                    >
-                        <UserCog class="h-4 w-4 text-asbu-gold" />
-                        <span>{{ adminDict.dashboard.editProfile }}</span>
-                    </Link>
+                        <Link
+                            href="/admin/profile"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20 sm:px-4"
+                        >
+                            <UserCog class="h-4 w-4 shrink-0 text-asbu-gold" />
+                            <span class="truncate">{{ adminDict.dashboard.editProfile }}</span>
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4 Gradient Glass KPI Cards -->
-        <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- 4 Gradient Glass KPI Cards (Crisp 2x2 Grid on Mobile, 4-col on Desktop) -->
+        <section class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <!-- Published Articles -->
             <div
-                class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/60 hover:shadow-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
+                class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/60 hover:shadow-xl sm:rounded-3xl sm:p-5 dark:border-slate-800 dark:bg-[#0E1A2E]/90"
                 @mousemove="onCardMove($event, 0)"
                 @mouseleave="hoveredCard = null"
             >
@@ -269,13 +250,13 @@ function statusPillClass(status: string): string {
                     :style="{ background: `radial-gradient(220px circle at ${pointerCoords.x}% ${pointerCoords.y}%, rgba(59,130,246,0.14), transparent 70%)` }"
                 ></div>
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ adminDict.dashboard.kpiPublished }}</span>
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-300">
-                            <FileText class="h-5 w-5" />
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold leading-snug text-slate-600 sm:text-xs dark:text-slate-300">{{ adminDict.dashboard.kpiPublished }}</span>
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-600 sm:h-10 sm:w-10 sm:rounded-2xl dark:text-blue-300">
+                            <FileText class="h-4 w-4 sm:h-5 sm:w-5" />
                         </span>
                     </div>
-                    <div dir="ltr" class="mt-3 inline-block text-3xl font-extrabold text-asbu-primary dark:text-white">
+                    <div dir="ltr" class="mt-2.5 inline-block text-2xl font-extrabold text-asbu-primary sm:mt-3 sm:text-3xl dark:text-white">
                         {{ stats.articles.published }}
                     </div>
                     <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -290,7 +271,7 @@ function statusPillClass(status: string): string {
 
             <!-- Cleared Media -->
             <div
-                class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
+                class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-xl sm:rounded-3xl sm:p-5 dark:border-slate-800 dark:bg-[#0E1A2E]/90"
                 @mousemove="onCardMove($event, 1)"
                 @mouseleave="hoveredCard = null"
             >
@@ -301,13 +282,13 @@ function statusPillClass(status: string): string {
                     :style="{ background: `radial-gradient(220px circle at ${pointerCoords.x}% ${pointerCoords.y}%, rgba(16,185,129,0.14), transparent 70%)` }"
                 ></div>
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ adminDict.dashboard.kpiClearedMedia }}</span>
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                            <ShieldCheck class="h-5 w-5" />
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold leading-snug text-slate-600 sm:text-xs dark:text-slate-300">{{ adminDict.dashboard.kpiClearedMedia }}</span>
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 sm:h-10 sm:w-10 sm:rounded-2xl dark:text-emerald-300">
+                            <ShieldCheck class="h-4 w-4 sm:h-5 sm:w-5" />
                         </span>
                     </div>
-                    <div dir="ltr" class="mt-3 inline-block text-3xl font-extrabold text-asbu-primary dark:text-white">
+                    <div dir="ltr" class="mt-2.5 inline-block text-2xl font-extrabold text-asbu-primary sm:mt-3 sm:text-3xl dark:text-white">
                         {{ stats.media.clearedPublic }}
                     </div>
                     <div class="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -318,7 +299,7 @@ function statusPillClass(status: string): string {
 
             <!-- Page Views -->
             <div
-                class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
+                class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-xl sm:rounded-3xl sm:p-5 dark:border-slate-800 dark:bg-[#0E1A2E]/90"
                 @mousemove="onCardMove($event, 2)"
                 @mouseleave="hoveredCard = null"
             >
@@ -329,13 +310,13 @@ function statusPillClass(status: string): string {
                     :style="{ background: `radial-gradient(220px circle at ${pointerCoords.x}% ${pointerCoords.y}%, rgba(6,182,212,0.15), transparent 70%)` }"
                 ></div>
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ adminDict.dashboard.kpiPageViews }}</span>
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">
-                            <Eye class="h-5 w-5" />
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold leading-snug text-slate-600 sm:text-xs dark:text-slate-300">{{ adminDict.dashboard.kpiPageViews }}</span>
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 sm:h-10 sm:w-10 sm:rounded-2xl dark:text-cyan-300">
+                            <Eye class="h-4 w-4 sm:h-5 sm:w-5" />
                         </span>
                     </div>
-                    <div dir="ltr" class="mt-3 inline-block text-3xl font-extrabold text-asbu-primary dark:text-white">
+                    <div dir="ltr" class="mt-2.5 inline-block text-2xl font-extrabold text-asbu-primary sm:mt-3 sm:text-3xl dark:text-white">
                         {{ stats.totalPageViews }}
                     </div>
                     <div class="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -346,7 +327,7 @@ function statusPillClass(status: string): string {
 
             <!-- Open Inquiries & Audit Events -->
             <div
-                class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-asbu-gold/70 hover:shadow-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90"
+                class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-asbu-gold/70 hover:shadow-xl sm:rounded-3xl sm:p-5 dark:border-slate-800 dark:bg-[#0E1A2E]/90"
                 @mousemove="onCardMove($event, 3)"
                 @mouseleave="hoveredCard = null"
             >
@@ -357,13 +338,13 @@ function statusPillClass(status: string): string {
                     :style="{ background: `radial-gradient(220px circle at ${pointerCoords.x}% ${pointerCoords.y}%, rgba(196,164,98,0.18), transparent 70%)` }"
                 ></div>
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ adminDict.dashboard.kpiOpenInquiries }}</span>
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-asbu-gold">
-                            <Mail class="h-5 w-5" />
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold leading-snug text-slate-600 sm:text-xs dark:text-slate-300">{{ adminDict.dashboard.kpiOpenInquiries }}</span>
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 sm:h-10 sm:w-10 sm:rounded-2xl dark:text-asbu-gold">
+                            <Mail class="h-4 w-4 sm:h-5 sm:w-5" />
                         </span>
                     </div>
-                    <div dir="ltr" class="mt-3 inline-block text-3xl font-extrabold text-asbu-primary dark:text-white">
+                    <div dir="ltr" class="mt-2.5 inline-block text-2xl font-extrabold text-asbu-primary sm:mt-3 sm:text-3xl dark:text-white">
                         {{ stats.openInquiries }}
                     </div>
                     <div class="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -463,21 +444,21 @@ function statusPillClass(status: string): string {
                     </Link>
                 </div>
 
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
                     <Link
                         v-for="board in boardShortcuts"
                         :key="board.key"
                         :href="board.href"
-                        class="group flex items-center justify-between gap-3 rounded-2xl border bg-gradient-to-br p-3.5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                        class="group flex items-center justify-between gap-2 rounded-2xl border bg-gradient-to-br p-3 transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-3.5"
                         :class="board.colorBg"
                     >
-                        <div class="flex min-w-0 items-center gap-2.5">
-                            <component :is="board.icon" class="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-                            <span class="truncate text-xs font-extrabold text-slate-900 dark:text-white">
+                        <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                            <component :is="board.icon" class="h-4.5 w-4.5 shrink-0 transition-transform group-hover:scale-110 sm:h-5 sm:w-5" />
+                            <span class="truncate text-[11px] font-extrabold text-slate-900 sm:text-xs dark:text-white">
                                 {{ board.label }}
                             </span>
                         </div>
-                        <ArrowUpRight class="h-4 w-4 shrink-0 opacity-60 transition-transform group-hover:opacity-100" />
+                        <ArrowUpRight class="hidden h-4 w-4 shrink-0 opacity-60 transition-transform group-hover:opacity-100 sm:block" />
                     </Link>
                 </div>
             </div>
