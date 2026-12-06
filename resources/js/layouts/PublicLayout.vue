@@ -9,7 +9,7 @@ import {
     Moon,
     Monitor,
     Globe,
-    Shield,
+    LogIn,
     Mail,
     Phone,
     MapPin,
@@ -88,15 +88,10 @@ function isActive(href: string): boolean {
                 "
             >
                 <div
-                    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8"
+                    class="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-2 px-4 py-1.5 sm:px-6 lg:px-8"
                     :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
                 >
-                    <div class="flex items-center gap-2 font-semibold tracking-wide">
-                        <span class="inline-block h-2 w-2 rounded-full bg-asbu-gold"></span>
-                        <span class="truncate max-w-[240px] sm:max-w-none">{{ branding.fullTitle }}</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
                         <Link :href="pathFor('sitemap')" class="inline-flex items-center gap-1 text-slate-200 transition hover:text-asbu-gold">
                             <Network class="h-3.5 w-3.5" />
                             <span class="hidden sm:inline">{{ dict.sitemap }}</span>
@@ -104,9 +99,10 @@ function isActive(href: string): boolean {
 
                         <Link
                             href="/admin"
-                            class="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-0.5 font-medium text-white transition hover:border-asbu-gold/60 hover:bg-white/20"
+                            :title="dict.adminPortal"
+                            class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10.5px] font-medium text-white/90 transition hover:border-asbu-gold/60 hover:bg-white/20"
                         >
-                            <Shield class="h-3.5 w-3.5 text-asbu-gold" />
+                            <LogIn class="h-3 w-3 text-asbu-gold" />
                             <span>{{ dict.adminPortal }}</span>
                         </Link>
 
