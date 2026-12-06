@@ -245,16 +245,16 @@ function submitHeroSearch(): void {
                 </button>
             </div>
 
-            <!-- 5 Organic Circular Icon Links Displaying Live Exchange Stats -->
+            <!-- 5 Structured Institutional Metrics / Service Links -->
             <div class="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
                 <Link
                     :href="pathFor('news-exchange')"
                     class="group flex flex-col items-center text-center"
                 >
-                    <div class="flex h-16 w-16 items-center justify-center rounded-[44%_56%_48%_52%/52%_44%_56%_48%] bg-gradient-to-br from-[#0F4C5C] to-[#1B365D] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
-                        <Newspaper class="h-7 w-7 text-amber-200" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                        <Newspaper class="h-6 w-6" />
                     </div>
-                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
                         {{ quickRibbonMode === 'stats' ? '14,113' : pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange Info' }) }}
                     </span>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
@@ -266,10 +266,10 @@ function submitHeroSearch(): void {
                     :href="pathFor('program-exchange')"
                     class="group flex flex-col items-center text-center"
                 >
-                    <div class="flex h-16 w-16 items-center justify-center rounded-[52%_48%_44%_56%/46%_54%_46%_54%] bg-gradient-to-br from-[#1B365D] to-[#395789] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
-                        <Tv class="h-7 w-7 text-amber-200" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                        <Tv class="h-6 w-6" />
                     </div>
-                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
                         {{ quickRibbonMode === 'stats' ? '600+' : pick({ ar: 'التبادل البرامجي', en: 'Programs', fr: 'Programmes' }) }}
                     </span>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
@@ -281,10 +281,10 @@ function submitHeroSearch(): void {
                     :href="pathFor('news-exchange')"
                     class="group flex flex-col items-center text-center"
                 >
-                    <div class="flex h-16 w-16 items-center justify-center rounded-[48%_52%_55%_45%/54%_46%_52%_48%] bg-gradient-to-br from-[#0F766E] to-[#0B4F5C] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
-                        <Trophy class="h-7 w-7 text-amber-200" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                        <Trophy class="h-6 w-6" />
                     </div>
-                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
                         {{ quickRibbonMode === 'stats' ? '897' : pick({ ar: 'الرياضة المباشرة', en: 'Sports Feeds', fr: 'Échanges Sport' }) }}
                     </span>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
@@ -296,10 +296,10 @@ function submitHeroSearch(): void {
                     :href="pathFor('technical-services')"
                     class="group flex flex-col items-center text-center"
                 >
-                    <div class="flex h-16 w-16 items-center justify-center rounded-[55%_45%_47%_53%/48%_52%_45%_55%] bg-gradient-to-br from-[#164E63] to-[#1B365D] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
-                        <Cloud class="h-7 w-7 text-amber-200" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                        <Cloud class="h-6 w-6" />
                     </div>
-                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
                         {{ quickRibbonMode === 'stats' ? '8h · 24/7' : 'MENOS & Cloud' }}
                     </span>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
@@ -311,10 +311,10 @@ function submitHeroSearch(): void {
                     :href="pathFor('cooperation')"
                     class="group col-span-2 flex flex-col items-center text-center sm:col-span-1"
                 >
-                    <div class="flex h-16 w-16 items-center justify-center rounded-[46%_54%_52%_48%/50%_46%_54%_50%] bg-gradient-to-br from-[#92400E] to-[#B45309] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
-                        <Globe class="h-7 w-7 text-amber-100" />
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-[#F7F9FC] text-[#1B365D] shadow-xs transition duration-200 group-hover:border-asbu-gold group-hover:bg-[#1B365D] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-asbu-gold">
+                        <Globe class="h-6 w-6" />
                     </div>
-                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                    <span class="mt-2.5 text-xs font-extrabold text-slate-900 dark:text-white">
                         {{ quickRibbonMode === 'stats' ? '5+' : pick({ ar: 'التعاون الدولي', en: 'Global Unions', fr: 'Coopération' }) }}
                     </span>
                     <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
@@ -334,7 +334,7 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 0 }"
                 :href="pathFor('news-exchange')"
-                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
+                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/hero-broadcast-hub.webp" alt="News Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -354,7 +354,7 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 90 }"
                 :href="pathFor('program-exchange')"
-                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
+                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/program-studio.webp" alt="Program Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -374,7 +374,7 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 180 }"
                 :href="pathFor('technical-services')"
-                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
+                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU Cloud and MENOS" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -394,7 +394,7 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 270 }"
                 :href="pathFor('cooperation')"
-                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
+                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/cooperation-summit.webp" alt="Arab and Global Cooperation" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -443,7 +443,7 @@ function submitHeroSearch(): void {
     </section>
 
     <!-- Center KPIs & Indicators Strip -->
-    <section class="border-y border-white/50 bg-white/30 py-14 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
+    <section class="border-y border-slate-200 bg-[#F4F7FB] py-14 dark:border-slate-800 dark:bg-[#091322]">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div v-reveal>
                 <SectionHeader
@@ -452,8 +452,10 @@ function submitHeroSearch(): void {
                     :description="pick({ ar: 'تُحدّث هذه المؤشرات دورياً عبر لوحة إدارة المحتوى بعد الاعتماد الرسمي.', en: 'Periodically updated via the CMS dashboard upon official Center verification.', fr: 'Mis à jour périodiquement via le CMS après validation officielle.' })"
                 >
                     <template #actions>
-                        <Link :href="pathFor('achievements')" class="text-sm font-bold text-asbu-primary dark:text-sky-300">
-                            {{ dict.viewAll }}
+                        <Link :href="pathFor('achievements')" class="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-4 py-2 text-xs font-extrabold text-[#11243E] transition hover:border-asbu-gold dark:border-slate-700 dark:bg-[#0E1A2E] dark:text-white">
+                            <span>{{ dict.viewAll }}</span>
+                            <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                            <ArrowRight v-else class="h-3.5 w-3.5" />
                         </Link>
                     </template>
                 </SectionHeader>
@@ -461,7 +463,7 @@ function submitHeroSearch(): void {
 
             <KpiDashboardPanel :indicators="indicators" />
 
-            <div v-reveal="{ delay: 110 }" class="mt-12">
+            <div v-reveal="{ delay: 110 }" class="mt-10">
                 <AsbuExchangesHubCard
                     :exchanges-url="profile.exchangesWebUrl"
                     :facebook-url="profile.facebookUrl"
@@ -484,7 +486,7 @@ function submitHeroSearch(): void {
     </section>
 
     <!-- Institutional Photo Gallery Showcase -->
-    <section class="border-y border-white/50 bg-white/30 py-14 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
+    <section class="border-y border-slate-200 bg-[#F4F7FB] py-14 dark:border-slate-800 dark:bg-[#091322]">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div v-reveal>
                 <SectionHeader
@@ -536,18 +538,13 @@ function submitHeroSearch(): void {
                     v-for="(pub, pIdx) in publications"
                     :key="pub.id"
                     v-reveal="{ delay: pIdx * 100 }"
-                    class="asbu-glass group relative flex items-start gap-4 overflow-hidden rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-asbu-gold/60 hover:shadow-lg"
+                    class="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
                 >
                     <div
-                        class="absolute inset-x-0 top-0 h-1"
-                        :class="pub.downloadUrl ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-[#1B365D] to-[#C4A462]'"
-                        aria-hidden="true"
-                    ></div>
-                    <div
-                        class="rounded-xl p-3 transition group-hover:scale-105"
-                        :class="pub.downloadUrl ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-asbu-primary/10 text-asbu-primary dark:bg-sky-900/40 dark:text-asbu-gold'"
+                        class="rounded-lg p-3"
+                        :class="pub.downloadUrl ? 'bg-slate-100 text-[#1B365D] dark:bg-slate-800 dark:text-asbu-gold' : 'bg-slate-100 text-[#1B365D] dark:bg-slate-800 dark:text-asbu-gold'"
                     >
-                        <FileText class="h-6 w-6" />
+                        <FileText class="h-5 w-5" />
                     </div>
                     <div class="flex-1">
                         <div class="mb-1 flex items-center gap-2 text-xs text-slate-500">
