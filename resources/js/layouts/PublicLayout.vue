@@ -386,6 +386,30 @@ function isActive(href: string): boolean {
                                     @menosasbu8222 (YouTube)
                                 </a>
                             </li>
+                            <li class="flex items-center gap-2">
+                                <Globe class="h-4 w-4 shrink-0 text-asbu-gold" />
+                                <a
+                                    href="https://www.asbucenter.org/apps/asbu_exchanges/index.html"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="hover:text-white"
+                                    dir="ltr"
+                                >
+                                    ASBU Exchanges on the WEB
+                                </a>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-blue-600 text-[10px] font-black text-white">f</span>
+                                <a
+                                    href="https://www.facebook.com/asbucenter.net/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="hover:text-white"
+                                    dir="ltr"
+                                >
+                                    Facebook (@asbucenter.net)
+                                </a>
+                            </li>
                         </ul>
                     </div>
 

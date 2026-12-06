@@ -21,6 +21,7 @@ import SectionHeader from '@/components/public/SectionHeader.vue';
 import NewsCard from '@/components/public/NewsCard.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
 import AsbuNewsTicker from '@/components/public/AsbuNewsTicker.vue';
+import AsbuExchangesHubCard from '@/components/public/AsbuExchangesHubCard.vue';
 import KpiDashboardPanel from '@/components/interactive/KpiDashboardPanel.vue';
 import InteractiveCooperationMap from '@/components/interactive/InteractiveCooperationMap.vue';
 import MediaCalendarWidget from '@/components/interactive/MediaCalendarWidget.vue';
@@ -459,6 +460,13 @@ function submitHeroSearch(): void {
             </div>
 
             <KpiDashboardPanel :indicators="indicators" />
+
+            <div v-reveal="{ delay: 110 }" class="mt-12">
+                <AsbuExchangesHubCard
+                    :exchanges-url="profile.exchangesWebUrl"
+                    :facebook-url="profile.facebookUrl"
+                />
+            </div>
         </div>
     </section>
 

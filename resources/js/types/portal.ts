@@ -93,6 +93,8 @@ export interface InstitutionalProfile {
     algiersHqYear: string;
     hqImage?: string;
     youtubeChannel?: string;
+    exchangesWebUrl?: string;
+    facebookUrl?: string;
     heroEyebrow: string;
     heroTitle: string;
     heroSubtitle: string;

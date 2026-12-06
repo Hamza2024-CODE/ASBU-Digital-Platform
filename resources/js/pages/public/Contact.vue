@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Building2 } from '@lucide/vue';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Building2, Globe, ExternalLink } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -129,9 +129,40 @@ function submit(): void {
                             <dt class="font-semibold text-slate-600 dark:text-slate-300">{{ pick({ ar: 'المقر بالجزائر', en: 'Algiers HQ', fr: 'Siège à Alger' }) }}</dt>
                             <dd class="font-bold text-slate-900 dark:text-white">March 1987</dd>
                         </div>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 dark:border-white/10">
                             <dt class="font-semibold text-slate-600 dark:text-slate-300">{{ pick({ ar: 'البريد الرئيسي', en: 'Primary Email', fr: 'E-mail principal' }) }}</dt>
                             <dd><a :href="`mailto:${profile.contact.email}`" class="font-bold text-asbu-primary dark:text-asbu-gold">{{ profile.contact.email }}</a></dd>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-slate-200/60 pb-2 dark:border-white/10">
+                            <dt class="font-semibold text-slate-600 dark:text-slate-300">{{ pick({ ar: 'منصة التبادلات على الويب', en: 'ASBU Exchanges Web', fr: 'ASBU Exchanges Web' }) }}</dt>
+                            <dd>
+                                <a
+                                    :href="profile.exchangesWebUrl || 'https://www.asbucenter.org/apps/asbu_exchanges/index.html'"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1 font-bold text-asbu-primary hover:underline dark:text-asbu-gold"
+                                    dir="ltr"
+                                >
+                                    <Globe class="h-3.5 w-3.5" />
+                                    <span>ASBU Exchanges</span>
+                                    <ExternalLink class="h-3 w-3" />
+                                </a>
+                            </dd>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <dt class="font-semibold text-slate-600 dark:text-slate-300">{{ pick({ ar: 'الصفحة الرسمية على فيسبوك', en: 'Official Facebook', fr: 'Page Facebook' }) }}</dt>
+                            <dd>
+                                <a
+                                    :href="profile.facebookUrl || 'https://www.facebook.com/asbucenter.net/'"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:underline dark:text-sky-300"
+                                    dir="ltr"
+                                >
+                                    <span>@asbucenter.net</span>
+                                    <ExternalLink class="h-3 w-3" />
+                                </a>
+                            </dd>
                         </div>
                     </dl>
                 </div>

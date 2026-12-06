@@ -29,6 +29,8 @@ final class InstitutionalShowcaseService
             'algiersHqYear' => '1987-03',
             'hqImage' => '/images/official/asbu-center-hq.webp',
             'youtubeChannel' => 'https://www.youtube.com/@menosasbu8222',
+            'exchangesWebUrl' => 'https://www.asbucenter.org/apps/asbu_exchanges/index.html',
+            'facebookUrl' => 'https://www.facebook.com/asbucenter.net/',
             'heroEyebrow' => $this->tr($l, [
                 'ar' => 'مركز متخصص تابع لاتحاد إذاعات الدول العربية (ASBU)',
                 'en' => 'Specialized Center Affiliated with ASBU',

@@ -4,6 +4,7 @@ import { Film, Users2, Layers, TrendingUp } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
+import AsbuExchangesHubCard from '@/components/public/AsbuExchangesHubCard.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile } from '@/types/portal';
 
@@ -77,6 +78,14 @@ const { pick } = useLocale();
                     <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">{{ pick({ ar: 'حلقات «في ربوع الوطن العربي»', en: 'Across the Arab World', fr: 'À travers le monde arabe' }) }}</div>
                 </div>
             </div>
+        </div>
+
+        <div v-reveal="{ delay: 100 }" class="mb-10">
+            <AsbuExchangesHubCard
+                :exchanges-url="profile.exchangesWebUrl"
+                :facebook-url="profile.facebookUrl"
+                compact
+            />
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">

@@ -4,6 +4,7 @@ import { Radio, Tv, ShieldCheck, Users, Clock, Mail, Phone } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
+import AsbuExchangesHubCard from '@/components/public/AsbuExchangesHubCard.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile, TechnicalSystemItem } from '@/types/portal';
 
@@ -36,6 +37,13 @@ const { pick } = useLocale();
 
         <div v-reveal="{ delay: 80 }" class="mb-8">
             <RightsPolicyBanner :notice="profile.rightsPolicyNotice" />
+        </div>
+
+        <div v-reveal="{ delay: 110 }" class="mb-10">
+            <AsbuExchangesHubCard
+                :exchanges-url="profile.exchangesWebUrl"
+                :facebook-url="profile.facebookUrl"
+            />
         </div>
 
         <!-- Operational Metrics Summary Strip -->

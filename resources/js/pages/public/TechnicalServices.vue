@@ -5,6 +5,7 @@ import { Cpu, CheckCircle2, Sparkles, AppWindow, FileDown, ExternalLink, Satelli
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
+import AsbuExchangesHubCard from '@/components/public/AsbuExchangesHubCard.vue';
 import { useLocale } from '@/composables/useLocale';
 import type {
     EngineeringDivisionItem,
@@ -47,13 +48,20 @@ const activeTab = ref(props.systems[0]?.code ?? 'asbu-cloud');
 
     <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
-        <!-- Operational Web Applications (ASBU Support, MENOS Exchg, DTV Planning, DTV Booking) -->
+        <div v-reveal class="mb-12">
+            <AsbuExchangesHubCard
+                :exchanges-url="profile.exchangesWebUrl"
+                :facebook-url="profile.facebookUrl"
+            />
+        </div>
+
+        <!-- Operational Web Applications (ASBU Exchanges, Radio Usage Schedule, DTV Booking & Planning, Support) -->
         <div class="mb-12">
             <h3 class="mb-4 flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
                 <AppWindow class="h-5 w-5 text-asbu-primary dark:text-asbu-gold" />
                 <span>{{ pick({ ar: 'التطبيقات التشغيلية للقسم التقني', en: 'Core Operational Applications', fr: 'Applications opérationnelles clés' }) }}</span>
             </h3>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div
                     v-for="(app, idx) in technicalApps"
                     :key="app.key"

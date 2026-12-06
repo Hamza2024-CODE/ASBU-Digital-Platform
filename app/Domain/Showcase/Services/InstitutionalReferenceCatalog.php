@@ -222,46 +222,70 @@ final class InstitutionalReferenceCatalog
      */
     public function technicalApps(string $l): array
     {
+        $exchangesWebUrl = 'https://www.asbucenter.org/apps/asbu_exchanges/index.html';
+
         return [
+            [
+                'key' => 'menos-exchg',
+                'name' => $this->tr($l, [
+                    'ar' => 'واجهة التبادلات الإذاعية والتلفزيونية',
+                    'en' => 'Radio & TV Exchanges Web Interface (MENOS)',
+                    'fr' => 'Interface des échanges Radio & TV (MENOS)',
+                ]),
+                'subtitle' => $this->tr($l, ['ar' => 'ASBU Exchanges on the WEB · لوحة التبادل الحية', 'en' => 'ASBU Exchanges on the WEB · Live Dashboard', 'fr' => 'ASBU Exchanges on the WEB · Tableau en direct']),
+                'url' => $exchangesWebUrl,
+                'description' => $this->tr($l, [
+                    'ar' => 'الواجهة الرقمية المباشرة لمتابعة التبادلات الإذاعية والتلفزيونية الجماعية والثنائية عبر شبكة المينوس وإدارة التدفقات والأرشفة المركزية.',
+                    'en' => 'Live operational dashboard on ASBU Exchanges on the WEB for monitoring MENOS collective & bilateral feeds, bookings, and central archiving.',
+                    'fr' => 'Tableau opérationnel en direct sur ASBU Exchanges on the WEB pour suivre les échanges MENOS collectifs et bilatéraux.',
+                ]),
+            ],
+            [
+                'key' => 'radio-schedule',
+                'name' => $this->tr($l, [
+                    'ar' => 'جدول الاستخدام للمواد الإذاعية',
+                    'en' => 'Radio Material Usage Schedule',
+                    'fr' => 'Calendrier d’utilisation des contenus radio',
+                ]),
+                'subtitle' => $this->tr($l, ['ar' => 'منظومة تنسيق البث الصوتي وطلبات القنوات', 'en' => 'Audio Exchange Scheduling & Booking', 'fr' => 'Planification et réservation des échanges audio']),
+                'url' => $exchangesWebUrl,
+                'description' => $this->tr($l, [
+                    'ar' => 'بوابة جدولة المواد الصوتية والإخبارية والبرامج الإذاعية المتبادلة وتأكيد مواعيد الإرسال والاستقبال للهيئات الأعضاء.',
+                    'en' => 'Dedicated online schedule for coordinating audio feeds, radio news packages, and transmission slots across member broadcasters.',
+                    'fr' => 'Portail dédié à la planification des flux audio et des créneaux d’échange radiophonique entre organismes membres.',
+                ]),
+            ],
+            [
+                'key' => 'dtv-booking',
+                'name' => 'DTV Booking Request Web App',
+                'subtitle' => $this->tr($l, ['ar' => 'طلب حجز عبر القنوات الرقمية DTV', 'en' => 'DTV Reservation Request Portal', 'fr' => 'Demandes de réservation DTV']),
+                'url' => $exchangesWebUrl,
+                'description' => $this->tr($l, [
+                    'ar' => 'تطبيق حجز السعات والمواعيد على قنوات التلفزيون الرقمي (DTV) وتأكيد المعطيات المدارية بالتنسيق المباشر مع مركزي عرب سات ويوتلسات.',
+                    'en' => 'Web application for submitting digital TV (DTV) booking requests with transponder parameters, orbit footprint telemetry, and NOC confirmation.',
+                    'fr' => 'Application web de réservation DTV avec paramètres satellitaires et validation auprès de la coordination TV.',
+                ]),
+            ],
+            [
+                'key' => 'dtv-planning',
+                'name' => 'DTV Exchanges Web App',
+                'subtitle' => $this->tr($l, ['ar' => 'تخطيط التبادلات التلفزيونية DVB-S2 (6 قنوات)', 'en' => 'TV Exchanges Planning Grid (Arabsat & Eutelsat)', 'fr' => 'Grille de planification des échanges TV DTV']),
+                'url' => $exchangesWebUrl,
+                'description' => $this->tr($l, [
+                    'ar' => 'مخطط التوقيت اليومي للتبادلات التلفزيونية عبر قنوات ASBU DTV الست على عرب سات 5A (30.5°E) ويوتلسات E21B (21°E) بتقنيتي SD وHD.',
+                    'en' => 'Live timeline grid planning ASBU’s 6 DVB-S2 exchange channels across Arabsat 5A (30.5°E) and Eutelsat E21B (21°E) in SD and merged HD.',
+                    'fr' => 'Grille horaire des 6 canaux DVB-S2 sur Arabsat 5A (30.5°E) et Eutelsat E21B (21°E) en SD et HD.',
+                ]),
+            ],
             [
                 'key' => 'asbu-support',
                 'name' => 'ASBU Support Application',
                 'subtitle' => $this->tr($l, ['ar' => 'متابعة الأعطال والدعم الفني 24/7', 'en' => '24/7 Fault Ticketing & Technical Support', 'fr' => 'Support technique et tickets d’incidents 24/7']),
                 'url' => 'http://support.asbumenos.net',
                 'description' => $this->tr($l, [
-                    'ar' => 'تطبيق لمتابعة أعطال المحطات الطرفية لمينوس والمحطات الأرضية، يرسل إشعارات آلية بالبريد الإلكتروني ويوثق المعالجات والإحصاءات الدورية بالتعاون مع شركة نيوتيك.',
-                    'en' => 'Dedicated online ticketing system tracking MENOS and Earth station incidents with real-time notifications, NOC diagnostics, Newtec escalation, and periodic reliability statistics.',
+                    'ar' => 'تطبيق لمتابعة أعطال المحطات الطرفية لمينوس والمحطات الأرضية، يرسل إشعارات آلية بالبريد الإلكتروني ويوثق المعالجات والإحصاءات الدورية بالتعاون مع نيوتيك.',
+                    'en' => 'Dedicated online ticketing system tracking MENOS and Earth station incidents with real-time notifications, NOC diagnostics, and reliability reports.',
                     'fr' => 'Application en ligne de suivi des incidents des stations MENOS et terriennes avec notifications par e-mail et statistiques périodiques.',
-                ]),
-            ],
-            [
-                'key' => 'menos-exchg',
-                'name' => 'MENOS Exchg. Application',
-                'subtitle' => $this->tr($l, ['ar' => 'منصة الحجز والتبادل على شبكة المينوس', 'en' => 'MENOS Exchange & Automated Booking', 'fr' => 'Réservations et échanges sur réseau MENOS']),
-                'description' => $this->tr($l, [
-                    'ar' => 'واجهات حاسوبية تتيح للهيئات الأعضاء إجراء الحجوزات وتوكيد الموارد آلياً وتحديد صلاحيات الاستقبال في التدفق الحي أو تبادل الملفات والأرشفة المركزية.',
-                    'en' => 'Automated booking and resource confirmation interface enabling broadcasters to manage access rights, bitrates, live streams, file transfers, and central archive access.',
-                    'fr' => 'Interface automatisée de réservation et de gestion des flux directs, transferts de fichiers et accès aux archives centrales.',
-                ]),
-            ],
-            [
-                'key' => 'dtv-planning',
-                'name' => 'DTV Planning Application',
-                'subtitle' => $this->tr($l, ['ar' => 'تخطيط البث الرقمي وجدولة السعات', 'en' => 'Digital TV Planning & Capacity Scheduling', 'fr' => 'Planification TV numérique & capacités']),
-                'description' => $this->tr($l, [
-                    'ar' => 'تخطيط وجدولة القنوات الرقمية DVB-S2 الست على مداري عرب سات 5A (30.5° شرقاً) ويوتلسات E21B (21° شرقاً) للتبادلات المعيارية وعالية الدقة.',
-                    'en' => 'Scheduling across ASBU’s 6 DVB-S2 satellite channels on Arabsat 5A (30.5°E) and Eutelsat E21B (21°E) in SD and merged-channel HD.',
-                    'fr' => 'Planification des 6 canaux DVB-S2 sur Arabsat 5A (30.5°E) et Eutelsat E21B (21°E) en SD et HD.',
-                ]),
-            ],
-            [
-                'key' => 'dtv-booking',
-                'name' => 'DTV Booking Application',
-                'subtitle' => $this->tr($l, ['ar' => 'حجز المواعيد والخدمات الرقمية', 'en' => 'DTV Reservation Request Portal', 'fr' => 'Demandes de réservation DTV']),
-                'description' => $this->tr($l, [
-                    'ar' => 'بوابة تقديم طلبات الحجز المسبق على قنوات التلفزيون الرقمي وتوكيدها عبر قسم التنسيق لضمان توفر الموارد الساتلية وتفادي التداخلات.',
-                    'en' => 'Advance satellite booking workflow processed with the TV coordination desk and Arabsat/Eutelsat control centers to guarantee interference-free uplinks.',
-                    'fr' => 'Portail de demandes de réservation DTV validées avec la coordination TV et les centres de contrôle Arabsat/Eutelsat.',
                 ]),
             ],
         ];
