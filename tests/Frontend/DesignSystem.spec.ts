@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { uiMessages } from '@/i18n/messages';
+import { revealDirective } from '@/directives/reveal';
 import KpiDashboardPanel from '@/components/interactive/KpiDashboardPanel.vue';
 import InteractiveCooperationMap from '@/components/interactive/InteractiveCooperationMap.vue';
 
@@ -23,8 +24,13 @@ describe('ASBU Trilingual Design System & Interactive Widgets', () => {
         expect(Object.keys(uiMessages.fr)).toEqual(keys);
     });
 
-    it('renders verified and sample badges clearly in KpiDashboardPanel', () => {
+    it('renders verified and sample badges clearly in KpiDashboardPanel with reveal directive', () => {
         const wrapper = mount(KpiDashboardPanel, {
+            global: {
+                directives: {
+                    reveal: revealDirective,
+                },
+            },
             props: {
                 indicators: [
                     {

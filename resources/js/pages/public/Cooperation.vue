@@ -27,6 +27,10 @@ const { pick } = useLocale();
             :description="pick({ ar: 'خريطة التعاون الإعلامي التفاعلية وشبكة الهيئات العربية والاتحادات الدولية الشريكة.', en: 'Interactive Media Cooperation Map connecting Arab member broadcasters and partner international broadcasting unions.', fr: 'Carte interactive de coopération reliant les organismes membres arabes et les unions internationales partenaires.' })"
         />
 
+        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
+            <img src="/images/editorial/cooperation-summit.webp" alt="ASBU International Cooperation" class="h-64 w-full object-cover sm:h-72" />
+        </div>
+
         <InteractiveCooperationMap :nodes="nodes" />
 
         <div class="mt-12 grid gap-6 md:grid-cols-2">

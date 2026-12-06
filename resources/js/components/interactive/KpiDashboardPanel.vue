@@ -18,30 +18,31 @@ function barHeight(value: number, series: number[]): number {
 <template>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <div
-            v-for="item in indicators"
+            v-for="(item, index) in indicators"
             :key="item.code"
-            class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-asbu-secondary/50 dark:border-slate-800 dark:bg-asbu-surface-dark"
+            v-reveal="{ delay: index * 100, variant: 'scale' }"
+            class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-md dark:border-slate-800 dark:bg-asbu-surface-dark"
         >
             <div>
                 <div class="mb-3 flex items-center justify-between gap-2">
-                    <BarChart3 class="h-5 w-5 text-asbu-primary dark:text-sky-400" />
+                    <BarChart3 class="h-5 w-5 text-asbu-secondary dark:text-asbu-gold" />
                     <span
                         v-if="item.isSample"
-                        class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+                        class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
                     >
                         <Sparkles class="h-3 w-3" />
                         {{ item.unit || dict.sampleBadge }}
                     </span>
                     <span
                         v-else
-                        class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                     >
                         <CheckCircle2 class="h-3 w-3" />
                         {{ dict.verifiedBadge }}
                     </span>
                 </div>
 
-                <div class="text-3xl font-bold tracking-tight text-asbu-primary dark:text-white">
+                <div class="text-3xl font-extrabold tracking-tight text-asbu-primary dark:text-white">
                     {{ item.value }}
                 </div>
                 <p class="mt-1.5 text-sm leading-snug text-slate-600 dark:text-slate-300">
@@ -53,7 +54,7 @@ function barHeight(value: number, series: number[]): number {
                 <div
                     v-for="(point, idx) in item.trend"
                     :key="idx"
-                    class="flex-1 rounded-t bg-asbu-secondary/75 transition-all dark:bg-sky-500/70"
+                    class="flex-1 rounded-t bg-gradient-to-t from-asbu-primary to-asbu-secondary transition-all duration-700 dark:from-asbu-secondary dark:to-asbu-gold"
                     :style="{ height: `${barHeight(point, item.trend)}%` }"
                 ></div>
             </div>

@@ -13,21 +13,24 @@ const { dir, dict, pathFor } = useLocale();
 
 <template>
     <article
-        class="group flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-asbu-secondary/50 hover:shadow-md dark:border-slate-800 dark:bg-asbu-surface-dark"
+        v-reveal
+        class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/50 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
     >
-        <div class="relative flex h-44 items-center justify-center overflow-hidden bg-slate-100 p-6 dark:bg-slate-900">
+        <div class="relative h-52 overflow-hidden bg-slate-900">
             <img
                 :src="article.image"
                 :alt="article.title"
-                class="h-24 w-24 object-contain transition duration-300 group-hover:scale-105"
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
-            <div class="absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
-                <span class="rounded-full bg-asbu-primary px-3 py-1 text-xs font-semibold text-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
+            <div class="absolute inset-x-4 top-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-[#0B1626]/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                     {{ article.category }}
                 </span>
                 <span
                     v-if="article.isSample"
-                    class="rounded-full border border-amber-300/60 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/60 dark:text-amber-200"
+                    class="rounded-full border border-amber-300/60 bg-amber-50/95 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900"
                 >
                     {{ dict.sampleBadge }}
                 </span>
@@ -50,7 +53,7 @@ const { dir, dict, pathFor } = useLocale();
                 </span>
             </div>
 
-            <h3 class="mb-2 text-lg font-bold leading-snug text-slate-900 transition group-hover:text-asbu-primary dark:text-white dark:group-hover:text-sky-400">
+            <h3 class="mb-2 text-lg font-bold leading-snug text-slate-900 transition group-hover:text-asbu-secondary dark:text-white dark:group-hover:text-asbu-gold">
                 <Link :href="pathFor(`news/${article.slug}`)" class="focus:outline-none">
                     {{ article.title }}
                 </Link>
@@ -65,14 +68,14 @@ const { dir, dict, pathFor } = useLocale();
                     <span
                         v-for="tag in article.tags"
                         :key="tag"
-                        class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                     >
                         {{ tag }}
                     </span>
                 </div>
                 <Link
                     :href="pathFor(`news/${article.slug}`)"
-                    class="inline-flex items-center gap-1 text-xs font-semibold text-asbu-primary hover:text-asbu-secondary dark:text-sky-400"
+                    class="inline-flex items-center gap-1 text-xs font-bold text-asbu-primary hover:text-asbu-secondary dark:text-sky-300"
                 >
                     <span>{{ dict.readMore }}</span>
                     <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />

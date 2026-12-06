@@ -29,6 +29,10 @@ const activeTab = ref(props.systems[0]?.code ?? 'asbu-cloud');
             :description="pick({ ar: 'الركائز التكنولوجية التي يعتمدها المركز في تشغيل التبادل الإعلامي العربي والدولي.', en: 'Core engineering platforms powering regional and international audiovisual exchange.', fr: 'Infrastructures technologiques soutenant les échanges audiovisuels régionaux et internationaux.' })"
         />
 
+        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
+            <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU Technical Systems" class="h-64 w-full object-cover sm:h-80" />
+        </div>
+
         <!-- Interactive Systems Switcher -->
         <div class="mb-6 flex flex-wrap gap-2">
             <button

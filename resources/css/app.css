@@ -7,23 +7,57 @@
 @source '../js/**/*.vue';
 
 @theme {
-    --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-asbu-primary: #174D83;
-    --color-asbu-primary-dark: #3B82C4;
-    --color-asbu-secondary: #2877A8;
-    --color-asbu-gold: #B89B62;
-    --color-asbu-bg: #F4F7FA;
-    --color-asbu-dark: #0B1220;
-    --color-asbu-surface-dark: #111C2D;
+    --font-sans: 'Cairo', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-asbu-primary: #1B365D;
+    --color-asbu-primary-dark: #5C82BC;
+    --color-asbu-secondary: #395789;
+    --color-asbu-gold: #C4A462;
+    --color-asbu-bg: #F6F7F9;
+    --color-asbu-dark: #0A1320;
+    --color-asbu-surface-dark: #111E33;
 }
 
 @layer base {
     html[dir='rtl'] body {
-        font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Cairo', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     }
 
     html[dir='ltr'] body {
-        font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+/* Scroll Reveal Animations */
+.asbu-reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.asbu-reveal-scale {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 18px, 0);
+    transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.asbu-reveal.is-revealed,
+.asbu-reveal-scale.is-revealed {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asbu-reveal,
+    .asbu-reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }
 

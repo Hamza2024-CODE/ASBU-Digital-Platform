@@ -27,7 +27,11 @@ const { pick } = useLocale();
             :description="profile.mandateSummary"
         />
 
-        <div class="mb-8">
+        <div v-reveal class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
+            <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU News Exchange" class="h-64 w-full object-cover sm:h-72" />
+        </div>
+
+        <div v-reveal="{ delay: 80 }" class="mb-8">
             <RightsPolicyBanner :notice="profile.rightsPolicyNotice" />
         </div>
 

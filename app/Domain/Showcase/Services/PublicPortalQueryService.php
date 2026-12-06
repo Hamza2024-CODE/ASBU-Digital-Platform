@@ -186,6 +186,7 @@ final class PublicPortalQueryService
         $rows = Media::query()
             ->publiclyCleared()
             ->where('media_type', 'image')
+            ->where('storage_path', 'not like', 'images/brand/%')
             ->with('translations')
             ->orderBy('id')
             ->limit(18)

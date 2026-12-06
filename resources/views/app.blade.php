@@ -7,7 +7,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#174D83">
+        <meta name="theme-color" content="#1B365D">
         <meta name="description" content="ASBU Digital Platform — المركز العربي لتبادل الأخبار والبرامج التابع لاتحاد إذاعات الدول العربية">
 
         <title inertia>{{ config('app.name', 'ASBU Digital Platform') }}</title>
@@ -18,7 +18,7 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
         <script>
             (function () {

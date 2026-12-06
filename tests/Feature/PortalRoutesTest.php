@@ -57,6 +57,7 @@ class PortalRoutesTest extends TestCase
                 ->has('articles', 3)
                 ->has('indicators', 4)
                 ->has('nodes', 6)
+                ->has('gallery', 4)
             );
 
         $this->get('/fr')

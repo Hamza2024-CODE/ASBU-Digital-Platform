@@ -92,8 +92,8 @@ async function copyShareUrl(): Promise<void> {
                 {{ article.excerpt }}
             </p>
 
-            <div class="my-6 flex h-56 items-center justify-center rounded-xl bg-slate-50 p-8 dark:bg-white">
-                <img :src="article.image" :alt="article.title" class="max-h-40 w-auto object-contain" />
+            <div class="my-6 overflow-hidden rounded-2xl bg-slate-900">
+                <img :src="article.image" :alt="article.title" class="max-h-96 w-full object-cover" />
             </div>
 
             <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-200">

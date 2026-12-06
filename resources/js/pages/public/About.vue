@@ -25,6 +25,10 @@ const { pick } = useLocale();
             :description="profile.historySummary"
         />
 
+        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
+            <img src="/images/editorial/hero-broadcast-hub.webp" alt="ASBU Center" class="h-64 w-full object-cover sm:h-80" />
+        </div>
+
         <div class="grid gap-6 md:grid-cols-2">
             <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark">
                 <History class="mb-3 h-6 w-6 text-asbu-primary dark:text-sky-400" />

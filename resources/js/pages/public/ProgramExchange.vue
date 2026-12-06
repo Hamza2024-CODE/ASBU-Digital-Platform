@@ -26,7 +26,11 @@ const { pick } = useLocale();
             :description="pick({ ar: 'تنسيق تبادل البرامج الثقافية والوثائقية والرياضية والتربوية ومشاريع الإنتاج المشترك بين الهيئات العربية الأعضاء.', en: 'Coordinating cultural, documentary, and thematic program exchanges alongside joint production initiatives across ASBU members.', fr: 'Coordination des échanges de programmes thématiques et des projets de coproduction entre organismes membres.' })"
         />
 
-        <div class="mb-8">
+        <div v-reveal class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
+            <img src="/images/editorial/program-studio.webp" alt="ASBU Program Studio" class="h-64 w-full object-cover sm:h-72" />
+        </div>
+
+        <div v-reveal="{ delay: 80 }" class="mb-8">
             <RightsPolicyBanner :notice="profile.rightsPolicyNotice" />
         </div>
 

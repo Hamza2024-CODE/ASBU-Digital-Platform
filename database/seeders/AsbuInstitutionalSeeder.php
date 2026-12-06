@@ -33,7 +33,7 @@ class AsbuInstitutionalSeeder extends Seeder
 
         $mediaMap = $this->seedClearedBrandMedia($admin);
         $this->seedCategoriesAndTags();
-        $this->seedArticles($admin, $mediaMap['emblem'], $showcase);
+        $this->seedArticles($admin, $mediaMap, $showcase);
         $this->seedPartners($showcase);
         $this->seedIndicators($admin, $showcase);
         $this->seedInnovation($showcase);
@@ -48,6 +48,50 @@ class AsbuInstitutionalSeeder extends Seeder
     private function seedClearedBrandMedia(User $admin): array
     {
         $assets = [
+            'hero-hub' => [
+                'uuid' => '00000000-0000-4000-8000-000000000011',
+                'path' => 'images/editorial/hero-broadcast-hub.webp',
+                'filename' => 'hero-broadcast-hub.webp',
+                'w' => 1440,
+                'h' => 810,
+                'size' => 120000,
+                'ar' => ['title' => 'غرفة التحكم والتنسيق الإخباري والربط الرقمي', 'caption' => 'بيئة التنسيق الإخباري والربط الرقمي على مدار الساعة.'],
+                'en' => ['title' => 'Newsroom Control & Global Coordination Hub', 'caption' => '24/7 broadcast newsroom and coordination operations.'],
+                'fr' => ['title' => 'Salle de contrôle et coordination numérique mondiale', 'caption' => 'Coordination éditoriale et diffusion numérique 24/7.'],
+            ],
+            'tech-menos' => [
+                'uuid' => '00000000-0000-4000-8000-000000000012',
+                'path' => 'images/editorial/tech-menos-cloud.webp',
+                'filename' => 'tech-menos-cloud.webp',
+                'w' => 1440,
+                'h' => 810,
+                'size' => 93000,
+                'ar' => ['title' => 'البنية الساتلية ومحطات التبادل السحابي (MENOS & ASBU Cloud)', 'caption' => 'منظومات التبادل الساتلي والسحابي لدى المركز.'],
+                'en' => ['title' => 'Satellite Uplink & ASBU Cloud Infrastructure', 'caption' => 'Satellite and cloud broadcast exchange infrastructure.'],
+                'fr' => ['title' => 'Infrastructure satellitaire et ASBU Cloud', 'caption' => 'Réseau satellitaire MENOS et plateforme ASBU Cloud.'],
+            ],
+            'coop-summit' => [
+                'uuid' => '00000000-0000-4000-8000-000000000013',
+                'path' => 'images/editorial/cooperation-summit.webp',
+                'filename' => 'cooperation-summit.webp',
+                'w' => 1440,
+                'h' => 810,
+                'size' => 94000,
+                'ar' => ['title' => 'اجتماعات ومنتديات التعاون الإعلامي العربي والدولي', 'caption' => 'فضاء الشراكات واللقاءات المهنية مع الاتحادات الدولية.'],
+                'en' => ['title' => 'Arab & International Broadcasting Union Summits', 'caption' => 'International partnership forums and union summits.'],
+                'fr' => ['title' => 'Sommets des unions audiovisuelles partenaires', 'caption' => 'Forums et réunions de coopération internationale.'],
+            ],
+            'studio' => [
+                'uuid' => '00000000-0000-4000-8000-000000000014',
+                'path' => 'images/editorial/program-studio.webp',
+                'filename' => 'program-studio.webp',
+                'w' => 1440,
+                'h' => 810,
+                'size' => 76000,
+                'ar' => ['title' => 'أستوديوهات الإنتاج التلفزيوني والإذاعي والتبادل البرامجي', 'caption' => 'التعاون الإنتاجي وتطوير المشاريع البرامجية المشتركة.'],
+                'en' => ['title' => 'Television & Radio Production Studio', 'caption' => 'Program exchange and co-production studio infrastructure.'],
+                'fr' => ['title' => 'Studio de production et coproduction TV et radio', 'caption' => 'Infrastructure de production et d’échange de programmes.'],
+            ],
             'ar' => [
                 'uuid' => '00000000-0000-4000-8000-000000000001',
                 'path' => 'images/brand/asbu-logo-ar.png',
@@ -55,6 +99,50 @@ class AsbuInstitutionalSeeder extends Seeder
                 'w' => 445,
                 'h' => 154,
                 'size' => 102030,
+                'hero-hub' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000011',
+                    'path' => 'images/editorial/hero-broadcast-hub.webp',
+                    'filename' => 'hero-broadcast-hub.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 120000,
+                    'ar' => ['title' => 'غرفة التحكم والتنسيق الإخباري والربط الرقمي', 'caption' => 'بيئة التنسيق الإخباري والربط الرقمي على مدار الساعة.'],
+                    'en' => ['title' => 'Newsroom Control & Global Coordination Hub', 'caption' => '24/7 broadcast newsroom and coordination operations.'],
+                    'fr' => ['title' => 'Salle de contrôle et coordination numérique mondiale', 'caption' => 'Coordination éditoriale et diffusion numérique 24/7.'],
+                ],
+                'tech-menos' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000012',
+                    'path' => 'images/editorial/tech-menos-cloud.webp',
+                    'filename' => 'tech-menos-cloud.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 93000,
+                    'ar' => ['title' => 'البنية الساتلية ومحطات التبادل السحابي (MENOS & ASBU Cloud)', 'caption' => 'منظومات التبادل الساتلي والسحابي لدى المركز.'],
+                    'en' => ['title' => 'Satellite Uplink & ASBU Cloud Infrastructure', 'caption' => 'Satellite and cloud broadcast exchange infrastructure.'],
+                    'fr' => ['title' => 'Infrastructure satellitaire et ASBU Cloud', 'caption' => 'Réseau satellitaire MENOS et plateforme ASBU Cloud.'],
+                ],
+                'coop-summit' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000013',
+                    'path' => 'images/editorial/cooperation-summit.webp',
+                    'filename' => 'cooperation-summit.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 94000,
+                    'ar' => ['title' => 'اجتماعات ومنتديات التعاون الإعلامي العربي والدولي', 'caption' => 'فضاء الشراكات واللقاءات المهنية مع الاتحادات الدولية.'],
+                    'en' => ['title' => 'Arab & International Broadcasting Union Summits', 'caption' => 'International partnership forums and union summits.'],
+                    'fr' => ['title' => 'Sommets des unions audiovisuelles partenaires', 'caption' => 'Forums et réunions de coopération internationale.'],
+                ],
+                'studio' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000014',
+                    'path' => 'images/editorial/program-studio.webp',
+                    'filename' => 'program-studio.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 76000,
+                    'ar' => ['title' => 'أستوديوهات الإنتاج التلفزيوني والإذاعي والتبادل البرامجي', 'caption' => 'التعاون الإنتاجي وتطوير المشاريع البرامجية المشتركة.'],
+                    'en' => ['title' => 'Television & Radio Production Studio', 'caption' => 'Program exchange and co-production studio infrastructure.'],
+                    'fr' => ['title' => 'Studio de production et coproduction TV et radio', 'caption' => 'Infrastructure de production et d’échange de programmes.'],
+                ],
                 'ar' => ['title' => 'الهوية الرسمية للمركز العربي لتبادل الأخبار والبرامج (العربية)', 'caption' => 'مادة مصرح بنشرها — الهوية المؤسسية المعتمدة.'],
                 'en' => ['title' => 'Official ASBU Center Identity Banner (Arabic)', 'caption' => 'Cleared institutional asset — Official ASBU Center identity.'],
                 'fr' => ['title' => 'Identité officielle du Centre ASBU (Arabe)', 'caption' => 'Élément institutionnel autorisé — Identité officielle du Centre ASBU.'],
@@ -66,6 +154,50 @@ class AsbuInstitutionalSeeder extends Seeder
                 'w' => 836,
                 'h' => 288,
                 'size' => 269578,
+                'hero-hub' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000011',
+                    'path' => 'images/editorial/hero-broadcast-hub.webp',
+                    'filename' => 'hero-broadcast-hub.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 120000,
+                    'ar' => ['title' => 'غرفة التحكم والتنسيق الإخباري والربط الرقمي', 'caption' => 'بيئة التنسيق الإخباري والربط الرقمي على مدار الساعة.'],
+                    'en' => ['title' => 'Newsroom Control & Global Coordination Hub', 'caption' => '24/7 broadcast newsroom and coordination operations.'],
+                    'fr' => ['title' => 'Salle de contrôle et coordination numérique mondiale', 'caption' => 'Coordination éditoriale et diffusion numérique 24/7.'],
+                ],
+                'tech-menos' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000012',
+                    'path' => 'images/editorial/tech-menos-cloud.webp',
+                    'filename' => 'tech-menos-cloud.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 93000,
+                    'ar' => ['title' => 'البنية الساتلية ومحطات التبادل السحابي (MENOS & ASBU Cloud)', 'caption' => 'منظومات التبادل الساتلي والسحابي لدى المركز.'],
+                    'en' => ['title' => 'Satellite Uplink & ASBU Cloud Infrastructure', 'caption' => 'Satellite and cloud broadcast exchange infrastructure.'],
+                    'fr' => ['title' => 'Infrastructure satellitaire et ASBU Cloud', 'caption' => 'Réseau satellitaire MENOS et plateforme ASBU Cloud.'],
+                ],
+                'coop-summit' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000013',
+                    'path' => 'images/editorial/cooperation-summit.webp',
+                    'filename' => 'cooperation-summit.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 94000,
+                    'ar' => ['title' => 'اجتماعات ومنتديات التعاون الإعلامي العربي والدولي', 'caption' => 'فضاء الشراكات واللقاءات المهنية مع الاتحادات الدولية.'],
+                    'en' => ['title' => 'Arab & International Broadcasting Union Summits', 'caption' => 'International partnership forums and union summits.'],
+                    'fr' => ['title' => 'Sommets des unions audiovisuelles partenaires', 'caption' => 'Forums et réunions de coopération internationale.'],
+                ],
+                'studio' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000014',
+                    'path' => 'images/editorial/program-studio.webp',
+                    'filename' => 'program-studio.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 76000,
+                    'ar' => ['title' => 'أستوديوهات الإنتاج التلفزيوني والإذاعي والتبادل البرامجي', 'caption' => 'التعاون الإنتاجي وتطوير المشاريع البرامجية المشتركة.'],
+                    'en' => ['title' => 'Television & Radio Production Studio', 'caption' => 'Program exchange and co-production studio infrastructure.'],
+                    'fr' => ['title' => 'Studio de production et coproduction TV et radio', 'caption' => 'Infrastructure de production et d’échange de programmes.'],
+                ],
                 'ar' => ['title' => 'الهوية الرسمية للمركز العربي لتبادل الأخبار والبرامج (الإنجليزية)', 'caption' => 'مادة مصرح بنشرها — النسخة المعتمدة باللغة الإنجليزية.'],
                 'en' => ['title' => 'Official ASBU Center Identity Banner (English)', 'caption' => 'Cleared institutional asset — Official English banner.'],
                 'fr' => ['title' => 'Identité officielle du Centre ASBU (Anglais)', 'caption' => 'Élément institutionnel autorisé — Version anglaise officielle.'],
@@ -77,6 +209,50 @@ class AsbuInstitutionalSeeder extends Seeder
                 'w' => 128,
                 'h' => 128,
                 'size' => 28000,
+                'hero-hub' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000011',
+                    'path' => 'images/editorial/hero-broadcast-hub.webp',
+                    'filename' => 'hero-broadcast-hub.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 120000,
+                    'ar' => ['title' => 'غرفة التحكم والتنسيق الإخباري والربط الرقمي', 'caption' => 'بيئة التنسيق الإخباري والربط الرقمي على مدار الساعة.'],
+                    'en' => ['title' => 'Newsroom Control & Global Coordination Hub', 'caption' => '24/7 broadcast newsroom and coordination operations.'],
+                    'fr' => ['title' => 'Salle de contrôle et coordination numérique mondiale', 'caption' => 'Coordination éditoriale et diffusion numérique 24/7.'],
+                ],
+                'tech-menos' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000012',
+                    'path' => 'images/editorial/tech-menos-cloud.webp',
+                    'filename' => 'tech-menos-cloud.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 93000,
+                    'ar' => ['title' => 'البنية الساتلية ومحطات التبادل السحابي (MENOS & ASBU Cloud)', 'caption' => 'منظومات التبادل الساتلي والسحابي لدى المركز.'],
+                    'en' => ['title' => 'Satellite Uplink & ASBU Cloud Infrastructure', 'caption' => 'Satellite and cloud broadcast exchange infrastructure.'],
+                    'fr' => ['title' => 'Infrastructure satellitaire et ASBU Cloud', 'caption' => 'Réseau satellitaire MENOS et plateforme ASBU Cloud.'],
+                ],
+                'coop-summit' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000013',
+                    'path' => 'images/editorial/cooperation-summit.webp',
+                    'filename' => 'cooperation-summit.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 94000,
+                    'ar' => ['title' => 'اجتماعات ومنتديات التعاون الإعلامي العربي والدولي', 'caption' => 'فضاء الشراكات واللقاءات المهنية مع الاتحادات الدولية.'],
+                    'en' => ['title' => 'Arab & International Broadcasting Union Summits', 'caption' => 'International partnership forums and union summits.'],
+                    'fr' => ['title' => 'Sommets des unions audiovisuelles partenaires', 'caption' => 'Forums et réunions de coopération internationale.'],
+                ],
+                'studio' => [
+                    'uuid' => '00000000-0000-4000-8000-000000000014',
+                    'path' => 'images/editorial/program-studio.webp',
+                    'filename' => 'program-studio.webp',
+                    'w' => 1440,
+                    'h' => 810,
+                    'size' => 76000,
+                    'ar' => ['title' => 'أستوديوهات الإنتاج التلفزيوني والإذاعي والتبادل البرامجي', 'caption' => 'التعاون الإنتاجي وتطوير المشاريع البرامجية المشتركة.'],
+                    'en' => ['title' => 'Television & Radio Production Studio', 'caption' => 'Program exchange and co-production studio infrastructure.'],
+                    'fr' => ['title' => 'Studio de production et coproduction TV et radio', 'caption' => 'Infrastructure de production et d’échange de programmes.'],
+                ],
                 'ar' => ['title' => 'الشعار الدائري المعتمد لاتحاد إذاعات الدول العربية', 'caption' => 'مادة مصرح بنشرها — رمز الانتماء المؤسسي لجامعة الدول العربية واتحاد إذاعات الدول العربية.'],
                 'en' => ['title' => 'Official Arab States Broadcasting Union Emblem', 'caption' => 'Cleared institutional asset — Official ASBU emblem.'],
                 'fr' => ['title' => 'Emblème officiel de l’Union de Radiodiffusion des États Arabes', 'caption' => 'Élément institutionnel autorisé — Emblème officiel de l’ASBU.'],
@@ -99,8 +275,8 @@ class AsbuInstitutionalSeeder extends Seeder
                     'cleared_at' => now(),
                     'original_filename' => $item['filename'],
                     'storage_path' => $item['path'],
-                    'mime_type' => 'image/png',
-                    'extension' => 'png',
+                    'mime_type' => str_ends_with($item['filename'], '.webp') ? 'image/webp' : 'image/png',
+                    'extension' => str_ends_with($item['filename'], '.webp') ? 'webp' : 'png',
                     'size_bytes' => $item['size'],
                     'width' => $item['w'],
                     'height' => $item['h'],
@@ -129,9 +305,10 @@ class AsbuInstitutionalSeeder extends Seeder
         );
 
         $gallery->items()->sync([
-            $models['ar']->id => ['sort_order' => 1],
-            $models['en']->id => ['sort_order' => 2],
-            $models['emblem']->id => ['sort_order' => 3],
+            $models['hero-hub']->id => ['sort_order' => 1],
+            $models['tech-menos']->id => ['sort_order' => 2],
+            $models['coop-summit']->id => ['sort_order' => 3],
+            $models['studio']->id => ['sort_order' => 4],
         ]);
 
         return $models;
@@ -172,16 +349,21 @@ class AsbuInstitutionalSeeder extends Seeder
         }
     }
 
-    private function seedArticles(User $admin, Media $emblem, InstitutionalShowcaseService $showcase): void
+    /**
+     * @param  array<string, Media>  $mediaMap
+     */
+    private function seedArticles(User $admin, array $mediaMap, InstitutionalShowcaseService $showcase): void
     {
         $arArticles = $showcase->articles('ar');
         $enArticles = $showcase->articles('en');
         $frArticles = $showcase->articles('fr');
+        $mediaKeys = ['hero-hub', 'tech-menos', 'coop-summit'];
 
         foreach ($arArticles as $idx => $ar) {
             $en = $enArticles[$idx];
             $fr = $frArticles[$idx];
             $category = Category::query()->where('code', $ar['categoryKey'])->first();
+            $featuredMedia = $mediaMap[$mediaKeys[$idx] ?? 'hero-hub'] ?? $mediaMap['emblem'];
 
             $article = Article::query()->updateOrCreate(
                 ['uuid' => sprintf('10000000-0000-4000-8000-%012d', $ar['id'])],
@@ -190,7 +372,7 @@ class AsbuInstitutionalSeeder extends Seeder
                     'author_id' => $admin->id,
                     'reviewer_id' => $admin->id,
                     'approver_id' => $admin->id,
-                    'featured_media_id' => $emblem->id,
+                    'featured_media_id' => $featuredMedia->id,
                     'status' => Article::STATUS_PUBLISHED,
                     'content_scope' => 'institutional_news',
                     'is_featured' => $ar['isFeatured'],
