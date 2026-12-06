@@ -55,7 +55,8 @@ const activeTab = ref(props.systems[0]?.code ?? 'asbu-cloud');
             v-for="sys in systems"
             v-show="activeTab === sys.code"
             :key="`panel-${sys.code}`"
-            class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-asbu-surface-dark"
+            v-reveal
+            class="asbu-glass rounded-2xl p-6 sm:p-8"
         >
             <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-asbu-primary/10 px-3 py-1 text-xs font-semibold text-asbu-primary dark:bg-sky-900/40 dark:text-sky-300">
                 <Cpu class="h-4 w-4" />
@@ -86,9 +87,10 @@ const activeTab = ref(props.systems[0]?.code ?? 'asbu-cloud');
 
             <div class="grid gap-5 md:grid-cols-3">
                 <div
-                    v-for="item in innovation"
+                    v-for="(item, idx) in innovation"
                     :key="item.slug"
-                    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark"
+                    v-reveal="{ delay: idx * 90 }"
+                    class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60"
                 >
                     <div class="mb-3 inline-flex items-center gap-1.5 rounded-full bg-asbu-gold/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
                         <Sparkles class="h-3.5 w-3.5" />

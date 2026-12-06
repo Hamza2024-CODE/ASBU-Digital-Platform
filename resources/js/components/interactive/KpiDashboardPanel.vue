@@ -21,7 +21,7 @@ function barHeight(value: number, series: number[]): number {
             v-for="(item, index) in indicators"
             :key="item.code"
             v-reveal="{ delay: index * 100, variant: 'scale' }"
-            class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-md dark:border-slate-800 dark:bg-asbu-surface-dark"
+            class="asbu-glass flex flex-col justify-between rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-asbu-gold/60 hover:shadow-xl"
         >
             <div>
                 <div class="mb-3 flex items-center justify-between gap-2">

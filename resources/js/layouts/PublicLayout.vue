@@ -45,7 +45,7 @@ function isActive(href: string): boolean {
 </script>
 
 <template>
-    <div class="min-h-screen flex flex-col bg-asbu-bg text-slate-900 dark:bg-asbu-dark dark:text-slate-100">
+    <div class="asbu-ambient-canvas min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
         <a
             href="#main-content"
             class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-asbu-primary focus:px-4 focus:py-2 focus:text-white"
@@ -123,8 +123,8 @@ function isActive(href: string): boolean {
             </div>
         </div>
 
-        <!-- Main Institutional Masthead -->
-        <header class="no-print sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 shadow-xs backdrop-blur dark:border-slate-800 dark:bg-asbu-surface-dark/95">
+        <!-- Main Institutional Masthead (Frosted Glass) -->
+        <header class="no-print sticky top-0 z-40 border-b border-white/60 bg-white/78 shadow-xs backdrop-blur-xl dark:border-white/10 dark:bg-[#0E1A2B]/80">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
                 <Link :href="pathFor('')" class="flex items-center gap-3.5">
                     <div class="rounded-lg bg-white px-2 py-1 dark:shadow-sm">
@@ -256,7 +256,7 @@ function isActive(href: string): boolean {
                         <ul class="space-y-2 text-xs text-slate-300">
                             <li class="flex items-center gap-2">
                                 <MapPin class="h-4 w-4 shrink-0 text-asbu-gold" />
-                                <span>Algiers (HQ since 1987)</span>
+                                <span>مركز بوشاوي – مؤسسة البث الجزائري (Algiers)</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <Phone class="h-4 w-4 shrink-0 text-asbu-gold" />

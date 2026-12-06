@@ -31,9 +31,10 @@ const { pick } = useLocale();
 
         <div class="grid gap-6 md:grid-cols-3">
             <div
-                v-for="group in nav.sections"
+                v-for="(group, idx) in nav.sections"
                 :key="group.key"
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark"
+                v-reveal="{ delay: idx * 80 }"
+                class="asbu-glass rounded-2xl p-6"
             >
                 <div class="mb-4 flex items-center gap-2 text-sm font-bold text-asbu-primary dark:text-sky-400">
                     <Network class="h-4 w-4" />
@@ -52,7 +53,7 @@ const { pick } = useLocale();
             </div>
         </div>
 
-        <div class="mt-8 rounded-2xl border border-asbu-primary/20 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
+        <div v-reveal="{ delay: 120 }" class="asbu-glass mt-8 rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <Shield class="h-6 w-6 text-asbu-primary dark:text-sky-400" />

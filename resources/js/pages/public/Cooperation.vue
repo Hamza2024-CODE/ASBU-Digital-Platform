@@ -34,8 +34,8 @@ const { pick } = useLocale();
         <InteractiveCooperationMap :nodes="nodes" />
 
         <div class="mt-12 grid gap-6 md:grid-cols-2">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
-                <Building2 class="mb-3 h-6 w-6 text-asbu-primary dark:text-sky-400" />
+            <div v-reveal="{ delay: 0 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">
+                <Building2 class="mb-3 h-6 w-6 text-asbu-primary dark:text-asbu-gold" />
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">
                     {{ pick({ ar: 'الهيئات الإذاعية والتلفزيونية العربية الأعضاء', en: 'Arab Member Broadcasters', fr: 'Organismes membres arabes' }) }}
                 </h3>
@@ -44,7 +44,7 @@ const { pick } = useLocale();
                 </p>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
+            <div v-reveal="{ delay: 90 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">
                 <Handshake class="mb-3 h-6 w-6 text-asbu-gold" />
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">
                     {{ pick({ ar: 'الاتحادات والمنظمات الدولية الشريكة', en: 'Partner International Unions', fr: 'Unions internationales partenaires' }) }}

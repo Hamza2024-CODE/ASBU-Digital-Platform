@@ -12,7 +12,7 @@
     --color-asbu-primary-dark: #5C82BC;
     --color-asbu-secondary: #395789;
     --color-asbu-gold: #C4A462;
-    --color-asbu-bg: #F6F7F9;
+    --color-asbu-bg: #EEF2F7;
     --color-asbu-dark: #0A1320;
     --color-asbu-surface-dark: #111E33;
 }
@@ -25,6 +25,54 @@
     html[dir='ltr'] body {
         font-family: 'Plus Jakarta Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
     }
+}
+
+/* Ambient Glassmorphism Backdrop Mesh */
+.asbu-ambient-canvas {
+    background-color: #eef2f7;
+    background-image:
+        radial-gradient(at 14% 12%, rgba(57, 87, 137, 0.14) 0px, transparent 48%),
+        radial-gradient(at 88% 24%, rgba(196, 164, 98, 0.14) 0px, transparent 44%),
+        radial-gradient(at 52% 80%, rgba(27, 54, 93, 0.1) 0px, transparent 52%);
+}
+
+.dark .asbu-ambient-canvas {
+    background-color: #0a1320;
+    background-image:
+        radial-gradient(at 14% 12%, rgba(57, 87, 137, 0.28) 0px, transparent 50%),
+        radial-gradient(at 88% 24%, rgba(196, 164, 98, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 82%, rgba(27, 54, 93, 0.25) 0px, transparent 55%);
+}
+
+/* Frosted Glassmorphic Cards */
+.asbu-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+        0 10px 32px -10px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.dark .asbu-glass {
+    background: rgba(17, 30, 51, 0.68);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 14px 36px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.asbu-glass-hero {
+    background: rgba(11, 22, 38, 0.56);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+        0 20px 44px -14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 /* Scroll Reveal Animations */

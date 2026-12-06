@@ -34,10 +34,27 @@ final class InstitutionalShowcaseService
                 'fr' => 'Passerelle d’échange d’informations et de programmes entre organismes arabes et internationaux via MENOS, ASBU Cloud et DTV au sein de l’ASBU.',
             ]),
             'historySummary' => $this->tr($l, [
-                'ar' => 'تأسس المركز العربي لتبادل الأخبار والبرامج سنة 1980 بقرار من الجمعية العامة لاتحاد إذاعات الدول العربية التابع لجامعة الدول العربية، واستقر مقره في الجزائر العاصمة منذ مارس 1987.',
-                'en' => 'Established in 1980 by resolution of the General Assembly of the Arab States Broadcasting Union (League of Arab States), with its headquarters in Algiers since March 1987.',
-                'fr' => 'Créé en 1980 par décision de l’Assemblée générale de l’ASBU (Ligue des États arabes), le Centre a établi son siège à Alger depuis mars 1987.',
+                'ar' => 'تأسس المركز العربي لتبادل الأخبار والبرامج سنة 1980 بقرار من الجمعية العامة لاتحاد إذاعات الدول العربية التابع لجامعة الدول العربية، وأصبح مقره في الجزائر (مركز بوشاوي – مؤسسة البث الجزائري) منذ مارس 1987.',
+                'en' => 'Established in 1980 by resolution of the General Assembly of the Arab States Broadcasting Union (League of Arab States), with its headquarters in Algiers (Bouchaoui Center – Algerian Broadcasting Corporation TDA) since March 1987.',
+                'fr' => 'Créé en 1980 par décision de l’Assemblée générale de l’ASBU (Ligue des États arabes), le Centre a établi son siège à Alger (Centre de Bouchaoui – TDA) depuis mars 1987.',
             ]),
+            'director' => [
+                'name' => $this->tr($l, [
+                    'ar' => 'محسن كريم سليماني',
+                    'en' => 'Mohsen Karim Slimani',
+                    'fr' => 'Mohsen Karim Slimani',
+                ]),
+                'title' => $this->tr($l, [
+                    'ar' => 'مدير المركز العربي لتبادل الأخبار والبرامج',
+                    'en' => 'Director of the Arab News and Programs Exchange Center',
+                    'fr' => 'Directeur du Centre Arabe d’Échange d’Informations et de Programmes',
+                ]),
+                'bio' => $this->tr($l, [
+                    'ar' => 'انتُخب من قبل الجمعية العامة لاتحاد إذاعات الدول العربية في تونس، وله مسيرة مهنية في الإذاعة الجزائرية شملت إدارة القناة الإذاعية الأولى وإذاعة الجزائر الدولية ورئاسة التحرير المركزي والنيابة الأولى لرئيس اللجنة الدائمة للإذاعة في الاتحاد (ملاحظة: تخضع بيانات الإدارة للتحديث الدوري من لوحة التحكم).',
+                    'en' => 'Elected by the ASBU General Assembly in Tunis, following senior editorial and broadcasting leadership across Algerian Radio including Director of Channel 1 and Radio Algeria International (note: management details are CMS-updatable).',
+                    'fr' => 'Élu par l’Assemblée générale de l’ASBU à Tunis, après un parcours de direction éditoriale et radiophonique à la Radio Algérienne (note : fiche direction éditable via le CMS).',
+                ]),
+            ],
             'mandateSummary' => $this->tr($l, [
                 'ar' => 'تعمل الدوائر الإدارية والتنسيقية والتقنية للمركز على تنظيم وإدامة ومساندة التبادلات الإخبارية والبرامجية اليومية بين الهيئات الإذاعية والتلفزيونية العربية الأعضاء، والربط مع الاتحادات والمنظمات الإعلامية الدولية.',
                 'en' => 'Through its administrative, coordination, and engineering departments, the Center organizes, sustains, and supports daily radio and television exchanges among Arab member broadcasters and international partner unions.',
@@ -62,15 +79,83 @@ final class InstitutionalShowcaseService
                 'phones' => ['(+213) 20 27 81 16', '(+213) 20 40 67 86'],
                 'email' => 'dir@asbucenter.dz',
                 'city' => $this->tr($l, [
-                    'ar' => 'الجزائر العاصمة — الجمهورية الجزائرية الديمقراطية الشعبية',
-                    'en' => 'Algiers — People’s Democratic Republic of Algeria',
-                    'fr' => 'Alger — République algérienne démocratique et populaire',
+                    'ar' => 'مركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري (TDA)، الجزائر',
+                    'en' => 'Exchange Center — Bouchaoui Center, TDA Algeria, Algiers',
+                    'fr' => 'Centre d’Échange — Centre de Bouchaoui, TDA Algérie, Alger',
                 ]),
                 'parentUnion' => $this->tr($l, [
                     'ar' => 'اتحاد إذاعات الدول العربية (ASBU)',
                     'en' => 'Arab States Broadcasting Union (ASBU)',
                     'fr' => 'Union de Radiodiffusion des États Arabes (ASBU)',
                 ]),
+                'departments' => [
+                    [
+                        'key' => 'tv-coordination',
+                        'title' => $this->tr($l, ['ar' => 'التنسيق التلفزيوني', 'en' => 'Television Coordination', 'fr' => 'Coordination Télévision']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'التنسيق التلفزيوني بمركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'TV Coordination Desk — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Coordination TV — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 40 62 92'],
+                        'email' => 'coord@asbucenter.dz',
+                    ],
+                    [
+                        'key' => 'bookings',
+                        'title' => $this->tr($l, ['ar' => 'الحجوزات (DTV)', 'en' => 'Bookings & Scheduling (DTV)', 'fr' => 'Réservations (DTV)']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'التنسيق التلفزيوني بمركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'TV Bookings Desk — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Bureau des réservations — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 40 53 92'],
+                        'email' => 'bookings@asbucenter.dz',
+                    ],
+                    [
+                        'key' => 'noc-menos',
+                        'title' => $this->tr($l, ['ar' => 'مركز تشغيل الشبكة (MENOS NOC)', 'en' => 'Network Operations Center (NOC)', 'fr' => 'Centre d’Exploitation Réseau (NOC)']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'مركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'Exchange Center — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Centre d’Échange — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 40 68 20'],
+                        'email' => 'support@asbumenos.net',
+                    ],
+                    [
+                        'key' => 'radio-exchange',
+                        'title' => $this->tr($l, ['ar' => 'التبادلات الإذاعية', 'en' => 'Radio Exchanges', 'fr' => 'Échanges Radio']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'مركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'Exchange Center — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Centre d’Échange — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 27 72 67'],
+                        'email' => 'coord.radio@asbumenos.net',
+                    ],
+                    [
+                        'key' => 'administration',
+                        'title' => $this->tr($l, ['ar' => 'الإدارة', 'en' => 'Administration', 'fr' => 'Administration']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'مركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'Exchange Center — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Centre d’Échange — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 40 50 55', '(+213) 20 40 67 86'],
+                        'email' => 'dir@asbucenter.dz',
+                    ],
+                    [
+                        'key' => 'directorate',
+                        'title' => $this->tr($l, ['ar' => 'مديرية المركز', 'en' => 'Center Directorate', 'fr' => 'Direction du Centre']),
+                        'location' => $this->tr($l, [
+                            'ar' => 'مركز التبادل — مركز بوشاوي، مؤسسة البث الجزائري، الجزائر',
+                            'en' => 'Exchange Center — Bouchaoui Center, TDA, Algiers',
+                            'fr' => 'Centre d’Échange — Centre de Bouchaoui, TDA, Alger',
+                        ]),
+                        'phones' => ['(+213) 20 27 81 16', '(+213) 20 40 67 86'],
+                        'email' => 'dir@asbucenter.dz',
+                    ],
+                ],
             ],
         ];
     }
@@ -127,19 +212,19 @@ final class InstitutionalShowcaseService
                 'code' => 'dtv',
                 'name' => 'ASBU DTV & Digital Exchange',
                 'tag' => $this->tr($l, [
-                    'ar' => 'منصة التلفزيون والخدمات الرقمية',
-                    'en' => 'Digital TV & Exchange Solutions',
-                    'fr' => 'Télévision Numérique & Solutions',
+                    'ar' => 'منصة التلفزيون والخدمات الرقمية والحجوزات',
+                    'en' => 'HDTV Satellite Channels & DTV Booking',
+                    'fr' => 'Chaînes HDTV & Réservations DTV',
                 ]),
                 'summary' => $this->tr($l, [
-                    'ar' => 'منصة الاتحاد للتلفزيون الرقمي DTV والحلول التكنولوجية الداعمة لتبادل البرامج والإنتاج المشترك وتحسين الجودة والمعايير الفنية.',
-                    'en' => 'ASBU Digital Television (DTV) platform and engineering solutions enabling program exchanges, co-production workflows, and technical standards alignment.',
-                    'fr' => 'Plateforme de télévision numérique DTV de l’ASBU et solutions d’ingénierie soutenant les échanges de programmes et la coproduction.',
+                    'ar' => 'منصة الاتحاد للتلفزيون الرقمي DTV وقنوات التبادل عالية الدقة HDTV عبر أقمار عرب سات ويوتلسات، مدعومة بتطبيق حجز المواعيد والخدمات التلفزيونية الرقمية (DTV Booking) وواجهات ASBU Exchanges on the WEB.',
+                    'en' => 'ASBU Digital Television (DTV) platform offering HDTV exchange channels across Arabsat and Eutelsat satellites, backed by the DTV Booking Request Web App and ASBU Exchanges on the WEB.',
+                    'fr' => 'Plateforme de télévision numérique DTV offrant des canaux HDTV sur Arabsat et Eutelsat, soutenue par l’application web de réservation DTV et ASBU Exchanges on the WEB.',
                 ]),
                 'capabilities' => $this->tr($l, [
-                    'ar' => ['توحيد المعايير التقنية للتبادل السمعي البصري', 'دعم تغطيات المؤتمرات والفعاليات الكبرى', 'تحديث مستمر للأنظمة السحابية والرقمية'],
-                    'en' => ['Technical broadcast standards alignment', 'Support for major regional & international events', 'Continuous modernization toward IP and cloud delivery'],
-                    'fr' => ['Harmonisation des normes techniques audiovisuelles', 'Appui aux grands événements régionaux et internationaux', 'Modernisation continue vers la diffusion IP et cloud'],
+                    'ar' => ['قنوات تبادل تلفزيوني رقمية HD/SD عبر عرب سات ويوتلسات', 'نظام حجز المواعيد والخدمات DTV Booking', 'واجهات التبادل الإذاعي والتلفزيوني عبر الويب'],
+                    'en' => ['HD/SD digital exchange channels on Arabsat & Eutelsat', 'DTV Booking Request Web Application workflow', 'Web-based Radio & TV Exchange coordination interface'],
+                    'fr' => ['Canaux numériques HD/SD sur Arabsat & Eutelsat', 'Application web de réservation DTV Booking', 'Interface web de coordination des échanges radio & TV'],
                 ]),
             ],
         ];

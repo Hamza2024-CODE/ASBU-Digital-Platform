@@ -40,6 +40,14 @@ export interface BrandingProps {
     };
 }
 
+export interface ContactDepartment {
+    key: string;
+    title: string;
+    location: string;
+    phones: string[];
+    email: string;
+}
+
 export interface InstitutionalProfile {
     foundedYear: number;
     algiersHqYear: string;
@@ -51,11 +59,17 @@ export interface InstitutionalProfile {
     vision: string;
     mission: string;
     rightsPolicyNotice: string;
+    director: {
+        name: string;
+        title: string;
+        bio: string;
+    };
     contact: {
         phones: string[];
         email: string;
         city: string;
         parentUnion: string;
+        departments: ContactDepartment[];
     };
 }
 

@@ -94,6 +94,22 @@ class PortalRoutesTest extends TestCase
         $this->assertStringContainsString("'/mfa'", $sw);
     }
 
+    public function test_contact_page_shares_all_six_official_asbu_departments(): void
+    {
+        $this->get('/ar/contact')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/Contact')
+                ->has('profile.contact.departments', 6)
+                ->where('profile.contact.departments.0.email', 'coord@asbucenter.dz')
+                ->where('profile.contact.departments.1.email', 'bookings@asbucenter.dz')
+                ->where('profile.contact.departments.2.email', 'support@asbumenos.net')
+                ->where('profile.contact.departments.3.email', 'coord.radio@asbumenos.net')
+                ->where('profile.contact.departments.4.email', 'dir@asbucenter.dz')
+                ->where('profile.contact.departments.5.email', 'dir@asbucenter.dz')
+            );
+    }
+
     public function test_contact_form_validates_and_persists_inquiry(): void
     {
         $this->post('/ar/contact', [

@@ -35,8 +35,8 @@ const { pick } = useLocale();
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
-                <Film class="mb-3 h-6 w-6 text-asbu-primary dark:text-sky-400" />
+            <div v-reveal="{ delay: 0 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">
+                <Film class="mb-3 h-6 w-6 text-asbu-primary dark:text-asbu-gold" />
                 <h3 class="font-bold text-slate-900 dark:text-white">
                     {{ pick({ ar: 'مجالات تبادل البرامج', en: 'Program Exchange Domains', fr: 'Domaines d’échange' }) }}
                 </h3>
@@ -45,8 +45,8 @@ const { pick } = useLocale();
                 </p>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
-                <Users2 class="mb-3 h-6 w-6 text-asbu-primary dark:text-sky-400" />
+            <div v-reveal="{ delay: 80 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">
+                <Users2 class="mb-3 h-6 w-6 text-asbu-primary dark:text-asbu-gold" />
                 <h3 class="font-bold text-slate-900 dark:text-white">
                     {{ pick({ ar: 'التعاون الإنتاجي المشترك', en: 'Co-Production Cooperation', fr: 'Coopération en coproduction' }) }}
                 </h3>
@@ -55,7 +55,7 @@ const { pick } = useLocale();
                 </p>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
+            <div v-reveal="{ delay: 160 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">
                 <Layers class="mb-3 h-6 w-6 text-asbu-gold" />
                 <h3 class="font-bold text-slate-900 dark:text-white">
                     {{ pick({ ar: 'المشاريع المنجزة والجارية', en: 'Completed & Active Initiatives', fr: 'Projets réalisés et en cours' }) }}

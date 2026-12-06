@@ -53,9 +53,10 @@ const filteredPublications = computed(() => {
 
         <div class="grid gap-5 md:grid-cols-2">
             <div
-                v-for="pub in filteredPublications"
+                v-for="(pub, idx) in filteredPublications"
                 :key="pub.id"
-                class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-asbu-surface-dark"
+                v-reveal="{ delay: idx * 80 }"
+                class="asbu-glass flex items-start gap-4 rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60"
             >
                 <div class="rounded-xl bg-asbu-primary/10 p-3 text-asbu-primary dark:bg-sky-900/40 dark:text-sky-300">
                     <FileText class="h-6 w-6" />

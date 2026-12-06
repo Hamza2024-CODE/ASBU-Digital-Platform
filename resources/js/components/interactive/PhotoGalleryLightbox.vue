@@ -46,7 +46,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                 :key="item.id"
                 v-reveal="{ delay: idx * 90 }"
                 type="button"
-                class="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-start shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+                class="asbu-glass group overflow-hidden rounded-2xl text-start transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
                 @click="activeIndex = idx"
             >
                 <div class="relative h-48 overflow-hidden bg-slate-900">

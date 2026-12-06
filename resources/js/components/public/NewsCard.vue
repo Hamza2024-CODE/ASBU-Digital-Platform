@@ -14,7 +14,7 @@ const { dir, dict, pathFor } = useLocale();
 <template>
     <article
         v-reveal
-        class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/50 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+        class="asbu-glass group flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
     >
         <div class="relative h-52 overflow-hidden bg-slate-900">
             <img

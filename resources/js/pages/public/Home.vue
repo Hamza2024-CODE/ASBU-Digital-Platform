@@ -98,7 +98,7 @@ const { dir, dict, pathFor, pick } = useLocale();
 
             <!-- Institutional Facts Glass Card -->
             <div v-reveal="{ delay: 140, variant: 'scale' }" class="lg:col-span-4">
-                <div class="rounded-2xl border border-white/20 bg-[#0B1626]/80 p-6 shadow-2xl backdrop-blur-md">
+                <div class="asbu-glass-hero rounded-2xl p-6">
                     <div class="mb-4 flex items-center gap-3.5 border-b border-white/15 pb-4">
                         <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-14 w-14 rounded-xl bg-white p-1.5" />
                         <div>
@@ -131,7 +131,7 @@ const { dir, dict, pathFor, pick } = useLocale();
             <Link
                 v-reveal="{ delay: 0 }"
                 :href="pathFor('news-exchange')"
-                class="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/hero-broadcast-hub.webp" alt="News Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -151,7 +151,7 @@ const { dir, dict, pathFor, pick } = useLocale();
             <Link
                 v-reveal="{ delay: 90 }"
                 :href="pathFor('program-exchange')"
-                class="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/program-studio.webp" alt="Program Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -171,7 +171,7 @@ const { dir, dict, pathFor, pick } = useLocale();
             <Link
                 v-reveal="{ delay: 180 }"
                 :href="pathFor('technical-services')"
-                class="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU Cloud and MENOS" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -191,7 +191,7 @@ const { dir, dict, pathFor, pick } = useLocale();
             <Link
                 v-reveal="{ delay: 270 }"
                 :href="pathFor('cooperation')"
-                class="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-asbu-secondary/60 hover:shadow-lg dark:border-slate-800 dark:bg-asbu-surface-dark"
+                class="asbu-glass group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-asbu-gold/60 hover:shadow-xl"
             >
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/cooperation-summit.webp" alt="Arab and Global Cooperation" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -240,7 +240,7 @@ const { dir, dict, pathFor, pick } = useLocale();
     </section>
 
     <!-- Center KPIs & Indicators Strip -->
-    <section class="border-y border-slate-200/80 bg-white py-14 dark:border-slate-800 dark:bg-slate-900/40">
+    <section class="border-y border-white/50 bg-white/30 py-14 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div v-reveal>
                 <SectionHeader
@@ -274,7 +274,7 @@ const { dir, dict, pathFor, pick } = useLocale();
     </section>
 
     <!-- Institutional Photo Gallery Showcase -->
-    <section class="border-y border-slate-200/80 bg-white py-14 dark:border-slate-800 dark:bg-slate-900/30">
+    <section class="border-y border-white/50 bg-white/30 py-14 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div v-reveal>
                 <SectionHeader
@@ -326,7 +326,7 @@ const { dir, dict, pathFor, pick } = useLocale();
                     v-for="(pub, pIdx) in publications"
                     :key="pub.id"
                     v-reveal="{ delay: pIdx * 100 }"
-                    class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-asbu-secondary/50 dark:border-slate-800 dark:bg-asbu-surface-dark"
+                    class="asbu-glass flex items-start gap-4 rounded-2xl p-5 transition hover:-translate-y-1 hover:border-asbu-gold/60 hover:shadow-lg"
                 >
                     <div class="rounded-xl bg-asbu-primary/10 p-3 text-asbu-primary dark:bg-sky-900/40 dark:text-asbu-gold">
                         <FileText class="h-6 w-6" />

@@ -25,7 +25,7 @@ const activeNode = computed(
 </script>
 
 <template>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-asbu-surface-dark">
+    <div class="asbu-glass rounded-2xl p-5 sm:p-6">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
                 <Globe2 class="h-5 w-5 text-asbu-primary dark:text-sky-400" />
