@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
 import {
     Radio,
     Tv,
@@ -10,11 +11,16 @@ import {
     FileText,
     FileDown,
     Building2,
+    Search,
+    Newspaper,
+    Trophy,
+    Globe,
 } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
 import NewsCard from '@/components/public/NewsCard.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
+import AsbuNewsTicker from '@/components/public/AsbuNewsTicker.vue';
 import KpiDashboardPanel from '@/components/interactive/KpiDashboardPanel.vue';
 import InteractiveCooperationMap from '@/components/interactive/InteractiveCooperationMap.vue';
 import MediaCalendarWidget from '@/components/interactive/MediaCalendarWidget.vue';
@@ -29,12 +35,14 @@ import type {
     InstitutionalProfile,
     PublicationItem,
     TechnicalSystemItem,
+    TickerFeed,
 } from '@/types/portal';
 
 defineOptions({ layout: PublicLayout });
 
 defineProps<{
     profile: InstitutionalProfile;
+    ticker: TickerFeed;
     articles: ArticleItem[];
     indicators: IndicatorMetric[];
     systems: TechnicalSystemItem[];
@@ -45,86 +53,221 @@ defineProps<{
 }>();
 
 const { dir, dict, pathFor, pick } = useLocale();
+const heroSearch = ref('');
+const quickRibbonMode = ref<'stats' | 'services'>('stats');
+
+function submitHeroSearch(): void {
+    const q = heroSearch.value.trim();
+    router.get(pathFor('search'), q ? { q } : {});
+}
 </script>
 
 <template>
     <Head :title="profile.heroTitle" />
 
-    <!-- Cinematic Photographic Hero Showcase -->
-    <section class="relative overflow-hidden bg-[#0A1320] text-white">
+    <!-- Full-Bleed Atmospheric Hero with Overlay Navbar Space, Centered Search & Organic Wave -->
+    <section class="relative flex min-h-[580px] flex-col justify-center overflow-hidden bg-[#07111E] text-white sm:min-h-[650px]">
         <img
             src="/images/editorial/hero-broadcast-hub.webp"
             :alt="profile.heroTitle"
-            class="absolute inset-0 h-full w-full object-cover object-center opacity-50 transition-transform duration-1000"
+            class="absolute inset-0 h-full w-full object-cover object-center opacity-60 transition-transform duration-1000"
         />
         <div
-            class="absolute inset-0 bg-gradient-to-t from-[#0A1320] via-[#0B1626]/75 to-[#0B1626]/55"
+            class="absolute inset-0 bg-gradient-to-b from-[#07111E]/75 via-[#0B1626]/45 to-[#07111E]/75"
             aria-hidden="true"
         ></div>
 
-        <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8">
-            <div v-reveal class="lg:col-span-8">
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-asbu-gold/50 bg-[#0B1626]/70 px-4 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-md">
-                    <span class="h-2 w-2 rounded-full bg-asbu-gold"></span>
-                    <span>{{ profile.heroEyebrow }}</span>
-                </div>
-
-                <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[52px]">
-                    {{ profile.heroTitle }}
-                </h1>
-
-                <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                    {{ profile.heroSubtitle }}
-                </p>
-
-                <div class="mt-8 flex flex-wrap gap-3.5">
-                    <Link
-                        :href="pathFor('technical-services')"
-                        class="inline-flex items-center gap-2 rounded-xl bg-asbu-gold px-6 py-3 text-sm font-extrabold text-[#0B1626] shadow-md transition hover:bg-amber-200"
-                    >
-                        <span>{{ dict.explorePlatform }}</span>
-                        <ArrowLeft v-if="dir === 'rtl'" class="h-4 w-4" />
-                        <ArrowRight v-else class="h-4 w-4" />
-                    </Link>
-
-                    <Link
-                        :href="pathFor('about')"
-                        class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-                    >
-                        <Building2 class="h-4 w-4" />
-                        <span>{{ pick({ ar: 'التعريف بالمركز', en: 'About the Center', fr: 'À propos du Centre' }) }}</span>
-                    </Link>
-                </div>
+        <!-- Centered Headline & Frosted Glass Search Input (Above the Wave) -->
+        <div class="relative z-10 mx-auto w-full max-w-4xl px-4 pb-32 pt-40 text-center sm:px-6 sm:pb-40 sm:pt-48 lg:px-8">
+            <div v-reveal class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0B1626]/50 px-4 py-1 text-xs font-bold tracking-wider uppercase text-amber-200 backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-asbu-gold"></span>
+                <span>{{ profile.heroEyebrow }}</span>
             </div>
 
-            <!-- Institutional Facts Glass Card -->
-            <div v-reveal="{ delay: 140, variant: 'scale' }" class="lg:col-span-4">
-                <div class="asbu-glass-hero rounded-2xl p-6">
-                    <div class="mb-4 flex items-center gap-3.5 border-b border-white/15 pb-4">
-                        <img src="/images/brand/asbu-emblem.png" alt="ASBU" class="h-14 w-14 rounded-xl bg-white p-1.5" />
-                        <div>
-                            <div class="text-xs font-bold text-asbu-gold">{{ profile.contact.parentUnion }}</div>
-                            <div class="text-sm font-bold text-white">{{ profile.contact.city }}</div>
-                        </div>
-                    </div>
-                    <dl class="space-y-3 text-sm">
-                        <div class="flex items-center justify-between gap-2">
-                            <dt class="text-slate-300">{{ dict.foundedIn }}</dt>
-                            <dd class="font-extrabold text-white">{{ profile.foundedYear }}</dd>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <dt class="text-slate-300">{{ dict.algiersSince }}</dt>
-                            <dd class="font-extrabold text-white">1987</dd>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <dt class="text-slate-300">{{ pick({ ar: 'المنظومات', en: 'Core Systems', fr: 'Systèmes clés' }) }}</dt>
-                            <dd class="font-bold text-asbu-gold">MENOS · ASBU Cloud · DTV</dd>
-                        </div>
-                    </dl>
+            <h1 v-reveal="{ delay: 60 }" class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-[54px]">
+                {{ profile.heroTitle }}
+            </h1>
+
+            <p v-reveal="{ delay: 110 }" class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-100/95 sm:text-base">
+                {{ profile.heroSubtitle }}
+            </p>
+
+            <!-- Translucent Pill Search Box -->
+            <form v-reveal="{ delay: 150 }" class="mx-auto mt-7 max-w-md" @submit.prevent="submitHeroSearch">
+                <div class="relative flex items-center">
+                    <input
+                        v-model="heroSearch"
+                        type="search"
+                        :placeholder="pick({ ar: 'عمّ تبحث؟ أخبار، خدمات، وثائق، شركاء...', en: 'What are you looking for?', fr: 'Que recherchez-vous ?' })"
+                        class="w-full rounded-full border border-white/45 bg-white/20 py-3 pe-12 ps-6 text-sm text-white placeholder:text-white/85 shadow-2xl backdrop-blur-md transition focus:border-asbu-gold focus:bg-white/30 focus:outline-none"
+                    />
+                    <button
+                        type="submit"
+                        :aria-label="dict.searchButton"
+                        class="absolute end-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-asbu-gold hover:text-[#0B1626]"
+                    >
+                        <Search class="h-4 w-4" />
+                    </button>
                 </div>
+            </form>
+
+            <!-- Secondary Subtle Actions -->
+            <div v-reveal="{ delay: 190 }" class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                    :href="pathFor('technical-services')"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-asbu-gold/95 px-5 py-2 text-xs font-extrabold text-[#0B1626] shadow-md transition hover:bg-amber-200"
+                >
+                    <span>{{ dict.explorePlatform }}</span>
+                    <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                    <ArrowRight v-else class="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                    :href="pathFor('about')"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-5 py-2 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+                >
+                    <Building2 class="h-3.5 w-3.5" />
+                    <span>{{ pick({ ar: 'التعريف بالمركز والاتحاد', en: 'About Center & ASBU', fr: 'Le Centre & l’ASBU' }) }}</span>
+                </Link>
+            </div>
+        </div>
+
+        <!-- Signature Asymmetric Multi-Curve Organic Wave & Secondary Fine SVG Line -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 w-full overflow-hidden leading-none">
+            <svg
+                viewBox="0 0 1440 160"
+                preserveAspectRatio="none"
+                class="h-24 w-full sm:h-32 lg:h-36"
+                aria-hidden="true"
+            >
+                <path
+                    d="M0,98 C180,148 340,18 540,76 C735,134 950,14 1175,68 C1315,102 1392,82 1440,58"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.68)"
+                    stroke-width="2.2"
+                />
+                <path
+                    d="M0,130 C215,154 375,44 590,86 C815,130 980,28 1220,74 C1335,96 1398,112 1440,104 L1440,160 L0,160 Z"
+                    class="fill-[#eef2f7] dark:fill-[#0a1320]"
+                />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Organic Circular Access Icons & Quick Stats Strip Nestled Right Below the Wave -->
+    <section class="relative z-20 -mt-3 mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-between gap-6 lg:flex-row">
+            <!-- Stacked Organic Filter Pills (Like JE SUIS... / JE VEUX...) -->
+            <div class="flex flex-wrap justify-center gap-2.5 lg:flex-col">
+                <button
+                    type="button"
+                    class="rounded-full px-5 py-2 text-xs font-extrabold tracking-wide shadow-sm transition"
+                    :class="
+                        quickRibbonMode === 'stats'
+                            ? 'bg-[#0B3B49] text-white dark:bg-asbu-gold dark:text-[#0B1626]'
+                            : 'asbu-glass text-asbu-primary dark:text-slate-200'
+                    "
+                    @click="quickRibbonMode = 'stats'"
+                >
+                    {{ pick({ ar: 'إحصائيات المركز...', en: 'CENTER STATS...', fr: 'CHIFFRES CLÉS...' }) }}
+                </button>
+                <button
+                    type="button"
+                    class="rounded-full px-5 py-2 text-xs font-extrabold tracking-wide shadow-sm transition"
+                    :class="
+                        quickRibbonMode === 'services'
+                            ? 'bg-[#0B3B49] text-white dark:bg-asbu-gold dark:text-[#0B1626]'
+                            : 'bg-[#7DD3FC]/35 text-[#0F4C5C] hover:bg-[#7DD3FC]/55 dark:bg-white/10 dark:text-sky-200'
+                    "
+                    @click="quickRibbonMode = 'services'"
+                >
+                    {{ pick({ ar: 'خدمات التبادل...', en: 'I WANT TO EXPLORE...', fr: 'DÉCOUVRIR...' }) }}
+                </button>
+            </div>
+
+            <!-- 5 Organic Circular Icon Links Displaying Live Exchange Stats -->
+            <div class="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+                <Link
+                    :href="pathFor('news-exchange')"
+                    class="group flex flex-col items-center text-center"
+                >
+                    <div class="flex h-16 w-16 items-center justify-center rounded-[44%_56%_48%_52%/52%_44%_56%_48%] bg-gradient-to-br from-[#0F4C5C] to-[#1B365D] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
+                        <Newspaper class="h-7 w-7 text-amber-200" />
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                        {{ quickRibbonMode === 'stats' ? '14,113' : pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange Info' }) }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        {{ quickRibbonMode === 'stats' ? pick({ ar: 'خبر متبادل سنوياً', en: 'Annual News Items', fr: 'Sujets annuels' }) : pick({ ar: 'حقائب وأخبار 24/7', en: '3 Daily Bags', fr: '3 paquets/jour' }) }}
+                    </span>
+                </Link>
+
+                <Link
+                    :href="pathFor('program-exchange')"
+                    class="group flex flex-col items-center text-center"
+                >
+                    <div class="flex h-16 w-16 items-center justify-center rounded-[52%_48%_44%_56%/46%_54%_46%_54%] bg-gradient-to-br from-[#1B365D] to-[#395789] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
+                        <Tv class="h-7 w-7 text-amber-200" />
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                        {{ quickRibbonMode === 'stats' ? '600+' : pick({ ar: 'التبادل البرامجي', en: 'Programs', fr: 'Programmes' }) }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        {{ quickRibbonMode === 'stats' ? pick({ ar: 'برنامج (+200%)', en: 'Programs (+200%)', fr: 'Émissions (+200%)' }) : pick({ ar: 'إنتاج وتبادل مشترك', en: 'Co-Production', fr: 'Coproduction' }) }}
+                    </span>
+                </Link>
+
+                <Link
+                    :href="pathFor('news-exchange')"
+                    class="group flex flex-col items-center text-center"
+                >
+                    <div class="flex h-16 w-16 items-center justify-center rounded-[48%_52%_55%_45%/54%_46%_52%_48%] bg-gradient-to-br from-[#0F766E] to-[#0B4F5C] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
+                        <Trophy class="h-7 w-7 text-amber-200" />
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                        {{ quickRibbonMode === 'stats' ? '897' : pick({ ar: 'الرياضة المباشرة', en: 'Sports Feeds', fr: 'Échanges Sport' }) }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        {{ quickRibbonMode === 'stats' ? pick({ ar: 'خبراً رياضياً', en: 'Sports Reports', fr: 'Sujets sportifs' }) : pick({ ar: 'أحداث ومنافسات', en: 'Regional & Global', fr: 'Compétitions' }) }}
+                    </span>
+                </Link>
+
+                <Link
+                    :href="pathFor('technical-services')"
+                    class="group flex flex-col items-center text-center"
+                >
+                    <div class="flex h-16 w-16 items-center justify-center rounded-[55%_45%_47%_53%/48%_52%_45%_55%] bg-gradient-to-br from-[#164E63] to-[#1B365D] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
+                        <Cloud class="h-7 w-7 text-amber-200" />
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                        {{ quickRibbonMode === 'stats' ? '8h · 24/7' : 'MENOS & Cloud' }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        {{ quickRibbonMode === 'stats' ? pick({ ar: 'ثنائيات يومية وNOC', en: 'Daily Bilateral & NOC', fr: 'Bilatéral & NOC' }) : pick({ ar: 'ساتل وسحابة DTV', en: 'Satellite & DTV', fr: 'Satellite & DTV' }) }}
+                    </span>
+                </Link>
+
+                <Link
+                    :href="pathFor('cooperation')"
+                    class="group col-span-2 flex flex-col items-center text-center sm:col-span-1"
+                >
+                    <div class="flex h-16 w-16 items-center justify-center rounded-[46%_54%_52%_48%/50%_46%_54%_50%] bg-gradient-to-br from-[#92400E] to-[#B45309] text-white shadow-md transition duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:shadow-xl">
+                        <Globe class="h-7 w-7 text-amber-100" />
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold text-slate-900 dark:text-white">
+                        {{ quickRibbonMode === 'stats' ? '5+' : pick({ ar: 'التعاون الدولي', en: 'Global Unions', fr: 'Coopération' }) }}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        Arabsat · EBU · ABU · AUB · COPEAM
+                    </span>
+                </Link>
             </div>
         </div>
     </section>
+
+    <!-- Authentic Dual-Band Breaking & Exchange News Ticker (Reference Image 2) -->
+    <div class="mt-3">
+        <AsbuNewsTicker :ticker="ticker" />
+    </div>
 
     <!-- Core Institutional Pillars with Editorial Photography -->
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

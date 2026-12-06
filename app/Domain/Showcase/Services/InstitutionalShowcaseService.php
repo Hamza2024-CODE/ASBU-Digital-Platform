@@ -190,6 +190,14 @@ final class InstitutionalShowcaseService
     }
 
     /**
+     * @return array{breaking: array<int, string>, headlines: array<int, string>}
+     */
+    public function ticker(string $locale): array
+    {
+        return $this->catalog()->newsTicker(LocaleRegistry::normalize($locale));
+    }
+
+    /**
      * Technical systems & services described in official ASBU documents.
      *
      * @return array<int, array<string, mixed>>

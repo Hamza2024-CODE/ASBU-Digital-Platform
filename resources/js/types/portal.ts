@@ -158,6 +158,11 @@ export interface InternationalCoopItem {
     description: string;
 }
 
+export interface TickerFeed {
+    breaking: string[];
+    headlines: string[];
+}
+
 export interface TechnicalSystemItem {
     code: string;
     name: string;

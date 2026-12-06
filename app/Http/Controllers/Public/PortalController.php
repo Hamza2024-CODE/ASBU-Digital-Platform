@@ -42,6 +42,7 @@ class PortalController extends Controller
 
         return Inertia::render('public/Home', [
             'profile' => $profile,
+            'ticker' => $this->showcase->ticker($locale),
             'articles' => array_slice($this->portalQueries->articles($locale), 0, 3),
             'indicators' => $this->portalQueries->indicators($locale),
             'systems' => $this->showcase->technicalSystems($locale),

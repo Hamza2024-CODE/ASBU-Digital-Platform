@@ -100,12 +100,43 @@
     transform: scale(1) translate3d(0, 0, 0);
 }
 
+/* Broadcast News Marquee Ticker */
+@keyframes asbu-marquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.asbu-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: asbu-marquee 48s linear infinite;
+}
+
+.asbu-ticker-track-fast {
+    display: flex;
+    width: max-content;
+    animation: asbu-marquee 32s linear infinite;
+}
+
+.asbu-ticker-viewport:hover .asbu-ticker-track,
+.asbu-ticker-viewport:hover .asbu-ticker-track-fast {
+    animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .asbu-reveal,
     .asbu-reveal-scale {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+    }
+    .asbu-ticker-track,
+    .asbu-ticker-track-fast {
+        animation: none !important;
     }
 }
 

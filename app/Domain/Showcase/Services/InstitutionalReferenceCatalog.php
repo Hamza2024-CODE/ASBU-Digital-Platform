@@ -518,6 +518,60 @@ final class InstitutionalReferenceCatalog
     }
 
     /**
+     * Live broadcast ticker headlines (breaking + ASBU news & KPIs strip).
+     *
+     * @return array{breaking: array<int, string>, headlines: array<int, string>}
+     */
+    public function newsTicker(string $l): array
+    {
+        return [
+            'breaking' => $this->tr($l, [
+                'ar' => [
+                    'فلسطين: إصابة زوجين برصاص الاحتلال الاسرائيلي خلال اقتحام دوما جنوب نابلس.',
+                    'فلسطين: مستعمرون يقطعون نحو 400 شجرة زيتون في سهل ترمسعيا شمال مدينة رام الله.',
+                    'العراق: شؤون المخدرات تعلن تفكيك شبكات وضبط (3.5) كغم من الكريستال في بابل والبصرة.',
+                ],
+                'en' => [
+                    'Palestine: Settlers uproot around 400 olive trees in Turmus Ayya plain north of Ramallah.',
+                    'Palestine: Married couple injured by Israeli gunfire during a raid in Duma south of Nablus.',
+                    'Iraq: Narcotics Directorate announces dismantling networks and seizing 3.5 kg of crystal in Babil & Basra.',
+                ],
+                'fr' => [
+                    'Palestine : Des colons abattent près de 400 oliviers dans la plaine de Turmus Ayya au nord de Ramallah.',
+                    'Palestine : Un couple blessé par des tirs lors d’une incursion à Duma au sud de Naplouse.',
+                    'Irak : Démantèlement de réseaux et saisie de 3,5 kg de méthamphétamine à Babylone et Bassorah.',
+                ],
+            ]),
+            'headlines' => $this->tr($l, [
+                'ar' => [
+                    'فلسطين: مستعمرون يقطعون نحو 400 شجرة زيتون في سهل ترمسعيا شمال مدينة رام الله',
+                    'فلسطين: إصابة زوجين برصاص الاحتلال الاسرائيلي خلال اقتحام دوما جنوب نابلس',
+                    'العراق: شؤون المخدرات تعلن تفكيك شبكات وضبط (3.5) كغم من الكريستال في بابل والبصرة',
+                    'سلطنة عمان: وزير الخارجية الإيراني عباس عراقجي يقوم بزيارة عمل إلى سلطنة عُمان',
+                    'السودان: منظمة اليونسكو تختتم ورشة لبناء قدرات الصحفيين السودانيين ببورتسودان',
+                    'مؤشرات التبادل بالمركز: 14,113 خبراً متبادلاً · 600+ برنامج تلفزيوني (+200%) · 897 خبراً رياضياً · 8 ساعات ثنائيات يومياً عبر MENOS وASBU Cloud',
+                ],
+                'en' => [
+                    'Palestine: Settlers cut nearly 400 olive trees in the Turmus Ayya plain north of Ramallah',
+                    'Palestine: Married couple wounded by occupation forces during a raid in Duma, south of Nablus',
+                    'Iraq: Narcotics Affairs dismantles smuggling networks and seizes 3.5 kg of crystal in Babil & Basra',
+                    'Oman: Iranian Foreign Minister Abbas Araghchi pays an official working visit to the Sultanate of Oman',
+                    'Sudan: UNESCO concludes a journalist capacity-building workshop in Port Sudan',
+                    'ASBU Exchange Metrics: 14,113 annual news items · 600+ TV programs (+200%) · 897 sports feeds · 8h/day bilateral via MENOS & ASBU Cloud',
+                ],
+                'fr' => [
+                    'Palestine : Près de 400 oliviers abattus dans la plaine de Turmus Ayya au nord de Ramallah',
+                    'Palestine : Un couple blessé par balle lors d’une incursion à Duma au sud de Naplouse',
+                    'Irak : Saisie de 3,5 kg de cristal et démantèlement de réseaux à Babylone et Bassorah',
+                    'Oman : Visite de travail du ministre iranien des Affaires étrangères Abbas Araghchi au Sultanat d’Oman',
+                    'Soudan : L’UNESCO clôture un atelier de renforcement des capacités journalistiques à Port-Soudan',
+                    'Indicateurs ASBU : 14 113 sujets d’actualité · 600+ programmes TV (+200 %) · 897 sujets sportifs · 8h/jour bilatéral sur MENOS & Cloud',
+                ],
+            ]),
+        ];
+    }
+
+    /**
      * @param  array<string, mixed>  $translations
      */
     private function tr(string $locale, array $translations): mixed
