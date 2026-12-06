@@ -80,44 +80,53 @@ function isActive(href: string): boolean {
                 </span>
             </a>
 
-            <!-- Slim Institutional Utility Bar -->
+            <!-- Slim Glassmorphic Utility Control Capsule -->
             <div
                 :class="
                     isHeroOverlay
-                        ? 'border-b border-white/15 text-[11px] text-slate-200/95'
-                        : 'border-b border-asbu-gold/30 bg-[#0B1626] text-xs text-slate-200 dark:bg-black/80'
+                        ? 'pt-2.5 text-[11px] text-slate-200'
+                        : 'border-b border-asbu-gold/25 bg-[#081322] py-1.5 text-xs text-slate-200 dark:bg-black/90'
                 "
             >
                 <div
-                    class="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-2 px-4 py-1.5 sm:px-6 lg:px-8"
+                    class="mx-auto flex max-w-7xl items-center justify-end px-4 sm:px-6 lg:px-8"
                     :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
                 >
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                        <Link :href="pathFor('sitemap')" class="inline-flex items-center gap-1 text-slate-200 transition hover:text-asbu-gold">
-                            <Network class="h-3.5 w-3.5" />
+                    <div
+                        class="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/20 bg-[#0B1626]/70 p-1 shadow-lg backdrop-blur-xl"
+                    >
+                        <Link
+                            :href="pathFor('sitemap')"
+                            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition hover:bg-white/10 hover:text-asbu-gold"
+                        >
+                            <Network class="h-3.5 w-3.5 text-sky-300" />
                             <span class="hidden sm:inline">{{ dict.sitemap }}</span>
                         </Link>
+
+                        <span class="hidden h-3.5 w-px bg-white/15 sm:inline-block" aria-hidden="true"></span>
 
                         <Link
                             href="/admin"
                             :title="dict.adminPortal"
-                            class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10.5px] font-medium text-white/90 transition hover:border-asbu-gold/60 hover:bg-white/20"
+                            class="inline-flex items-center gap-1 rounded-full border border-asbu-gold/40 bg-asbu-gold/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition hover:bg-asbu-gold hover:text-[#0B1626]"
                         >
-                            <LogIn class="h-3 w-3 text-asbu-gold" />
+                            <LogIn class="h-3 w-3" />
                             <span>{{ dict.adminPortal }}</span>
                         </Link>
 
-                        <!-- Language Switcher (AR / EN / FR) -->
-                        <div class="flex items-center gap-1 rounded-md border border-white/15 bg-white/10 p-0.5">
-                            <Globe class="mx-1 hidden h-3.5 w-3.5 text-slate-200 sm:block" />
+                        <span class="h-3.5 w-px bg-white/15" aria-hidden="true"></span>
+
+                        <!-- Nested Language Pill Switcher (AR / EN / FR) -->
+                        <div class="flex items-center gap-0.5 rounded-full bg-white/10 p-0.5">
+                            <Globe class="mx-1 hidden h-3 w-3 text-slate-300 sm:block" />
                             <Link
                                 v-for="loc in supportedLocales"
                                 :key="loc.code"
                                 :href="navigation.localeUrls[loc.code]"
-                                class="rounded px-2 py-0.5 text-[11px] font-bold transition"
+                                class="rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold transition"
                                 :class="
                                     current === loc.code
-                                        ? 'bg-asbu-gold text-[#0B1626]'
+                                        ? 'bg-gradient-to-r from-asbu-gold to-amber-300 text-[#0B1626] shadow-xs'
                                         : 'text-slate-100 hover:bg-white/15'
                                 "
                             >
@@ -125,10 +134,10 @@ function isActive(href: string): boolean {
                             </Link>
                         </div>
 
-                        <!-- Theme Switcher (Light / Dark / System) -->
+                        <!-- Circular Glass Theme Switcher -->
                         <button
                             type="button"
-                            class="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white transition hover:bg-white/20"
+                            class="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition hover:scale-105 hover:bg-white/20"
                             :title="
                                 themeMode === 'light'
                                     ? dict.themeLight
@@ -136,20 +145,12 @@ function isActive(href: string): boolean {
                                       ? dict.themeDark
                                       : dict.themeSystem
                             "
+                            :aria-label="dict.themeSystem"
                             @click="cycleTheme"
                         >
                             <Sun v-if="themeMode === 'light'" class="h-3.5 w-3.5 text-amber-300" />
                             <Moon v-else-if="themeMode === 'dark'" class="h-3.5 w-3.5 text-sky-300" />
                             <Monitor v-else class="h-3.5 w-3.5 text-slate-200" />
-                            <span class="hidden md:inline">
-                                {{
-                                    themeMode === 'light'
-                                        ? dict.themeLight
-                                        : themeMode === 'dark'
-                                          ? dict.themeDark
-                                          : dict.themeSystem
-                                }}
-                            </span>
                         </button>
                     </div>
                 </div>
