@@ -203,6 +203,7 @@ class EnterpriseCmsTest extends TestCase
         $admin = User::query()->where('email', 'admin@asbucenter.local')->firstOrFail();
 
         $this->actingAs($admin)->get('/admin/notifications')->assertOk();
+        $this->actingAs($admin)->get('/admin/events')->assertOk();
 
         $this->actingAs($admin)
             ->post('/admin/notifications', [

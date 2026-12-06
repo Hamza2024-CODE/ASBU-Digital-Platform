@@ -52,4 +52,9 @@ class Publication extends Model
             ->where('rights_status', Media::RIGHTS_CLEARED_PUBLIC)
             ->where('public_clearance_confirmed', true);
     }
+
+    public function downloadUrl(): ?string
+    {
+        return $this->fileMedia?->publicUrl();
+    }
 }
