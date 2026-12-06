@@ -93,8 +93,8 @@ function isActive(href: string): boolean {
                 "
             >
                 <div
-                    class="mx-auto flex w-full items-center justify-end px-4 sm:px-6 lg:px-10 xl:px-14"
-                    :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
+                    class="mx-auto flex w-full items-center justify-end px-4 sm:px-6 lg:ps-10 xl:ps-14"
+                    :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32 xl:pe-36' : 'lg:pe-10 xl:pe-14'"
                 >
                     <div
                         class="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/20 bg-[#0B1626]/70 p-1 shadow-lg backdrop-blur-xl"
@@ -159,8 +159,8 @@ function isActive(href: string): boolean {
                 "
             >
                 <div
-                    class="mx-auto flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10 xl:px-14"
-                    :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32' : ''"
+                    class="mx-auto flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:ps-10 xl:ps-14"
+                    :class="isHeroOverlay ? 'sm:pe-28 lg:pe-32 xl:pe-36' : 'lg:pe-10 xl:pe-14'"
                 >
                     <Link :href="pathFor('')" class="flex shrink-0 items-center gap-3">
                         <template v-if="isHeroOverlay">
