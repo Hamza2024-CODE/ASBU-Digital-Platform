@@ -6,6 +6,7 @@ import {
     ArrowUpRight,
     BarChart3,
     Bell,
+    Bot,
     CalendarDays,
     CheckCheck,
     CheckCircle2,
@@ -254,6 +255,14 @@ const navGroups = computed<AdminNavGroup[]>(() => {
                     permission: 'partners.manage',
                     tintClass: 'text-cyan-600 dark:text-cyan-300',
                 },
+                {
+                    key: 'chatbot',
+                    href: '/admin/chatbot',
+                    label: d.nav.chatbot,
+                    icon: Bot,
+                    permission: 'chatbot.manage',
+                    tintClass: 'text-cyan-600 dark:text-cyan-300',
+                },
             ],
         },
         {
@@ -493,6 +502,21 @@ const LOCALES: { code: LocaleCode; label: string }[] = [
                                     </span>
                                 </Link>
 
+                                <Link
+                                    v-if="(notifSummary?.unreadChatbotCount ?? 0) > 0"
+                                    href="/admin/chatbot"
+                                    class="flex items-center justify-between bg-cyan-50/80 px-4 py-2.5 text-xs font-bold text-cyan-900 hover:bg-cyan-100/80 dark:bg-cyan-950/40 dark:text-cyan-200"
+                                    @click="notifDropdownOpen = false"
+                                >
+                                    <span class="flex items-center gap-1.5">
+                                        <Bot class="h-3.5 w-3.5" />
+                                        <span>{{ adminDict.nav.chatbot }}</span>
+                                    </span>
+                                    <span class="rounded-full bg-cyan-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                                        {{ notifSummary?.unreadChatbotCount }}
+                                    </span>
+                                </Link>
+
                                 <div
                                     v-for="item in notifSummary?.recent ?? []"
                                     :key="item.id"
@@ -612,7 +636,13 @@ const LOCALES: { code: LocaleCode; label: string }[] = [
                                     >
                                         <component :is="item.icon" class="h-4 w-4" />
                                     </span>
-                                    <span v-if="!sidebarCollapsed" class="truncate">{{ item.label }}</span>
+                                    <span v-if="!sidebarCollapsed" class="flex-1 truncate">{{ item.label }}</span>
+                                    <span
+                                        v-if="!sidebarCollapsed && item.key === 'chatbot' && (notifSummary?.unreadChatbotCount ?? 0) > 0"
+                                        class="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white"
+                                    >
+                                        {{ notifSummary?.unreadChatbotCount }}
+                                    </span>
                                 </Link>
                             </div>
                         </div>

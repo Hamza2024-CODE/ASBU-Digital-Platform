@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Domain\Chatbot\Models\ChatbotConversation;
+use App\Domain\Chatbot\Services\ChatbotEngineService;
 use App\Domain\Navigation\Services\NavigationService;
 use App\Domain\Settings\Models\AdminNotification;
 use App\Domain\Settings\Models\ContactInquiry;
@@ -20,6 +22,7 @@ class HandleInertiaRequests extends Middleware
         private readonly NavigationService $navigationService,
         private readonly ThemeService $themeService,
         private readonly GlobalSettingsService $settingsService,
+        private readonly ChatbotEngineService $chatbotEngine,
     ) {}
 
     public function version(Request $request): ?string
@@ -111,6 +114,9 @@ class HandleInertiaRequests extends Middleware
             ],
             'theme' => $activeTheme,
             'siteSettings' => $siteSettings,
+            'chatbotConfig' => fn (): ?array => $request->is('admin*')
+                ? null
+                : $this->chatbotEngine->publicConfig($locale),
             'customTranslations' => $customTranslations,
             'navigation' => $this->navigationService->forRequest($request, $locale),
             'flash' => [
@@ -132,6 +138,12 @@ class HandleInertiaRequests extends Middleware
 
         try {
             $openInquiriesCount = ContactInquiry::query()->where('status', 'new')->count();
+            $unreadChatbotCount = ChatbotConversation::query()
+                ->where(function ($q): void {
+                    $q->where('unread_by_admin', true)
+                        ->orWhere('status', ChatbotConversation::STATUS_NEEDS_ADMIN);
+                })
+                ->count();
             $latestNotifs = AdminNotification::query()->orderByDesc('id')->limit(6)->get();
             $unreadAlerts = $latestNotifs->filter(fn (AdminNotification $n) => ! $n->isReadBy($user))->count();
 
@@ -148,6 +160,7 @@ class HandleInertiaRequests extends Middleware
                 'unreadCount' => $unreadAlerts + $openInquiriesCount,
                 'unreadAlerts' => $unreadAlerts,
                 'openInquiriesCount' => $openInquiriesCount,
+                'unreadChatbotCount' => $unreadChatbotCount,
                 'recent' => $recent,
             ];
         } catch (\Throwable) {
@@ -155,6 +168,7 @@ class HandleInertiaRequests extends Middleware
                 'unreadCount' => 0,
                 'unreadAlerts' => 0,
                 'openInquiriesCount' => 0,
+                'unreadChatbotCount' => 0,
                 'recent' => [],
             ];
         }

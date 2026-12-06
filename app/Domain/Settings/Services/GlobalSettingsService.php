@@ -104,6 +104,21 @@ final class GlobalSettingsService
                 'frequency' => 'daily',
                 'retention_count' => 14,
             ],
+            'chatbot' => [
+                'enabled' => true,
+                'allow_visitor_escalation' => true,
+                'show_quick_prompts' => true,
+                'accent_tone' => 'navy_gold',
+                'bot_name_ar' => 'مساعد ASBU الرقمي',
+                'bot_name_en' => 'ASBU Digital Assistant',
+                'bot_name_fr' => 'Assistant Numérique ASBU',
+                'welcome_ar' => 'مرحباً بك في المركز العربي لتبادل الأخبار والبرامج (ASBU). كيف يمكنني مساعدتك اليوم حول منظومات MENOS أو ASBU Cloud أو الفعاليات والمنشورات؟',
+                'welcome_en' => 'Welcome to the Arab News & Programs Exchange Center (ASBU). How can I assist you today with MENOS, ASBU Cloud, events, or publications?',
+                'welcome_fr' => 'Bienvenue au Centre Arabe d’Échange (ASBU). Comment puis-je vous aider concernant MENOS, ASBU Cloud, les événements ou nos publications ?',
+                'offline_ar' => 'شكراً لتواصلك مع المساعد الآلي لمركز ASBU. لم أجد تطابقاً دقيقاً في القاعدة الفورية، ويمكنك إرسال سؤالك مباشرة إلى فريق الإدارة للرد عليك من لوحة التحكم.',
+                'offline_en' => 'Thank you for reaching out to the ASBU Assistant. I could not find an exact match, so feel free to escalate your inquiry directly to our Admin team.',
+                'offline_fr' => 'Merci de votre message. Aucune correspondance exacte trouvée — vous pouvez transmettre directement votre demande à l’équipe administrative.',
+            ],
         ];
     }
 
@@ -144,6 +159,7 @@ final class GlobalSettingsService
             'social' => $all['social'],
             'privacy' => $all['privacy'],
             'maintenance' => $all['maintenance'],
+            'chatbot' => $all['chatbot'],
         ];
 
         try {
@@ -160,7 +176,7 @@ final class GlobalSettingsService
             return;
         }
 
-        $publicGroups = ['site', 'contact', 'branding', 'languages', 'seo', 'social', 'privacy', 'maintenance'];
+        $publicGroups = ['site', 'contact', 'branding', 'languages', 'seo', 'social', 'privacy', 'maintenance', 'chatbot'];
         $isPublic = in_array($group, $publicGroups, true);
 
         foreach ($values as $key => $val) {

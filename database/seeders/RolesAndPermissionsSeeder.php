@@ -40,6 +40,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ['slug' => 'menus.manage', 'module' => 'menus', 'name_ar' => 'إدارة القوائم والتنقل', 'name_en' => 'Manage Menus & Navigation', 'name_fr' => 'Gérer les menus'],
             ['slug' => 'translations.manage', 'module' => 'translations', 'name_ar' => 'إدارة اللغات والترجمات', 'name_en' => 'Manage Languages & Translations', 'name_fr' => 'Gérer les traductions'],
             ['slug' => 'backups.manage', 'module' => 'backups', 'name_ar' => 'إدارة النسخ الاحتياطي', 'name_en' => 'Manage Backups & Restore', 'name_fr' => 'Gérer les sauvegardes'],
+            ['slug' => 'chatbot.manage', 'module' => 'chatbot', 'name_ar' => 'إدارة الشات بوت والمساعد الآلي', 'name_en' => 'Manage Chatbot & Assistant', 'name_fr' => 'Gérer le Chatbot'],
         ];
 
         $permIds = [];
@@ -71,7 +72,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name_en' => 'Editorial Manager',
                 'name_fr' => 'Directeur éditorial',
                 'description' => 'End-to-end editorial management, scheduling, archiving, and pages.',
-                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'articles.archive', 'media.view', 'media.upload', 'media.clear_rights', 'pages.manage', 'menus.manage', 'translations.manage', 'events.manage', 'publications.manage', 'indicators.manage', 'partners.manage', 'inquiries.manage', 'audit.view'],
+                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'articles.archive', 'media.view', 'media.upload', 'media.clear_rights', 'pages.manage', 'menus.manage', 'translations.manage', 'events.manage', 'publications.manage', 'indicators.manage', 'partners.manage', 'inquiries.manage', 'chatbot.manage', 'audit.view'],
             ],
             [
                 'slug' => 'chief_editor',
@@ -79,7 +80,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name_en' => 'Chief Editor',
                 'name_fr' => 'Rédacteur en chef',
                 'description' => 'Reviews drafts, verifies translations, approves and publishes authorized items.',
-                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'media.view', 'media.upload', 'events.manage'],
+                'permissions' => ['articles.view', 'articles.create', 'articles.edit_own', 'articles.edit_any', 'articles.review', 'articles.approve', 'articles.publish', 'media.view', 'media.upload', 'events.manage', 'chatbot.manage'],
             ],
             [
                 'slug' => 'content_reviewer',
@@ -111,7 +112,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name_en' => 'Technical Administrator',
                 'name_fr' => 'Administrateur technique',
                 'description' => 'Platform settings, SEO, user accounts, security sessions, and audit logs.',
-                'permissions' => ['articles.view', 'media.view', 'pages.manage', 'menus.manage', 'theme.manage', 'translations.manage', 'backups.manage', 'users.manage', 'roles.manage', 'audit.view', 'settings.manage', 'inquiries.manage'],
+                'permissions' => ['articles.view', 'media.view', 'pages.manage', 'menus.manage', 'theme.manage', 'translations.manage', 'backups.manage', 'users.manage', 'roles.manage', 'audit.view', 'settings.manage', 'inquiries.manage', 'chatbot.manage'],
             ],
         ];
 

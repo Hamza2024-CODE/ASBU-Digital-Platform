@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\ChatbotController;
 use App\Http\Controllers\Admin\CmsModulesController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
@@ -163,6 +164,18 @@ Route::prefix('admin')
                 Route::post('/users', [CmsModulesController::class, 'storeUser'])->name('admin.users.store');
                 Route::patch('/users/{user}', [CmsModulesController::class, 'updateUserRole'])->name('admin.users.update');
                 Route::delete('/users/{user}', [CmsModulesController::class, 'destroyUser'])->name('admin.users.destroy');
+            });
+
+            // Chatbot Assistant Control & Visitor Inbox
+            Route::middleware('permission:chatbot.manage')->group(function (): void {
+                Route::get('/chatbot', [ChatbotController::class, 'index'])->name('admin.chatbot.index');
+                Route::put('/chatbot/settings', [ChatbotController::class, 'updateSettings'])->name('admin.chatbot.settings');
+                Route::post('/chatbot/qa', [ChatbotController::class, 'storeQa'])->name('admin.chatbot.qa.store');
+                Route::put('/chatbot/qa/{qa}', [ChatbotController::class, 'updateQa'])->name('admin.chatbot.qa.update');
+                Route::delete('/chatbot/qa/{qa}', [ChatbotController::class, 'destroyQa'])->name('admin.chatbot.qa.destroy');
+                Route::post('/chatbot/conversations/{conversation}/reply', [ChatbotController::class, 'replyConversation'])->name('admin.chatbot.conversations.reply');
+                Route::patch('/chatbot/conversations/{conversation}/status', [ChatbotController::class, 'updateConversationStatus'])->name('admin.chatbot.conversations.status');
+                Route::delete('/chatbot/conversations/{conversation}', [ChatbotController::class, 'destroyConversation'])->name('admin.chatbot.conversations.destroy');
             });
 
             Route::get('/audit-logs', [CmsModulesController::class, 'auditLogs'])->middleware('permission:audit.view')->name('admin.audit.index');

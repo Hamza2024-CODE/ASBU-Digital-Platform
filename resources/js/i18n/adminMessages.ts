@@ -30,6 +30,7 @@ export interface AdminDictionary {
         events: string;
         indicators: string;
         partners: string;
+        chatbot: string;
         users: string;
         security: string;
         audit: string;
@@ -184,6 +185,7 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             events: 'الفعاليات والتقارير',
             indicators: 'المؤشرات والإحصائيات',
             partners: 'الشركاء والتعاون',
+            chatbot: 'الشات بوت والمساعد الآلي',
             users: 'المستخدمون والصلاحيات',
             security: 'الأمان والتحقق الثنائي',
             audit: 'سجل التدقيق والتغييرات',
@@ -344,6 +346,7 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             events: 'Events & Publications',
             indicators: 'KPIs & Statistics',
             partners: 'Partners & Cooperation',
+            chatbot: 'Chatbot & AI Desk',
             users: 'Users & RBAC',
             security: 'Security & TOTP MFA',
             audit: 'Audit & Change Logs',
@@ -504,6 +507,7 @@ export const adminMessages: Record<LocaleCode, AdminDictionary> = {
             events: 'Événements & Rapports',
             indicators: 'Indicateurs & Stats',
             partners: 'Partenaires & Coopération',
+            chatbot: 'Chatbot & Assistant',
             users: 'Utilisateurs & RBAC',
             security: 'Sécurité & MFA',
             audit: 'Journaux d’audit',

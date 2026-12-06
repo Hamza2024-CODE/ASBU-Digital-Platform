@@ -20,6 +20,8 @@ import {
 import { useLocale } from '@/composables/useLocale';
 import { useDynamicTheme } from '@/composables/useDynamicTheme';
 import { useTheme } from '@/composables/useTheme';
+import AsbuChatbotWidget from '@/components/public/AsbuChatbotWidget.vue';
+import BackToTopButton from '@/components/public/BackToTopButton.vue';
 import MobileBottomNav from '@/components/public/MobileBottomNav.vue';
 
 const page = usePage();
@@ -97,16 +99,6 @@ function isActive(href: string): boolean {
                     <div
                         class="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/20 bg-[#0B1626]/70 p-1 shadow-lg backdrop-blur-xl"
                     >
-                        <Link
-                            :href="pathFor('sitemap')"
-                            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition hover:bg-white/10 hover:text-asbu-gold"
-                        >
-                            <Network class="h-3.5 w-3.5 text-sky-300" />
-                            <span class="hidden sm:inline">{{ dict.sitemap }}</span>
-                        </Link>
-
-                        <span class="hidden h-3.5 w-px bg-white/15 sm:inline-block" aria-hidden="true"></span>
-
                         <Link
                             href="/admin"
                             :title="dict.adminPortal"
@@ -429,16 +421,29 @@ function isActive(href: string): boolean {
                     </div>
                 </div>
 
-                <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+                <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
                     <p>{{ branding.fullTitle }}</p>
-                    <div class="flex items-center gap-4">
-                        <Link :href="pathFor('sitemap')" class="hover:text-white">{{ dict.sitemap }}</Link>
-                        <Link href="/admin" class="hover:text-white">{{ dict.adminPortal }}</Link>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <Link
+                            :href="pathFor('sitemap')"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-asbu-gold/60 hover:bg-white/15 hover:text-asbu-gold"
+                        >
+                            <Network class="h-3.5 w-3.5 text-sky-300" />
+                            <span>{{ dict.sitemap }}</span>
+                        </Link>
+                        <Link
+                            href="/admin"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-asbu-gold/35 bg-asbu-gold/10 px-3 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-asbu-gold hover:text-[#0B1626]"
+                        >
+                            {{ dict.adminPortal }}
+                        </Link>
                     </div>
                 </div>
             </div>
         </footer>
 
+        <BackToTopButton />
+        <AsbuChatbotWidget />
         <MobileBottomNav />
     </div>
 </template>

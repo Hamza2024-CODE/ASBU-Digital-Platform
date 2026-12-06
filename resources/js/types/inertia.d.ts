@@ -40,6 +40,25 @@ export interface ThemeConfig {
     footerStyle: string;
 }
 
+export interface ChatbotQuickPrompt {
+    id: number;
+    category: string;
+    question: string;
+    actionLabel: string | null;
+    actionUrl: string | null;
+}
+
+export interface ChatbotPublicConfig {
+    enabled: boolean;
+    allowEscalation: boolean;
+    showQuickPrompts: boolean;
+    accentTone: 'navy_gold' | 'teal_cyan' | 'indigo_sky' | string;
+    botName: string;
+    welcome: string;
+    offline: string;
+    quickPrompts: ChatbotQuickPrompt[];
+}
+
 declare module '@inertiajs/core' {
     interface InertiaConfig {
         sharedPageProps: {
@@ -54,6 +73,7 @@ declare module '@inertiajs/core' {
             branding: BrandingProps;
             theme?: ThemeConfig;
             siteSettings?: Record<string, Record<string, unknown>>;
+            chatbotConfig?: ChatbotPublicConfig | null;
             customTranslations?: Record<string, string>;
             navigation: {
                 primary: NavItem[];
@@ -68,6 +88,7 @@ declare module '@inertiajs/core' {
                 unreadCount: number;
                 unreadAlerts: number;
                 openInquiriesCount: number;
+                unreadChatbotCount?: number;
                 recent: Array<{
                     id: number;
                     type: string;

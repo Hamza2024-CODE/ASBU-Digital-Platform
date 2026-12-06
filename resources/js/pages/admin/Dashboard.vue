@@ -5,6 +5,7 @@ import {
     Activity,
     ArrowUpRight,
     BarChart3,
+    Bot,
     CalendarDays,
     Eye,
     FilePlus2,
@@ -38,6 +39,10 @@ const props = defineProps<{
         openInquiries: number;
         totalPageViews: number;
         auditLogsCount: number;
+        chatbotNeedsAdmin?: number;
+        chatbotActiveQa?: number;
+        chatbotConversationsCount?: number;
+        chatbotEnabled?: boolean;
     };
     recentWorkflows: Array<{
         id: number;
@@ -157,6 +162,7 @@ const boardShortcuts = computed<BoardShortcut[]>(() => {
         { key: 'indicators', href: '/admin/indicators', label: d.indicators, icon: BarChart3, permission: 'indicators.manage', colorBg: 'from-teal-500/15 to-cyan-500/10 text-teal-600 border-teal-200/70 dark:text-teal-300 dark:border-teal-800/60' },
         { key: 'partners', href: '/admin/partners', label: d.partners, icon: Globe2, permission: 'partners.manage', colorBg: 'from-sky-500/15 to-indigo-500/10 text-sky-600 border-sky-200/70 dark:text-sky-300 dark:border-sky-800/60' },
         { key: 'events', href: '/admin/events', label: d.events, icon: CalendarDays, permission: 'events.manage', colorBg: 'from-amber-500/15 to-orange-500/10 text-amber-600 border-amber-200/70 dark:text-amber-300 dark:border-amber-800/60' },
+        { key: 'chatbot', href: '/admin/chatbot', label: d.chatbot, icon: Bot, permission: 'chatbot.manage', colorBg: 'from-cyan-500/20 to-sky-500/10 text-cyan-700 border-cyan-300/70 dark:text-cyan-300 dark:border-cyan-800/60' },
         { key: 'users', href: '/admin/users', label: d.users, icon: Users, permission: 'users.manage', colorBg: 'from-violet-500/15 to-purple-500/10 text-violet-600 border-violet-200/70 dark:text-violet-300 dark:border-violet-800/60' },
         { key: 'backups', href: '/admin/backups', label: d.backups, icon: HardDriveDownload, permission: 'backups.manage', colorBg: 'from-emerald-500/15 to-green-500/10 text-emerald-700 border-emerald-200/70 dark:text-emerald-300 dark:border-emerald-800/60' },
         { key: 'audit', href: '/admin/audit-logs', label: d.audit, icon: ScrollText, permission: 'audit.view', colorBg: 'from-slate-500/15 to-zinc-500/10 text-slate-700 border-slate-300/70 dark:text-slate-200 dark:border-slate-700' },
@@ -233,6 +239,21 @@ function statusPillClass(status: string): string {
                         >
                             <Image class="h-4 w-4 shrink-0 text-emerald-300" />
                             <span class="truncate">{{ adminDict.dashboard.uploadMedia }}</span>
+                        </Link>
+
+                        <Link
+                            v-if="can('chatbot.manage')"
+                            href="/admin/chatbot"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-cyan-400/35 bg-cyan-500/15 px-3 py-2.5 text-xs font-bold text-cyan-100 backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-cyan-500/25 sm:px-4"
+                        >
+                            <Bot class="h-4 w-4 shrink-0 text-cyan-300" />
+                            <span class="truncate">{{ adminDict.nav.chatbot }}</span>
+                            <span
+                                v-if="(stats.chatbotNeedsAdmin ?? 0) > 0"
+                                class="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white"
+                            >
+                                {{ stats.chatbotNeedsAdmin }}
+                            </span>
                         </Link>
 
                         <Link
@@ -359,8 +380,16 @@ function statusPillClass(status: string): string {
                     <div dir="ltr" class="mt-2.5 inline-block text-2xl font-extrabold text-asbu-primary sm:mt-3 sm:text-3xl dark:text-white">
                         {{ stats.openInquiries }}
                     </div>
-                    <div class="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        {{ adminDict.dashboard.kpiAuditEvents }}: {{ stats.auditLogsCount }}
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        <span>{{ adminDict.dashboard.kpiAuditEvents }}: {{ stats.auditLogsCount }}</span>
+                        <span v-if="stats.chatbotActiveQa !== undefined">·</span>
+                        <Link
+                            v-if="can('chatbot.manage') && stats.chatbotActiveQa !== undefined"
+                            href="/admin/chatbot"
+                            class="font-bold text-cyan-700 hover:underline dark:text-cyan-300"
+                        >
+                            {{ adminDict.nav.chatbot }} ({{ stats.chatbotNeedsAdmin ?? 0 }})
+                        </Link>
                     </div>
                 </div>
             </div>

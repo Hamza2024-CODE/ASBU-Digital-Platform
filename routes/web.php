@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Shared\Support\LocaleRegistry;
+use App\Http\Controllers\Public\ChatbotController;
 use App\Http\Controllers\Public\PortalController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
@@ -36,6 +37,15 @@ Route::prefix('{locale}')
         Route::post('/contact', [PortalController::class, 'submitContact'])
             ->middleware('throttle:10,1')
             ->name('portal.contact.submit');
+        Route::get('/chatbot/history', [ChatbotController::class, 'history'])
+            ->middleware('throttle:60,1')
+            ->name('portal.chatbot.history');
+        Route::post('/chatbot/message', [ChatbotController::class, 'sendMessage'])
+            ->middleware('throttle:30,1')
+            ->name('portal.chatbot.message');
+        Route::post('/chatbot/escalate', [ChatbotController::class, 'escalate'])
+            ->middleware('throttle:10,1')
+            ->name('portal.chatbot.escalate');
         Route::get('/search', [PortalController::class, 'search'])->name('portal.search');
         Route::get('/sitemap', [PortalController::class, 'sitemapPage'])->name('portal.sitemap');
         Route::get('/p/{slug}', [PortalController::class, 'showPage'])->name('portal.dynamic-page');
