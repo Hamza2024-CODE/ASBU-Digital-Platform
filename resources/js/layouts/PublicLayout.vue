@@ -348,13 +348,16 @@ function isActive(href: string): boolean {
                 <!-- Main Footer Columns -->
                 <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <div class="mb-4 flex items-center gap-3">
-                            <img :src="branding.emblemPath" :alt="branding.centerName" class="h-12 w-12 rounded-xl bg-white p-1.5 shadow-sm" />
-                            <div>
-                                <div class="text-sm font-bold text-white">{{ branding.centerName }}</div>
-                                <div class="text-xs font-semibold text-asbu-gold">{{ branding.affiliation }}</div>
-                            </div>
-                        </div>
+                        <Link
+                            :href="pathFor('')"
+                            class="mb-4 inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm transition hover:bg-white"
+                        >
+                            <img
+                                :src="current === 'ar' ? branding.logos.ar : branding.logos.en"
+                                :alt="branding.centerName"
+                                class="h-12 w-auto object-contain sm:h-14"
+                            />
+                        </Link>
                         <ul class="space-y-2 text-xs text-slate-300">
                             <li class="flex items-center gap-2">
                                 <MapPin class="h-4 w-4 shrink-0 text-asbu-gold" />
