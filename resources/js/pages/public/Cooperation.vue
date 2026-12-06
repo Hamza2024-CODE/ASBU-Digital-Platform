@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import { ExternalLink, Globe2, CheckCircle2 } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
 import InteractiveCooperationMap from '@/components/interactive/InteractiveCooperationMap.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -27,16 +28,19 @@ const { pick } = useLocale();
 <template>
     <Head :title="pick({ ar: 'التعاون والشراكات العربية والدولية', en: 'Arab & International Cooperation', fr: 'Coopération arabe et internationale' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <SectionHeader
-            :eyebrow="profile.heroEyebrow"
-            :title="pick({ ar: 'التعاون والشراكات العربية والدولية', en: 'Arab & International Cooperation & Partnerships', fr: 'Coopération et partenariats arabes et internationaux' })"
-            :description="pick({ ar: 'خريطة التعاون الإعلامي التفاعلية وشبكة الشركاء الفضائيين والاتحادات السمعية البصرية الدولية.', en: 'Interactive Media Cooperation Map alongside our strategic satellite and international broadcasting union partners.', fr: 'Carte interactive de coopération reliant nos partenaires satellitaires et les unions audiovisuelles internationales.' })"
-        />
+    <PageHeroBanner
+        accent="emerald"
+        image="/images/editorial/cooperation-summit.webp"
+        :title="pick({ ar: 'التعاون والشراكات العربية والدولية', en: 'Arab & International Cooperation & Partnerships', fr: 'Coopération et partenariats arabes et internationaux' })"
+        :description="pick({ ar: 'خريطة التعاون الإعلامي التفاعلية وشبكة الشركاء الفضائيين والاتحادات السمعية البصرية الدولية.', en: 'Interactive Media Cooperation Map alongside our strategic satellite and international broadcasting union partners.', fr: 'Carte interactive de coopération reliant nos partenaires satellitaires et les unions audiovisuelles internationales.' })"
+    >
+        <template #badge>
+            <Globe2 class="h-3.5 w-3.5 text-asbu-gold" />
+            <span>Arabsat · EBU · ABU · AUB · COPEAM</span>
+        </template>
+    </PageHeroBanner>
 
-        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
-            <img src="/images/editorial/cooperation-summit.webp" alt="ASBU International Cooperation" class="h-64 w-full object-cover sm:h-72" />
-        </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <InteractiveCooperationMap :nodes="nodes" />
 

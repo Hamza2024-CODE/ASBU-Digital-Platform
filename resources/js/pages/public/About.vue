@@ -2,7 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import { History, Target, Compass, Landmark, Award, Video, CheckCircle2, Users } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
-import SectionHeader from '@/components/public/SectionHeader.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile } from '@/types/portal';
 
@@ -18,25 +18,19 @@ const { pick } = useLocale();
 <template>
     <Head :title="pick({ ar: 'عن المركز', en: 'About the Center', fr: 'À propos du Centre' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div v-reveal>
-            <SectionHeader
-                :eyebrow="profile.heroEyebrow"
-                :title="pick({ ar: 'عن المركز العربي لتبادل الأخبار والبرامج', en: 'About the Arab News and Programs Exchange Center', fr: 'À propos du Centre Arabe d’Échange d’Informations et de Programmes' })"
-                :description="profile.historySummary"
-            />
-        </div>
+    <PageHeroBanner
+        accent="navy"
+        :image="profile.hqImage || '/images/official/asbu-center-hq.webp'"
+        :title="pick({ ar: 'عن المركز العربي لتبادل الأخبار والبرامج', en: 'About the Arab News and Programs Exchange Center', fr: 'À propos du Centre Arabe d’Échange d’Informations et de Programmes' })"
+        :description="profile.historySummary"
+    >
+        <template #badge>
+            <Landmark class="h-3.5 w-3.5 text-asbu-gold" />
+            <span>{{ profile.contact.city }}</span>
+        </template>
+    </PageHeroBanner>
 
-        <div v-reveal class="relative mb-8 overflow-hidden rounded-2xl border border-white/50 bg-slate-900 shadow-lg dark:border-white/10">
-            <img
-                :src="profile.hqImage || '/images/official/asbu-center-hq.webp'"
-                :alt="profile.heroTitle"
-                class="h-64 w-full object-cover object-center sm:h-96"
-            />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent px-5 py-4 text-xs font-semibold text-white/90 sm:text-sm">
-                {{ profile.contact.city }}
-            </div>
-        </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <div class="grid gap-6 md:grid-cols-2">
             <div v-reveal="{ delay: 0 }" class="asbu-glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-asbu-gold/60">

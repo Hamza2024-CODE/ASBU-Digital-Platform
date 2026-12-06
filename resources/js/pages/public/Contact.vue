@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Building2 } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
-import SectionHeader from '@/components/public/SectionHeader.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile } from '@/types/portal';
 
@@ -36,14 +36,19 @@ function submit(): void {
 <template>
     <Head :title="pick({ ar: 'اتصل بالمركز', en: 'Contact the Center', fr: 'Contacter le Centre' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div v-reveal>
-            <SectionHeader
-                :eyebrow="profile.heroEyebrow"
-                :title="pick({ ar: 'اتصل بالمركز العربي لتبادل الأخبار والبرامج', en: 'Contact ASBU News & Programs Exchange Center', fr: 'Contacter le Centre ASBU' })"
-                :description="pick({ ar: 'الدليل الرسمي الكامل لدوائر وأقسام المركز في مركز بوشاوي — مؤسسة البث الجزائري، الجزائر.', en: 'Official department directory at Bouchaoui Exchange Center — TDA, Algiers, alongside the professional correspondence form.', fr: 'Annuaire officiel des départements au Centre de Bouchaoui — TDA, Alger, et formulaire de correspondance.' })"
-            />
-        </div>
+    <PageHeroBanner
+        accent="teal"
+        :image="profile.hqImage || '/images/official/asbu-center-hq.webp'"
+        :title="pick({ ar: 'اتصل بالمركز العربي لتبادل الأخبار والبرامج', en: 'Contact ASBU News & Programs Exchange Center', fr: 'Contacter le Centre ASBU' })"
+        :description="pick({ ar: 'الدليل الرسمي الكامل لدوائر وأقسام المركز في مركز بوشاوي — مؤسسة البث الجزائري، الجزائر.', en: 'Official department directory at Bouchaoui Exchange Center — TDA, Algiers, alongside the professional correspondence form.', fr: 'Annuaire officiel des départements au Centre de Bouchaoui — TDA, Alger, et formulaire de correspondance.' })"
+    >
+        <template #badge>
+            <Building2 class="h-3.5 w-3.5 text-asbu-gold" />
+            <span>{{ profile.contact.departments.length }} {{ pick({ ar: 'دوائر رسمية متخصصة', en: 'Official Departments', fr: 'Départements officiels' }) }}</span>
+        </template>
+    </PageHeroBanner>
+
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <!-- 6 Official ASBU Departmental Glassmorphic Cards -->
         <div class="mb-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -2,7 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import { Film, Users2, Layers, TrendingUp } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
-import SectionHeader from '@/components/public/SectionHeader.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile } from '@/types/portal';
@@ -19,16 +19,19 @@ const { pick } = useLocale();
 <template>
     <Head :title="pick({ ar: 'التبادل البرامجي والإنتاج المشترك', en: 'Program Exchange & Co-Production', fr: 'Échange de programmes et coproduction' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <SectionHeader
-            :eyebrow="profile.heroEyebrow"
-            :title="pick({ ar: 'التبادل البرامجي والإنتاج المشترك', en: 'Program Exchange & Co-Production', fr: 'Échange de programmes et coproduction' })"
-            :description="pick({ ar: 'تنسيق تبادل البرامج الثقافية والدينية والوثائقية والاجتماعية ومختارات شهر رمضان ومشاريع الإنتاج المشترك بين الهيئات العربية الأعضاء.', en: 'Coordinating cultural, religious, documentary, Ramadan, and thematic program exchanges alongside joint production initiatives across ASBU members.', fr: 'Coordination des échanges de programmes thématiques, culturels, documentaires et des projets de coproduction entre organismes membres.' })"
-        />
+    <PageHeroBanner
+        accent="gold"
+        image="/images/editorial/program-studio.webp"
+        :title="pick({ ar: 'التبادل البرامجي والإنتاج المشترك', en: 'Program Exchange & Co-Production', fr: 'Échange de programmes et coproduction' })"
+        :description="pick({ ar: 'تنسيق تبادل البرامج الثقافية والدينية والوثائقية والاجتماعية ومختارات شهر رمضان ومشاريع الإنتاج المشترك بين الهيئات العربية الأعضاء.', en: 'Coordinating cultural, religious, documentary, Ramadan, and thematic program exchanges alongside joint production initiatives across ASBU members.', fr: 'Coordination des échanges de programmes thématiques, culturels, documentaires et des projets de coproduction entre organismes membres.' })"
+    >
+        <template #badge>
+            <Film class="h-3.5 w-3.5 text-asbu-gold" />
+            <span>600+ {{ pick({ ar: 'برنامج متبادل سنوياً', en: 'Annual Exchanged Programs', fr: 'Programmes échangés/an' }) }}</span>
+        </template>
+    </PageHeroBanner>
 
-        <div v-reveal class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
-            <img src="/images/editorial/program-studio.webp" alt="ASBU Program Studio" class="h-64 w-full object-cover sm:h-72" />
-        </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <div v-reveal="{ delay: 80 }" class="mb-8">
             <RightsPolicyBanner :notice="profile.rightsPolicyNotice" />

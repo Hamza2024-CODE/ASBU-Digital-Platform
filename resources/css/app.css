@@ -31,17 +31,17 @@
 .asbu-ambient-canvas {
     background-color: #eef2f7;
     background-image:
-        radial-gradient(at 14% 12%, rgba(57, 87, 137, 0.14) 0px, transparent 48%),
-        radial-gradient(at 88% 24%, rgba(196, 164, 98, 0.14) 0px, transparent 44%),
-        radial-gradient(at 52% 80%, rgba(27, 54, 93, 0.1) 0px, transparent 52%);
+        radial-gradient(at 14% 48%, rgba(57, 87, 137, 0.14) 0px, transparent 46%),
+        radial-gradient(at 88% 64%, rgba(196, 164, 98, 0.14) 0px, transparent 44%),
+        radial-gradient(at 52% 88%, rgba(27, 54, 93, 0.1) 0px, transparent 50%);
 }
 
 .dark .asbu-ambient-canvas {
     background-color: #0a1320;
     background-image:
-        radial-gradient(at 14% 12%, rgba(57, 87, 137, 0.28) 0px, transparent 50%),
-        radial-gradient(at 88% 24%, rgba(196, 164, 98, 0.16) 0px, transparent 45%),
-        radial-gradient(at 50% 82%, rgba(27, 54, 93, 0.25) 0px, transparent 55%);
+        radial-gradient(at 14% 48%, rgba(57, 87, 137, 0.25) 0px, transparent 48%),
+        radial-gradient(at 88% 64%, rgba(196, 164, 98, 0.15) 0px, transparent 44%),
+        radial-gradient(at 50% 88%, rgba(27, 54, 93, 0.24) 0px, transparent 52%);
 }
 
 /* Frosted Glassmorphic Cards */

@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Printer, Share2, ShieldCheck } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import NewsCard from '@/components/public/NewsCard.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { ArticleItem, InstitutionalProfile } from '@/types/portal';
@@ -36,11 +37,22 @@ async function copyShareUrl(): Promise<void> {
 <template>
     <Head :title="article.title" />
 
-    <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <PageHeroBanner
+        accent="navy"
+        :image="article.image || '/images/editorial/hero-broadcast-hub.webp'"
+        :title="article.title"
+        :description="article.excerpt"
+    >
+        <template #badge>
+            <span>{{ article.category }} · {{ article.publishedAt }}</span>
+        </template>
+    </PageHeroBanner>
+
+    <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link
                 :href="pathFor('news')"
-                class="inline-flex items-center gap-1.5 text-sm font-semibold text-asbu-primary hover:text-asbu-secondary dark:text-sky-400"
+                class="asbu-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-asbu-primary hover:text-asbu-secondary dark:text-sky-300"
             >
                 <ArrowRight v-if="dir === 'rtl'" class="h-4 w-4" />
                 <ArrowLeft v-else class="h-4 w-4" />
@@ -50,7 +62,7 @@ async function copyShareUrl(): Promise<void> {
             <div class="flex items-center gap-2">
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-asbu-surface-dark dark:text-slate-200"
+                    class="asbu-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-asbu-gold/60 dark:text-slate-200"
                     @click="triggerPrint"
                 >
                     <Printer class="h-4 w-4" />
@@ -58,7 +70,7 @@ async function copyShareUrl(): Promise<void> {
                 </button>
                 <button
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-asbu-surface-dark dark:text-slate-200"
+                    class="asbu-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-asbu-gold/60 dark:text-slate-200"
                     @click="copyShareUrl"
                 >
                     <Share2 class="h-4 w-4" />
@@ -67,7 +79,7 @@ async function copyShareUrl(): Promise<void> {
             </div>
         </div>
 
-        <header class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-asbu-surface-dark">
+        <header v-reveal class="asbu-glass rounded-2xl p-6 sm:p-8">
             <div class="mb-4 flex flex-wrap items-center gap-3 text-xs">
                 <span class="rounded-full bg-asbu-primary px-3 py-1 font-semibold text-white">{{ article.category }}</span>
                 <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
@@ -84,15 +96,7 @@ async function copyShareUrl(): Promise<void> {
                 </span>
             </div>
 
-            <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-3xl dark:text-white">
-                {{ article.title }}
-            </h1>
-
-            <p class="mt-4 border-s-4 border-asbu-gold ps-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                {{ article.excerpt }}
-            </p>
-
-            <div class="my-6 overflow-hidden rounded-2xl bg-slate-900">
+            <div class="my-6 overflow-hidden rounded-2xl bg-slate-900 shadow-lg">
                 <img :src="article.image" :alt="article.title" class="max-h-96 w-full object-cover" />
             </div>
 

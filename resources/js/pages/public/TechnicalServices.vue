@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import { Cpu, CheckCircle2, Sparkles, AppWindow, FileDown, ExternalLink, Satellite } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import SectionHeader from '@/components/public/SectionHeader.vue';
 import { useLocale } from '@/composables/useLocale';
 import type {
@@ -32,16 +33,19 @@ const activeTab = ref(props.systems[0]?.code ?? 'asbu-cloud');
 <template>
     <Head :title="pick({ ar: 'الخدمات والمنظومات التقنية', en: 'Technical Services & Systems', fr: 'Services & Systèmes Techniques' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <SectionHeader
-            :eyebrow="profile.heroEyebrow"
-            :title="pick({ ar: 'القسم التقني والهندسة والمنظومات', en: 'Engineering Department & Broadcast Systems', fr: 'Département Technique & Systèmes' })"
-            :description="pick({ ar: 'البنية التكنولوجية وتطبيقات الحجز والتشغيل والمساندة التقنية التي تؤمّن التبادل الإخباري والبرامجي على مدار الساعة.', en: 'Core engineering platforms, booking applications, satellite networks, and 24/7 NOC support infrastructure.', fr: 'Infrastructures techniques, applications de réservation et centre d’exploitation 24/7.' })"
-        />
+    <PageHeroBanner
+        accent="teal"
+        image="/images/editorial/tech-menos-cloud.webp"
+        :title="pick({ ar: 'القسم التقني والهندسة والمنظومات', en: 'Engineering Department & Broadcast Systems', fr: 'Département Technique & Systèmes' })"
+        :description="pick({ ar: 'البنية التكنولوجية وتطبيقات الحجز والتشغيل والمساندة التقنية التي تؤمّن التبادل الإخباري والبرامجي على مدار الساعة.', en: 'Core engineering platforms, booking applications, satellite networks, and 24/7 NOC support infrastructure.', fr: 'Infrastructures techniques, applications de réservation et centre d’exploitation 24/7.' })"
+    >
+        <template #badge>
+            <Satellite class="h-3.5 w-3.5 text-asbu-gold" />
+            <span>MENOS · ASBU Cloud · DVB-S2 (6 Channels)</span>
+        </template>
+    </PageHeroBanner>
 
-        <div v-reveal class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
-            <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU Technical Systems" class="h-64 w-full object-cover sm:h-80" />
-        </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <!-- Operational Web Applications (ASBU Support, MENOS Exchg, DTV Planning, DTV Booking) -->
         <div class="mb-12">

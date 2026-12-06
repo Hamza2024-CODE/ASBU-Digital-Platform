@@ -2,7 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import { Radio, Tv, ShieldCheck, Users, Clock, Mail, Phone } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
-import SectionHeader from '@/components/public/SectionHeader.vue';
+import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
 import RightsPolicyBanner from '@/components/public/RightsPolicyBanner.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { InstitutionalProfile, TechnicalSystemItem } from '@/types/portal';
@@ -20,16 +20,19 @@ const { pick } = useLocale();
 <template>
     <Head :title="pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange d’Informations' })" />
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <SectionHeader
-            :eyebrow="profile.heroEyebrow"
-            :title="pick({ ar: 'منظومة التبادل الإخباري الإذاعي والتلفزيوني', en: 'Radio & Television News Exchange Services', fr: 'Services d’échange d’informations radio et TV' })"
-            :description="profile.mandateSummary"
-        />
+    <PageHeroBanner
+        accent="crimson"
+        image="/images/editorial/tech-menos-cloud.webp"
+        :title="pick({ ar: 'منظومة التبادل الإخباري الإذاعي والتلفزيوني', en: 'Radio & Television News Exchange Services', fr: 'Services d’échange d’informations radio et TV' })"
+        :description="profile.mandateSummary"
+    >
+        <template #badge>
+            <Radio class="h-3.5 w-3.5 text-amber-200" />
+            <span>{{ profile.operationalTeams.tv.serviceHours }}</span>
+        </template>
+    </PageHeroBanner>
 
-        <div v-reveal class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
-            <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU News Exchange" class="h-64 w-full object-cover sm:h-72" />
-        </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
         <div v-reveal="{ delay: 80 }" class="mb-8">
             <RightsPolicyBanner :notice="profile.rightsPolicyNotice" />
