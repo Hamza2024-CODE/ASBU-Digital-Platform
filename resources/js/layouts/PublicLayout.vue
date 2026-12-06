@@ -19,6 +19,7 @@ import {
 } from '@lucide/vue';
 import { useLocale } from '@/composables/useLocale';
 import { useTheme } from '@/composables/useTheme';
+import MobileBottomNav from '@/components/public/MobileBottomNav.vue';
 
 const page = usePage();
 const { current, dict, pathFor, pick } = useLocale();
@@ -348,7 +349,7 @@ function isActive(href: string): boolean {
                 aria-hidden="true"
             ></div>
 
-            <div class="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8">
+            <div class="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 lg:px-8 xl:pb-10">
                 <!-- Main Footer Columns -->
                 <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     <div>
@@ -410,5 +411,7 @@ function isActive(href: string): boolean {
                 </div>
             </div>
         </footer>
+
+        <MobileBottomNav />
     </div>
 </template>
