@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Globe2, MapPin, Building2, Radio, Sparkles } from '@lucide/vue';
+import { Globe2, MapPin, Building2, Radio } from '@lucide/vue';
 import { useLocale } from '@/composables/useLocale';
 import type { CooperationNode } from '@/types/portal';
 
@@ -218,8 +218,8 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
                             aria-hidden="true"
                         ></div>
 
-                        <div class="relative z-10 p-6 sm:p-7">
-                            <div class="mb-4 flex items-center justify-between gap-3">
+                        <div class="relative z-10 flex h-full flex-col justify-center p-6 sm:p-8">
+                            <div class="mb-5 flex items-center">
                                 <div class="flex h-12 items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-md">
                                     <img
                                         v-if="getNodeVisual(activeNode).logo"
@@ -229,10 +229,6 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
                                     />
                                     <Building2 v-else class="h-6 w-6 text-asbu-primary" />
                                 </div>
-                                <span class="inline-flex items-center gap-1.5 rounded-full border border-asbu-gold/50 bg-asbu-gold/15 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur-md">
-                                    <Sparkles class="h-3.5 w-3.5 text-asbu-gold" />
-                                    <span>{{ activeNode.region === 'arab' ? dict.arabRegion : dict.internationalRegion }}</span>
-                                </span>
                             </div>
 
                             <div class="flex items-center gap-1.5 text-xs font-bold text-sky-300">
@@ -249,21 +245,6 @@ function getNodeVisual(node: CooperationNode): { logo?: string; photo: string; b
                             <p class="text-sm leading-relaxed text-slate-100/95">
                                 {{ activeNode.details }}
                             </p>
-                        </div>
-
-                        <div class="relative z-10 border-t border-white/15 bg-black/30 px-6 py-3.5 backdrop-blur-md">
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
-                                <span class="inline-flex items-center gap-2 font-bold text-emerald-300">
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-                                    </span>
-                                    MENOS · ASBU Cloud · DTV 24/7
-                                </span>
-                                <span class="text-[11px] text-slate-300">
-                                    {{ pick({ ar: 'اضغط على أي بطاقة للاستعراض', en: 'Select any card to inspect', fr: 'Sélectionnez une carte' }) }}
-                                </span>
-                            </div>
                         </div>
                     </div>
                 </Transition>
