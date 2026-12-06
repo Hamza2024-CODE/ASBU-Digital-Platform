@@ -528,9 +528,17 @@ function submitHeroSearch(): void {
                     v-for="(pub, pIdx) in publications"
                     :key="pub.id"
                     v-reveal="{ delay: pIdx * 100 }"
-                    class="asbu-glass flex items-start gap-4 rounded-2xl p-5 transition hover:-translate-y-1 hover:border-asbu-gold/60 hover:shadow-lg"
+                    class="asbu-glass group relative flex items-start gap-4 overflow-hidden rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-asbu-gold/60 hover:shadow-lg"
                 >
-                    <div class="rounded-xl bg-asbu-primary/10 p-3 text-asbu-primary dark:bg-sky-900/40 dark:text-asbu-gold">
+                    <div
+                        class="absolute inset-x-0 top-0 h-1"
+                        :class="pub.downloadUrl ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-[#1B365D] to-[#C4A462]'"
+                        aria-hidden="true"
+                    ></div>
+                    <div
+                        class="rounded-xl p-3 transition group-hover:scale-105"
+                        :class="pub.downloadUrl ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-asbu-primary/10 text-asbu-primary dark:bg-sky-900/40 dark:text-asbu-gold'"
+                    >
                         <FileText class="h-6 w-6" />
                     </div>
                     <div class="flex-1">

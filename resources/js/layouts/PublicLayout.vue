@@ -318,13 +318,113 @@ function isActive(href: string): boolean {
             <slot />
         </main>
 
-        <!-- Institutional Footer -->
-        <footer class="no-print mt-16 border-t border-asbu-gold/30 bg-[#0B1626] text-slate-300 dark:bg-black/90">
-            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <!-- Photographic Wave-Capped Institutional Footer -->
+        <footer class="no-print relative mt-20 overflow-hidden bg-[#07111E] text-slate-300">
+            <!-- Top Organic Wave Transition -->
+            <div class="pointer-events-none relative z-10 -mt-px w-full overflow-hidden leading-none">
+                <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="h-10 w-full sm:h-14" aria-hidden="true">
+                    <path
+                        d="M0,0 L1440,0 L1440,36 C1200,74 960,12 720,44 C480,76 240,18 0,48 Z"
+                        class="fill-[#eef2f7] dark:fill-[#0a1320]"
+                    />
+                    <path
+                        d="M0,48 C240,18 480,76 720,44 C960,12 1200,74 1440,36"
+                        fill="none"
+                        stroke="rgba(196,164,98,0.55)"
+                        stroke-width="2"
+                    />
+                </svg>
+            </div>
+
+            <!-- Subtle Background Building Photo Overlay -->
+            <img
+                src="/images/official/asbu-center-hq.webp"
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
+            />
+            <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07111E]/90 via-[#0B1626]/88 to-[#050C17]/98"
+                aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 lg:px-8">
+                <!-- Official Center Facilities & Accredited Strategic Partners Strip -->
+                <div class="mb-10 grid gap-6 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-md lg:grid-cols-12 lg:items-center">
+                    <div class="lg:col-span-5">
+                        <div class="mb-3 text-xs font-extrabold uppercase tracking-wider text-asbu-gold">
+                            {{ pick({ ar: 'صور ومرافق المركز المعتمدة', en: 'Accredited Center & Union Facilities', fr: 'Sites officiels et infrastructures' }) }}
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <Link :href="pathFor('about')" class="group relative overflow-hidden rounded-xl border border-white/20 bg-slate-900">
+                                <img
+                                    src="/images/official/asbu-center-hq.webp"
+                                    alt="Bouchaoui HQ"
+                                    loading="lazy"
+                                    class="h-16 w-full object-cover transition duration-500 group-hover:scale-110"
+                                />
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-1.5 py-1 text-[10px] font-bold text-white truncate">
+                                    {{ pick({ ar: 'مقر بوشاوي', en: 'Algiers HQ', fr: 'Siège Alger' }) }}
+                                </div>
+                            </Link>
+                            <Link :href="pathFor('about')" class="group relative overflow-hidden rounded-xl border border-white/20 bg-slate-900">
+                                <img
+                                    src="/images/official/asbu-union-hq.webp"
+                                    alt="ASBU Union Tunis HQ"
+                                    loading="lazy"
+                                    class="h-16 w-full object-cover transition duration-500 group-hover:scale-110"
+                                />
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-1.5 py-1 text-[10px] font-bold text-white truncate">
+                                    {{ pick({ ar: 'مقر الاتحاد بتونس', en: 'Tunis Union HQ', fr: 'Siège Tunis' }) }}
+                                </div>
+                            </Link>
+                            <Link :href="pathFor('technical-services')" class="group relative overflow-hidden rounded-xl border border-white/20 bg-slate-900">
+                                <img
+                                    src="/images/editorial/tech-menos-cloud.webp"
+                                    alt="MENOS Cloud Operations"
+                                    loading="lazy"
+                                    class="h-16 w-full object-cover transition duration-500 group-hover:scale-110"
+                                />
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-1.5 py-1 text-[10px] font-bold text-white truncate">
+                                    MENOS & Cloud
+                                </div>
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="mb-3 flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-asbu-gold">
+                                {{ pick({ ar: 'الشركاء والاتحادات الدولية المعتمدة', en: 'Accredited Partners & Broadcasting Unions', fr: 'Partenaires et unions accréditées' }) }}
+                            </span>
+                            <Link :href="pathFor('cooperation')" class="text-[11px] font-bold text-slate-300 transition hover:text-asbu-gold">
+                                {{ dict.viewAll }} →
+                            </Link>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                            <Link
+                                v-for="partner in [
+                                    { name: 'Arabsat', src: '/images/partners/arabsat.png' },
+                                    { name: 'ABU', src: '/images/partners/abu.png' },
+                                    { name: 'AUB', src: '/images/partners/aub.png' },
+                                    { name: 'EBU', src: '/images/partners/ebu.png' },
+                                    { name: 'COPEAM', src: '/images/partners/copeam.png' },
+                                ]"
+                                :key="partner.name"
+                                :href="pathFor('cooperation')"
+                                class="flex h-14 items-center justify-center rounded-xl bg-white/95 p-2 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md"
+                            >
+                                <img :src="partner.src" :alt="partner.name" loading="lazy" class="max-h-9 w-auto object-contain" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Footer Columns -->
                 <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                     <div>
                         <div class="mb-4 flex items-center gap-3">
-                            <img :src="branding.emblemPath" :alt="branding.centerName" class="h-12 w-12 rounded-lg bg-white p-1" />
+                            <img :src="branding.emblemPath" :alt="branding.centerName" class="h-12 w-12 rounded-xl bg-white p-1.5 shadow-sm" />
                             <div>
                                 <div class="text-sm font-bold text-white">{{ branding.centerName }}</div>
                                 <div class="text-xs font-semibold text-asbu-gold">{{ branding.affiliation }}</div>
