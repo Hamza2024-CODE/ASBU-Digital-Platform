@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, watchEffect } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { Check, Copy, KeyRound, LogOut, Maximize2, Minimize2, QrCode, ShieldCheck } from '@lucide/vue';
+import { Check, Copy, KeyRound, Lock, LogOut, Maximize2, Minimize2, QrCode, ShieldCheck } from '@lucide/vue';
 import QRCode from 'qrcode';
+import AdminPageHeader from '@/components/admin/AdminPageHeader.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 
@@ -71,6 +72,16 @@ const sessionsForm = useForm({ password: '' });
     <Head :title="adminDict.modules.securityTitle" />
 
     <div class="space-y-6">
+        <AdminPageHeader
+            :icon="Lock"
+            accent="rose"
+            :title="adminDict.nav.security"
+            :subtitle="pick({ ar: 'إدارة المصادقة الثنائية TOTP عبر رمز QR أو المفتاح اليدوي ومراقبة الجلسات النشطة.', en: 'Configure TOTP two-factor authentication via QR or secret key and audit login activity.', fr: 'Configurez l’authentification TOTP MFA et contrôlez les sessions actives.' })"
+            :stats="[
+                { label: 'MFA', value: mfaEnabled ? pick({ ar: 'مفعّل', en: 'Enabled', fr: 'Activé' }) : pick({ ar: 'معطّل', en: 'Disabled', fr: 'Désactivé' }), tone: mfaEnabled ? 'emerald' : 'amber' },
+                { label: pick({ ar: 'محاولات الدخول', en: 'Attempts', fr: 'Tentatives' }), value: recentLoginAttempts.length, tone: 'navy' },
+            ]"
+        />
         <div
             v-if="recoveryCodesFlash"
             class="rounded-3xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-700 dark:bg-amber-950/50"

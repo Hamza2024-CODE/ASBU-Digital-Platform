@@ -344,15 +344,16 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 0 }"
                 :href="pathFor('news-exchange')"
-                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
+                class="group relative overflow-hidden rounded-2xl border border-[#1B365D]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C4A462] hover:shadow-xl dark:border-slate-800 dark:bg-[#0B1525]"
             >
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 z-10 h-[3px] origin-start scale-x-0 bg-gradient-to-r from-[#1B365D] to-[#395789] transition-transform duration-300 group-hover:scale-x-100"></div>
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/hero-broadcast-hub.webp" alt="News Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
-                    <Radio class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/85 via-[#0B1626]/20 to-transparent"></div>
+                    <Radio class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold transition-transform duration-300 group-hover:scale-110" />
                 </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 group-hover:text-asbu-secondary dark:text-white">
+                <div class="p-4 transition-colors group-hover:bg-[#F7FAFF] dark:group-hover:bg-[#10203A]">
+                    <h3 class="font-bold text-[#11243E] transition-colors group-hover:text-[#1B365D] dark:text-white dark:group-hover:text-asbu-gold">
                         {{ pick({ ar: 'التبادل الإخباري', en: 'News Exchange', fr: 'Échange d’Informations' }) }}
                     </h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -364,15 +365,16 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 90 }"
                 :href="pathFor('program-exchange')"
-                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
+                class="group relative overflow-hidden rounded-2xl border border-[#1B365D]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0E7490] hover:shadow-xl dark:border-slate-800 dark:bg-[#0B1525]"
             >
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 z-10 h-[3px] origin-start scale-x-0 bg-gradient-to-r from-[#0E7490] to-[#0D9488] transition-transform duration-300 group-hover:scale-x-100"></div>
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/program-studio.webp" alt="Program Exchange" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
-                    <Tv class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/85 via-[#0B1626]/20 to-transparent"></div>
+                    <Tv class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold transition-transform duration-300 group-hover:scale-110" />
                 </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 group-hover:text-asbu-secondary dark:text-white">
+                <div class="p-4 transition-colors group-hover:bg-[#F2FAFC] dark:group-hover:bg-[#0D2332]">
+                    <h3 class="font-bold text-[#11243E] transition-colors group-hover:text-[#0E7490] dark:text-white dark:group-hover:text-teal-300">
                         {{ pick({ ar: 'التبادل البرامجي والإنتاج', en: 'Program Exchange', fr: 'Échange de Programmes' }) }}
                     </h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -384,15 +386,16 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 180 }"
                 :href="pathFor('technical-services')"
-                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
+                class="group relative overflow-hidden rounded-2xl border border-[#1B365D]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C4A462] hover:shadow-xl dark:border-slate-800 dark:bg-[#0B1525]"
             >
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 z-10 h-[3px] origin-start scale-x-0 bg-gradient-to-r from-[#B48A3E] to-[#C4A462] transition-transform duration-300 group-hover:scale-x-100"></div>
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/tech-menos-cloud.webp" alt="ASBU Cloud and MENOS" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
-                    <Cloud class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/85 via-[#0B1626]/20 to-transparent"></div>
+                    <Cloud class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold transition-transform duration-300 group-hover:scale-110" />
                 </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 group-hover:text-asbu-secondary dark:text-white">
+                <div class="p-4 transition-colors group-hover:bg-[#FDF9F0] dark:group-hover:bg-[#19202B]">
+                    <h3 class="font-bold text-[#11243E] transition-colors group-hover:text-[#9A7228] dark:text-white dark:group-hover:text-asbu-gold">
                         ASBU Cloud & MENOS
                     </h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -404,15 +407,16 @@ function submitHeroSearch(): void {
             <Link
                 v-reveal="{ delay: 270 }"
                 :href="pathFor('cooperation')"
-                class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-asbu-gold dark:border-slate-800 dark:bg-[#0B1525]"
+                class="group relative overflow-hidden rounded-2xl border border-[#1B365D]/12 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#284B82] hover:shadow-xl dark:border-slate-800 dark:bg-[#0B1525]"
             >
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 z-10 h-[3px] origin-start scale-x-0 bg-gradient-to-r from-[#284B82] to-[#3B82F6] transition-transform duration-300 group-hover:scale-x-100"></div>
                 <div class="relative h-36 overflow-hidden">
                     <img src="/images/editorial/cooperation-summit.webp" alt="Arab and Global Cooperation" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/20 to-transparent"></div>
-                    <Satellite class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1626]/85 via-[#0B1626]/20 to-transparent"></div>
+                    <Satellite class="absolute bottom-3 start-4 h-6 w-6 text-asbu-gold transition-transform duration-300 group-hover:scale-110" />
                 </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 group-hover:text-asbu-secondary dark:text-white">
+                <div class="p-4 transition-colors group-hover:bg-[#F4F7FD] dark:group-hover:bg-[#10203B]">
+                    <h3 class="font-bold text-[#11243E] transition-colors group-hover:text-[#284B82] dark:text-white dark:group-hover:text-sky-300">
                         {{ pick({ ar: 'التعاون العربي والدولي', en: 'Arab & Global Cooperation', fr: 'Coopération Arabe & Mondiale' }) }}
                     </h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -437,11 +441,11 @@ function submitHeroSearch(): void {
                 <template #actions>
                     <Link
                         :href="pathFor('news')"
-                        class="inline-flex items-center gap-1 text-sm font-bold text-asbu-primary hover:text-asbu-secondary dark:text-sky-300"
+                        class="inline-flex items-center gap-1.5"
                     >
                         <span>{{ dict.viewAll }}</span>
-                        <ArrowLeft v-if="dir === 'rtl'" class="h-4 w-4" />
-                        <ArrowRight v-else class="h-4 w-4" />
+                        <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                        <ArrowRight v-else class="h-3.5 w-3.5" />
                     </Link>
                 </template>
             </SectionHeader>
@@ -462,7 +466,7 @@ function submitHeroSearch(): void {
                     :description="pick({ ar: 'تُحدّث هذه المؤشرات دورياً عبر لوحة إدارة المحتوى بعد الاعتماد الرسمي.', en: 'Periodically updated via the CMS dashboard upon official Center verification.', fr: 'Mis à jour périodiquement via le CMS après validation officielle.' })"
                 >
                     <template #actions>
-                        <Link :href="pathFor('achievements')" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1B365D] to-[#2B4C7E] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:brightness-110">
+                        <Link :href="pathFor('achievements')" class="inline-flex items-center gap-1.5">
                             <span>{{ dict.viewAll }}</span>
                             <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
                             <ArrowRight v-else class="h-3.5 w-3.5" />
@@ -504,8 +508,10 @@ function submitHeroSearch(): void {
                     :title="pick({ ar: 'ألبوم البنية التحريرية والمنظومات التقنية', en: 'Inside Our Operations & Partner Summits', fr: 'En images : opérations et coopération' })"
                 >
                     <template #actions>
-                        <Link :href="pathFor('events')" class="text-sm font-bold text-asbu-primary dark:text-sky-300">
-                            {{ dict.viewAll }}
+                        <Link :href="pathFor('events')" class="inline-flex items-center gap-1.5">
+                            <span>{{ dict.viewAll }}</span>
+                            <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                            <ArrowRight v-else class="h-3.5 w-3.5" />
                         </Link>
                     </template>
                 </SectionHeader>
@@ -522,8 +528,10 @@ function submitHeroSearch(): void {
                 :title="pick({ ar: 'الفعاليات والاجتماعات والورشات', en: 'Meetings, Workshops & Activities', fr: 'Réunions, ateliers et activités' })"
             >
                 <template #actions>
-                    <Link :href="pathFor('events')" class="text-sm font-bold text-asbu-primary dark:text-sky-300">
-                        {{ dict.viewAll }}
+                    <Link :href="pathFor('events')" class="inline-flex items-center gap-1.5">
+                        <span>{{ dict.viewAll }}</span>
+                        <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                        <ArrowRight v-else class="h-3.5 w-3.5" />
                     </Link>
                 </template>
             </SectionHeader>
@@ -538,8 +546,10 @@ function submitHeroSearch(): void {
                 :title="pick({ ar: 'التقارير والمنشورات المصرح بنشرها', en: 'Cleared Reports & Publications', fr: 'Rapports et publications autorisées' })"
             >
                 <template #actions>
-                    <Link :href="pathFor('publications')" class="text-sm font-bold text-asbu-primary dark:text-sky-300">
-                        {{ dict.viewAll }}
+                    <Link :href="pathFor('publications')" class="inline-flex items-center gap-1.5">
+                        <span>{{ dict.viewAll }}</span>
+                        <ArrowLeft v-if="dir === 'rtl'" class="h-3.5 w-3.5" />
+                        <ArrowRight v-else class="h-3.5 w-3.5" />
                     </Link>
                 </template>
             </SectionHeader>

@@ -15,6 +15,7 @@ import {
     Send,
     Trash2,
 } from '@lucide/vue';
+import AdminPageHeader from '@/components/admin/AdminPageHeader.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 
@@ -133,40 +134,38 @@ const previewUrl = computed(() => {
     <Head :title="page ? `${page.translations.ar.title} — ${adminDict.nav.pages}` : pick({ ar: 'إنشاء صفحة', en: 'New Page', fr: 'Nouvelle page' })" />
 
     <div class="space-y-6">
-        <!-- Top Action Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <Link href="/admin/pages" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-asbu-gold dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+        <!-- Header Card -->
+        <AdminPageHeader
+            :icon="Layers"
+            accent="sky"
+            :title="page ? (page.translations[current]?.title || page.code) : pick({ ar: 'بناء صفحة مؤسسية جديدة', en: 'Build New Portal Page', fr: 'Créer une nouvelle page' })"
+            :subtitle="pick({ ar: 'محرر الأقسام المرئي ثلاثي اللغات مع حفظ المسودات والمعاينة واستعادة الإصدارات.', en: 'Visual section block builder with trilingual editing, preview, and revision history.', fr: 'Constructeur visuel trilingue avec aperçu et historique des versions.' })"
+        >
+            <template #actions>
+                <Link href="/admin/pages" class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-asbu-gold dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                     ← {{ adminDict.nav.pages }}
                 </Link>
-                <h1 class="text-lg font-extrabold text-asbu-primary dark:text-white">
-                    {{ page ? (page.translations[current]?.title || page.code) : pick({ ar: 'بناء صفحة مؤسسية جديدة', en: 'Build New Portal Page', fr: 'Créer une nouvelle page' }) }}
-                </h1>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
                 <a
                     v-if="previewUrl"
                     :href="previewUrl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-asbu-gold dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    class="inline-flex items-center gap-1.5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300"
                 >
                     <Eye class="h-4 w-4 text-cyan-500" />
                     <span>{{ pick({ ar: 'معاينة قبل النشر', en: 'Preview Page', fr: 'Prévisualiser' }) }}</span>
                 </a>
-
                 <button
                     type="button"
                     :disabled="form.processing"
-                    class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-extrabold text-white shadow-sm"
+                    class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm"
                     @click="savePage"
                 >
                     <Save class="h-4 w-4" />
                     <span>{{ pick({ ar: 'حفظ المسودة والأقسام', en: 'Save Draft & Blocks', fr: 'Enregistrer brouillon' }) }}</span>
                 </button>
-            </div>
-        </div>
+            </template>
+        </AdminPageHeader>
 
         <div class="grid gap-6 xl:grid-cols-12">
             <!-- Main Content & Section Visual Builder -->

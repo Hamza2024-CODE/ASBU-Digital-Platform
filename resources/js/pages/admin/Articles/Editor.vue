@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { Save, Send, MessageSquare } from '@lucide/vue';
+import { FileText, Save, Send, MessageSquare } from '@lucide/vue';
+import AdminPageHeader from '@/components/admin/AdminPageHeader.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { useAdminLocale } from '@/composables/useAdminLocale';
 
@@ -72,16 +73,22 @@ function transition(toStatus: string): void {
     <Head :title="article ? `${adminDict.modules.articleEditHeading} #${article.id}` : adminDict.modules.articleNewHeading" />
 
     <div class="space-y-6">
-        <form class="space-y-6 rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/90" @submit.prevent="saveArticle">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">
-                    {{ article ? `${adminDict.modules.articleEditHeading} #${article.id} (${adminDict.dashboard.statuses[article.status] || article.status})` : adminDict.modules.articleNewHeading }}
-                </h1>
-                <button type="submit" :disabled="form.processing" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-asbu-primary to-asbu-secondary px-5 py-2.5 text-xs font-bold text-white shadow-sm">
+        <AdminPageHeader
+            :icon="FileText"
+            accent="indigo"
+            :title="article ? `${adminDict.modules.articleEditHeading} #${article.id}` : adminDict.modules.articleNewHeading"
+            :badge="article ? (adminDict.dashboard.statuses[article.status] || article.status) : undefined"
+            :subtitle="pick({ ar: 'تحرير المحتوى بالعربية والإنجليزية والفرنسية مع ضبط مسار الاعتماد وتوثيق الحقوق.', en: 'Trilingual editorial workspace with workflow transitions and clearance tracking.', fr: 'Espace de rédaction trilingue avec validation éditoriale.' })"
+        >
+            <template #actions>
+                <button type="button" :disabled="form.processing" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm" @click="saveArticle">
                     <Save class="h-4 w-4" />
                     <span>{{ pick({ ar: 'حفظ المسودة والترجمات', en: 'Save Draft / Translations', fr: 'Enregistrer brouillon / traductions' }) }}</span>
                 </button>
-            </div>
+            </template>
+        </AdminPageHeader>
+
+        <form class="space-y-6 rounded-3xl border border-slate-200/80 bg-white/95 p-6 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-[#0E1A2E]/95" @submit.prevent="saveArticle">
 
             <div class="grid gap-4 sm:grid-cols-3">
                 <div>

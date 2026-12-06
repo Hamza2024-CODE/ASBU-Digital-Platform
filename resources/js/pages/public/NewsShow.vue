@@ -4,6 +4,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Printer, Share2, ShieldCheck } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
+import SectionHeader from '@/components/public/SectionHeader.vue';
 import NewsCard from '@/components/public/NewsCard.vue';
 import { useLocale } from '@/composables/useLocale';
 import type { ArticleItem, InstitutionalProfile } from '@/types/portal';
@@ -116,9 +117,10 @@ async function copyShareUrl(): Promise<void> {
         </header>
 
         <section v-if="related.length > 0" class="no-print mt-12">
-            <h2 class="mb-5 text-xl font-bold text-slate-900 dark:text-white">
-                {{ pick({ ar: 'أخبار وأنشطة ذات صلة', en: 'Related Institutional Updates', fr: 'Actualités associées' }) }}
-            </h2>
+            <SectionHeader
+                :eyebrow="pick({ ar: 'قراءات مقترحة', en: 'Recommended', fr: 'À lire aussi' })"
+                :title="pick({ ar: 'أخبار وأنشطة ذات صلة', en: 'Related Institutional Updates', fr: 'Actualités associées' })"
+            />
             <div class="grid gap-6 md:grid-cols-2">
                 <NewsCard v-for="item in related" :key="item.id" :article="item" />
             </div>

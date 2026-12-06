@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { ArrowRight, Layers, Sparkles } from '@lucide/vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PageHeroBanner from '@/components/public/PageHeroBanner.vue';
+import SectionHeader from '@/components/public/SectionHeader.vue';
 import KpiDashboardPanel from '@/components/interactive/KpiDashboardPanel.vue';
 import AsbuExchangesHubCard from '@/components/public/AsbuExchangesHubCard.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -97,7 +98,7 @@ function secSubtitle(sec: SectionBlock, loc: LocaleCode): string {
             </div>
 
             <div v-else-if="sec.type === 'kpi_grid'" class="space-y-4">
-                <h2 class="text-xl font-extrabold text-asbu-primary dark:text-white">{{ secTitle(sec, current) }}</h2>
+                <SectionHeader :title="secTitle(sec, current)" />
                 <KpiDashboardPanel :indicators="indicators" />
             </div>
 
